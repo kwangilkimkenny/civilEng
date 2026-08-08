@@ -1,0 +1,1530 @@
+{
+  "site": "seoul_gangnam",
+  "grid_m": 100.0,
+  "raster_dx_m": 4.0,
+  "domain_m": 2600.0,
+  "cells": 676,
+  "buildings": 4572,
+  "slices_m": [
+    2,
+    10,
+    40,
+    90
+  ],
+  "directions_deg": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+  ],
+  "model": {
+    "name": "diagnostic wind model v3",
+    "params": {
+      "a_ch": 0.42,
+      "a_wk": 0.85,
+      "a_st": 0.6,
+      "a_rf": 0.34,
+      "k_w": 8.0,
+      "k_s": 2.2,
+      "h0": 110.0,
+      "C": 75.0,
+      "r_h": 22.0,
+      "L_up": 320.0,
+      "L_dn": 180.0,
+      "d_step": 14.0,
+      "lat_step": 9.0,
+      "S_min": 0.05,
+      "S_max": 2.2
+    },
+    "source": "research/validation/diagnostic_model.py",
+    "height_sampler": "exact",
+    "height_sampler_label": "exact(해석적 광선추적, v3)",
+    "terrain_sampler": "bilinear",
+    "sampler_note": "건물 옥상고 격자 H 는 계단형이다. v3 는 차폐질의를 격자순회(Amanatides-Woo DDA)로 **해석적으로** 푼다: 광선이 지나는 셀을 빠짐없이 방문하므로 첫 차폐셀의 참 옥상고 h 와 그 벽면까지의 정확한 거리 d 를 둘 다 얻는다. bilinear(v2)는 건물 경계마다 폭 dx 의 인공 램프를 만들어 Δh 와 후류길이 L_w=k_w·Δh 를 붕괴시켰고, 결과가 레이마칭 스텝 d_step 에 좌우되는 미수렴 상태였다. 지형(terrain)은 연속면이라 bilinear 그대로다 — 두 경로는 분리돼 있다. 파라미터는 하나도 바뀌지 않았다(위 params 는 v2 와 동일).",
+    "step_params_unused": "params 의 d_step·lat_step 은 v3(exact)에서 **읽히지 않는다** — 해석적 광선추적에는 스텝이 없다. v2/v3n 재현을 위해 목록에만 남겼다. 즉 v3 는 v2 대비 자유파라미터가 2개 적다.",
+    "sampler_switch": "python dataset/build_morphology.py --sampler bilinear (v2 레거시) / --sampler nearest (v3n 중간단계) 로 대조 재현할 수 있다."
+  },
+  "air_measured_at": "202606241900",
+  "air_source": "서울열린데이터광장 실시간 자치구별 대기환경 현황",
+  "air_measure": "realtime",
+  "air_note": "aqi/pm25/no2/o3 는 air_measured_at 시점의 단일 스냅샷이며 이 파일의 생성일과 무관하다. 시계열 해석에 쓰지 말 것.",
+  "degenerate_columns": [
+    "site",
+    "no2",
+    "air_measure",
+    "air_observed_at",
+    "air_source"
+  ],
+  "degenerate_column_values": {
+    "site": "seoul_gangnam",
+    "no2": "8",
+    "air_measure": "realtime",
+    "air_observed_at": "202606241900",
+    "air_source": "서울열린데이터광장 실시간 자치구별 대기환경 현황"
+  },
+  "degenerate_columns_note": "이 CSV 에서 **전 행 값이 동일한**(분산 0) 컬럼 5개. 하드코딩이 아니라 생성 시점에 전수 검사해 채운 것이다. 회귀·상관 분석의 설명변수로 쓸 수 없다. s_*_h{h}_* 가 여기 들어오면 도메인에 (h+4) m 를 넘는 건물이 없어 차폐 대상 자체가 없었다는 뜻이다(예: nyc_bronx 최고 63.94 m < h90 임계 94 m → h90 슬라이스 32열 전부 1.0/0.0).",
+  "inactive_params": {
+    "a_rf": "slice_h=2 m 에서 조건 6<here<=slice_h+4 가 공집합이라 항상 0. 즉 ventilation_index/stagnation_potential(2 m 슬라이스 정의)은 진단모델 4개 항 중 옥상 가속항이 꺼진 채 계산된다. 실측 roof 항 mean=0.000000, >0 셀 0.00%. 10 m 슬라이스에서는 정상 동작한다. **v3 샘플러 교체와 무관하게 동일하다**(부등식 자체의 문제)."
+  },
+  "biased_params": {
+    "h0": "후류항 정규화 높이 110.0 m. 평균 옥상고가 이보다 훨씬 낮은 저층 도시에서는 min(1, Δh/h0) 가 0 에 가까워 감속이 소멸하고, 결과적으로 저층·고밀 사이트의 ventilation_index 가 과대평가된다. 이 때문에 corr(lambda_p, ventilation_index) 가 두 사이트 모두 양(+)으로 나오며 이는 물리와 부호가 반대다. **v3(exact) 로 바꿔도 이 결함은 남는다** — 완화만 되고 부호는 그대로다(브롱크스 첫 차폐 Δh 가 v3 에서도 10 m 안팎, Δh/h0≈0.1). 판별 실측값은 dataset/out/sampler_comparison.json 에 있다. 즉 부호 역전은 샘플러 버그의 증상이 아니라 별개의 실재 결함이다. h0 재보정은 이번 라운드에서 적용하지 않았다."
+  },
+  "sampler_change_v3": {
+    "changed": "건물 옥상고 격자 H 의 차폐질의를 bilinear+스텝마칭 -> exact(격자순회 해석해)로 교체",
+    "unchanged": [
+      "모델 파라미터 P 전체",
+      "지형 샘플링(common.sample_terrain, bilinear)",
+      "격자·집계·컬럼 구성"
+    ],
+    "why": "H 는 계단형이라 bilinear 가 건물 경계마다 폭 dx 의 인공 램프를 만든다. 차폐 판정이 램프 위에서 걸리면 Δh 와 L_w=k_w·Δh 가 붕괴해 결과가 d_step 에 좌우되는 미수렴 상태가 된다. 최근접(v3n)은 Δh 만 고치고 거리 d 는 여전히 스텝 배수로 양자화되므로, 거리까지 정확한 격자순회 해석해(exact)를 채택했다 — 스텝 파라미터가 사라진다.",
+    "changed_columns": "U/U0 계열(s_mean/s_std/s_min/s_max) + ventilation_index + stagnation_potential 만. 나머지 컬럼과 buildings.csv 는 바이트 단위로 v2 와 동일하다(생성 시점 전수 대조 확인).",
+    "free_params_removed": [
+      "d_step",
+      "lat_step"
+    ],
+    "reproduce_v2": "python dataset/build_morphology.py --sampler bilinear",
+    "reproduce_v3n": "python dataset/build_morphology.py --sampler nearest",
+    "evidence": "dataset/model_v3.py / dataset/out/summary_v3.md, 본 저장소 dataset/out/summary_morphology.md 의 v2↔v3 대조표"
+  },
+  "buildings_file": "seoul_gangnam_buildings.csv",
+  "height_source_counts": {
+    "measured": 0,
+    "osm_height": 984,
+    "osm_levels": 227,
+    "default_fallback": 3361
+  },
+  "height_source_fractions": {
+    "measured": 0.0,
+    "osm_height": 0.215223,
+    "osm_levels": 0.04965,
+    "default_fallback": 0.735127
+  },
+  "height_imputed_count": 3361,
+  "height_imputed_fraction": 0.735127,
+  "height_source_note": "<site>_buildings.csv 의 height_source 분포(행 수). 'measured' 만이 실측이며 NYC height_roof 기반 **사진측량**이다(LiDAR 아님). 'osm_levels' 는 층수×3.3 m 환산 추정, 'default_fallback' 은 태그 부재 시 3층×3.3 m = 9.9 m 상수 대체다. 판정은 buildings.json 의 bin/levels/height 로 한 사후 근사다(schema caveats 참조).",
+  "degenerate_columns_buildings": [
+    "site",
+    "year_built"
+  ],
+  "degenerate_column_values_buildings": {
+    "site": "seoul_gangnam",
+    "year_built": ""
+  },
+  "caveats": [
+    "⚠⚠ [최우선] **seoul_gangnam 의 건물 높이 73.5% 는 실측이 아니라 상수 대체값이다.** seoul_gangnam_buildings.csv 4,572행 중 3,368행(73.67%)의 height_m 이 정확히 9.90 m 이고, 그중 3,361행(73.51%)이 height_source='default_fallback' 으로 판정된다 — OSM 에 height 태그도 building:levels 태그도 없을 때 fetch_data.parse_height 가 돌려주는 3층×3.3 m 폴백 상수다(나머지 7행은 levels='3' 이 명시돼 있어 osm_levels 로 분류된다). 원천 buildings.json 에서도 height==9.9 인 3,399동 중 3,392동(99.8%)이 levels 공란이다. 그 결과 강남 높이 분포는 p5=p25=p50=9.90 m, 고유 높이값 169개뿐인 계단형이다. 반면 nyc_bronx 는 NYC Building Footprints 의 height_roof 로 **사진측량(photogrammetry) 실측**이며(LiDAR 아님 — LiDAR 는 ground_elevation 쪽이다) 상수 대체는 29동(0.31%), 고유 높이값 1,370개다. → 두 사이트의 '높이 대비'는 사실상 **실측 vs 74% 대체값**의 대비다. 강남 높이 중앙값 9.90 m 를 대표값으로 인용하지 말라. 높이에서 파생되는 이 파일의 h_mean/h_max/h_std/h_area_weighted_mean/built_volume_m3/lambda_f/z0/zd/s_*/ventilation_index 전부가 이 대체값의 영향을 받는다. 건물별 출처는 <site>_buildings.csv 의 height_source / height_imputed 컬럼에, 사이트별 집계는 <site>_morphology.columns.json 의 height_source_counts 에 있다.",
+    "⚠⚠ [최우선] **이 CSV 의 U/U0 계열은 v3 (exact 해석적 광선추적) 산출물이다 — v2 파일과 숫자가 다르다.** 건물 옥상고 격자 H 는 계단형인데 v2 는 이것을 bilinear 로 읽어 건물 경계마다 폭 dx(=4 m)의 인공 램프를 만들었다. 차폐 판정 h>slice+4 가 램프 위에서 걸리면 Δh 가 실제 옥상고가 아니라 램프 중간값이 되고 후류길이 L_w=k_w·Δh 가 함께 붕괴한다. 그 결과 v2 는 결과가 레이마칭 스텝 d_step 에 좌우되는 **미수렴** 상태였다. v3 는 격자순회(DDA)로 차폐를 해석적으로 풀어 Δh 와 거리 d 를 **둘 다** 정확히 얻는다 — d_step·lat_step 이 모델 정의에서 사라지므로 스텝 축 변동폭이 구조적으로 정확히 0 이다(검증형상 pearson 스텝 변동폭 최악 v2 0.254 → v3n(nearest) 0.039 → v3(exact) 0). v3 로 바꾸면서 **파라미터는 하나도 바꾸지 않았다**. 셀 CSV 에서 변한 것은 U/U0 계열(s_*)과 ventilation_index·stagnation_potential **뿐이다**. 형태 지표(lambda_p/h_*/lambda_f/z0/zd)·지형·대기질 컬럼과 buildings.csv 는 **바이트 단위로 동일**하다. v2/v3n/v3 의 실측 대조표(변경 컬럼 수, 풍속비 중앙값, 환기지수, 상관계수)는 `dataset/out/sampler_comparison.json` 과 `dataset/out/summary_morphology.md` §5 에 있다 — 값을 여기에 중복 기재하면 재생성 때 어긋나므로 싣지 않는다. **v2 로 만든 표·그림과 이 CSV 를 섞어 쓰지 말라.** 대조가 필요하면 `--sampler bilinear`(v2) 또는 `--sampler nearest`(v3n 중간단계)로 재현할 수 있다. 지형(terrain_elev_*)은 연속면이라 v3 에서도 bilinear 그대로이며 값이 바뀌지 않았다.",
+    "⚠ **진단모델은 저층 도시에 구조적으로 유리하게 편향돼 있다(h0=110 m 정규화) — v3 샘플러 수정으로도 해소되지 않았다.** 후류 감속항의 강도가 min(1, Δh/h0), h0=110 m 로 정규화돼 있어, 옥상고가 10 m 안팎인 도시에서는 Δh/h0 ≈ 0.1 로 감속이 사실상 소멸한다. 그 결과 사이트 평균 ventilation_index 는 v2·v3n·v3 어느 판에서도 브롱크스 > 강남 으로 나오는데, 정작 브롱크스가 더 고밀·저층이다(건물포함셀 lambda_p 중앙값 0.2672 vs 0.2080, h_mean 중앙값 8.34 m vs 23.10 m). → **corr(lambda_p, ventilation_index) 는 v3 에서도 양(+)이다** — 세 판 모두 양수이며 샘플러를 고치면 완화만 될 뿐 부호는 바뀌지 않는다(실측값은 `dataset/out/sampler_comparison.json` 참조). 즉 **부호 역전은 실재하는 결함이며 샘플러 버그의 증상이 아니었다.** 이유는 명확하다: 브롱크스의 첫 차폐 Δh 는 v3 에서도 10 m 안팎에 불과해 Δh/h0 ≈ 0.1 이고, 감속이 살아나려면 h0 자체가 사이트 특성높이에 맞아야 한다. 밀도가 높을수록 환기가 좋아진다는 이 관계는 실재가 아니라 모델 인공물이므로, ventilation_index / stagnation_potential 로 도시 간 환기 우열을 주장해서는 안 된다. (별도 규명에서 h0 을 110 m → 8 m 로 낮추면 후류 재현율이 0.009 → 0.680 으로 회복됨을 확인했으나, **h0 재보정은 이번 라운드에서 적용하지 않았다** — 판정이 조건부였고 그 판정 자체가 v2 위에서 내려진 것이라 재판정 대상이기 때문이다.)",
+    "⚠ **슬라이스 퇴화(degenerate slice): 도메인에 (슬라이스높이 + 4 m) 를 넘는 건물이 없으면 해당 s_*_h{h}_* 컬럼은 전 행 1.0 / 0.0 이 된다.** 차단 판정 임계가 blk = slice_h + 4 m 이므로 차폐 대상 자체가 없어 감속·가속이 전혀 발생하지 않기 때문이다. 실측: nyc_bronx 는 최고 건물이 63.94 m < 94 m 라서 h90 슬라이스 32열(s_mean/s_std/s_min/s_max × 8방위)이 676행 모두 상수(mean/min/max=1.0, std=0.0)다. **이 퇴화는 v3 에서도 그대로다** — 샘플러가 아니라 도메인 최고높이가 원인이기 때문이다(퇴화 컬럼 수 브롱크스 36개, 강남 5개로 v2 와 동일). h40 도 브롱크스는 s_mean 이 정확히 1.0 인 셀·방위 조합이 v3 64.2%(3,473/5,408) · v2 65.6% 다(강남은 v3 17.9% · v2 17.0%). 이 컬럼들을 그대로 회귀에 넣으면 분산 0 인 설명변수를 넣는 것이다. 사이트별 실제 상수 컬럼 목록은 <site>_morphology.columns.json 의 degenerate_columns 에 생성 시점 분산검사로 자동 기록된다.",
+    "⚠ **ventilation_index 는 진단모델 4개 항 중 1개(옥상 가속항 a_rf)가 꺼진 채 계산된다.** roof 항의 적용조건이 (here > 6) and (here <= slice_h + 4) 인데 slice_h=2 m 이면 6 < here <= 6 이라 **공집합**이다. 실측상 2 m 슬라이스 roof 항은 두 사이트 모두 mean=0.000000, >0 셀 0.00%(각 422,500 라스터셀)다. **v3 에서도 동일하다** — 조건이 공집합인 것은 샘플러가 아니라 부등식 자체의 문제이기 때문이다(v3 재측정: 2 m 에서 mean=0.00000000, >0 셀 0.0000%). 10 m 슬라이스에서는 정상 작동한다(v3 기준 >0 셀 강남 11.7%, 브롱크스 13.0%). ventilation_index/stagnation_potential 은 2 m 슬라이스로만 정의되므로 이 항이 항상 0 이다. 기계가 읽을 표시는 columns.json 의 inactive_params 에 있다.",
+    "⚠ **대기질은 단일 시점 스냅샷이다.** aqi/pm25/no2/o3 는 이 CSV 의 생성일이 아니라 air_observed_at 컬럼이 가리키는 시점의 값이다(서울 202606241900 = 2026-06-24 19:00 단일 실시간 관측, 뉴욕 2024 = NYCCAS 연평균). CSV 생성일과 수 주~수 개월 차이가 날 수 있으므로 시계열 해석에 쓰지 말고, timeseries CSV 와 조인할 때 air_observed_at 을 키로 확인하라.",
+    "⚠ **사이트별로 사실상 못 쓰는 컬럼이 있다.** seoul_gangnam 의 no2 는 676행 전부 8 ppb 상수다(강남구·서초구의 실시간 NO2 가 우연히 같은 값이었다) — 강남에서 no2 를 변수로 쓸 수 없다. nyc_bronx 의 no2 는 13.95~15.35 ppb 로 4개 CD 계단형이다. buildings CSV 의 year_built 는 seoul_gangnam 전 행 결측이다. 생성 시점 실측 기준의 상수 컬럼 전수는 columns.json 의 degenerate_columns 를 보라.",
+    "좌표계: three.js y-up 로컬미터. 동쪽 +x, 북쪽 -z(= 남쪽 +z). 원점은 사이트 중심(meta.building.center). 투영식은 x=(lon-lon0)*111320*cos(lat0), z=-(lat-lat0)*110540.",
+    "모든 길이·높이·표고 단위는 미터. NYC 원자료(피트)는 생성 단계에서 ×0.3048 변환된 값이다.",
+    "풍속비 U/U0 는 진단모델 **v3**(논문 3.2 + exact 광선추적)의 무차원 출력이며 절대 풍속이 아니다. 자체 2D CFD 대조 pearson r (괄호는 v2/게재값): 협곡형 0.787(0.761), 단일건물 0.373(0.332), 정렬배열 0.295(0.242), 엇갈림배열 0.266(0.200). **기준장이 유효한 검증형상 4종은 v3 에서 전부 개선됐지만, 엇갈림·정렬 배열의 절대 신뢰도는 여전히 낮다**(r<0.3). 실도시 크롭의 r 은 기준장 λ가 커서(강남 bbox 0.629) 무효 구간이므로 모델 평가 근거로 쓰지 말라.",
+    "s_* 통계는 셀 내부 라스터(기본 4m) 중 **건물 내부가 아닌 셀**만으로 계산한다. 셀 전체가 건물이면 결측(공란)이다.",
+    "lambda_f 는 라스터 벽면법(높이 점프 × 풍향 투영)으로 산출한다. 고층이 밀집한 셀에서는 1 을 초과할 수 있으며 이는 정상이다.",
+    "z0/zd 는 Macdonald et al.(1998) 형태계수법을 **100m 셀 단위**로 적용한 값이다. 원식은 균질한 근린 규모(수백 m~1km) 배열을 전제하므로, 고층 1동이 지배하는 셀에서는 z0 가 수십 m 로 과대 산출될 수 있다. 근린 규모 해석 시 여러 셀을 평균해 사용하라.",
+    "z0/zd 의 특성높이 H 는 면적가중 평균높이(h_area_weighted_mean)를 쓴다. zd 는 lambda_p 만의 함수이므로 8방위 값이 모두 동일하다(형식 통일 목적).",
+    "aqi 는 US EPA breakpoint(현행표, PM2.5 는 2024 개정)로 정규화한 값이며 구현은 저장소 루트 aqi.py 한 곳뿐이다(웹/데이터셋/프론트 공용). 원 breakpoint 는 24h/8h/1h 평균 기준이므로, 서울(실시간 1시간)·뉴욕(연평균)을 **같은 색스케일로 비교**하기 위한 근사 정규화로만 해석해야 한다(air_measure 참조). ⚠ 두 사이트의 평균화 시간이 달라 편향 방향이 반대다(서울 1h>8h 상향, 뉴욕 연평균<24h 하향). 서울 41~87 vs 뉴욕 33~40 의 격차 중 상당 부분은 대기질 차이가 아니라 산정방식 인공물이므로 도시 간 절대 비교를 결론의 근거로 삼지 말 것.",
+    "대기질 값은 셀이 속한 행정/통계 단위(자치구·커뮤니티 디스트릭트) 전체의 대표값이며 셀 단위 실측이 아니다. 형태-대기질 상관 분석 시 공간 자기상관에 주의하라. 실제로 한 사이트 안에 들어오는 단위 수가 매우 적어(강남 2개 자치구, 브롱크스 4개 CD) aqi/pm25/no2/o3 는 사실상 계단형 상수다 — 셀 단위 회귀의 설명변수로 쓸 수 없다.",
+    "district_name/aqi/pm25/no2/o3 가 공란인 셀이 있다. 셀 중심이 어느 단위 폴리곤에도 들지 않은 경우이며 결측을 보간하지 않았다. nyc_bronx 는 676셀 중 131셀(19.4%)이 여기 해당하는데, 도메인 북서쪽 Bronx Park(동물원·식물원) 구역이 NYC 의 공원 전용 유사 CD(boro_cd 226 등)라 수집 대상인 boro_cd 201~212 에서 제외되기 때문이다. 해당 셀들은 lambda_p 평균 0.037, 65셀은 건물 0동으로 실제 공원이 맞다.",
+    "도메인 최외곽 셀은 반경 밖 건물이 원자료에 아예 없어 풍상 fetch 가 인위적으로 열려 있다. 실측상 최외곽 링의 ventilation_index 가 계통적으로 부풀지는 않았으나(v3: 강남 링0 1.032 < 내부 1.060, 브롱크스 링0 1.201 < 내부 1.232 — 링0 는 밀도 자체가 낮다. v2 도 각각 1.076<1.122, 1.186<1.224 로 같은 방향), 엄밀한 분석에서는 최외곽 1~2 링을 제외하는 것을 권장한다."
+  ],
+  "buildings_caveats": [
+    "좌표계·단위는 morphology_cells 와 동일(로컬미터, 동 +x, 남 +z).",
+    "x,z 는 발자국 다각형의 면적가중 중심이다.",
+    "n_neighbors_50m 및 이웃 통계는 **중심점 간 거리** 50m 기준이며 외벽 간 거리가 아니다. 또한 도메인(사이트 반경) 밖 건물은 집계에서 제외되므로 경계 부근 값은 과소평가된다.",
+    "⚠⚠ [최우선] **seoul_gangnam 의 height_m 73.51%(3,361/4,572행, height_source='default_fallback')는 실측이 아니라 9.90 m 상수 대체값이다.** OSM 에 height 태그도 building:levels 태그도 없을 때 fetch_data.parse_height 가 3층×3.3 m = 9.9 m 를 돌려주기 때문이다(height_m 이 정확히 9.90 m 인 행은 3,368행 = 73.67% 이고, 그중 7행은 levels='3' 이 명시돼 osm_levels 로 분류된다). 그 결과 강남 높이는 p5=p25=p50=9.90 m, 고유값 169개뿐인 계단형 분포다(평균 19.63 m, p95 69.00 m, 최대 204.00 m 는 실측 태그가 있는 상위 26%가 만든다). → **강남 높이 중앙값 9.90 m 를 도시 대표 높이로 인용하지 말라.** 두 도시 높이를 비교할 때는 상위 분포(p95, 최대, h_area_weighted_mean, lambda_f)처럼 실측값이 지배하는 지표를 쓰고, 중앙값·p25·최빈값 비교는 무효로 간주하라. 분석 시 height_imputed==0 으로 필터링해 민감도를 확인할 것을 권장한다.",
+    "nyc_bronx 의 height_m 은 NYC Building Footprints 의 height_roof(ft)×0.3048 이며 **사진측량(photogrammetry) 기반 실측이다 — LiDAR 가 아니다.** (같은 데이터셋에서 LiDAR 유래인 것은 ground_elevation 쪽이며 본 CSV 의 base_elev_m 계열이다.) 문서·논문에서 브롱크스 높이를 'LiDAR 실측'이라고 쓰지 말 것. 상수 대체는 29동(0.31%)뿐인데, 이는 sources_nyc.py 가 height_roof 결측 또는 ≤0.5 m 인 건물에 같은 9.9 m 폴백을 적용한 결과다(height_source='default_fallback').",
+    "height_source 판정은 **사후 추정**이며 근사다. buildings.json 에 OSM 의 `levels` 원문은 보존돼 있지만 `height` 태그 원문은 보존돼 있지 않기 때문에, height==9.9 이고 levels 가 공란인 건물을 'default_fallback' 으로 판정한다. 따라서 **height=9.9 를 명시한 OSM 건물은 'default_fallback' 으로 오분류된다.** 오분류 상한은 작다(강남에서 height==9.9 인 3,399동 중 3,392동 = 99.8%가 levels 공란). NYC 도 실제 옥상고가 정확히 9.90 m(32.48 ft)인 건물은 구분되지 않는다. 'osm_levels' 는 층수×3.3 m 환산이므로 **실측이 아니다** — height_imputed==0 을 '실측'과 동일시하지 말라. 엄밀히 실측인 것은 height_source=='measured' 뿐이다.",
+    "year_built 는 **seoul_gangnam 전 행(4,572/4,572 = 100%) 결측**이다. OSM 수집 시 준공연도 태그를 가져오지 않았기 때문이며, 사실상 nyc_bronx 전용 컬럼이다(브롱크스 결측 158/9,239 = 1.71%, 범위 1800~2026). 건축연한을 도시 간 비교 변수로 쓸 수 없다.",
+    "height_m 은 서울 OSM 태그 기반 추정, 뉴욕은 height_roof(피트)×0.3048 이다 — 출처가 다르다."
+  ],
+  "columns": [
+    {
+      "name": "site",
+      "type": "string",
+      "unit": "",
+      "description": "사이트 식별자 (seoul_gangnam | nyc_bronx)",
+      "source": "sites.json"
+    },
+    {
+      "name": "cell_i",
+      "type": "integer",
+      "unit": "index",
+      "description": "격자 열 index, 서→동 증가",
+      "source": "derived"
+    },
+    {
+      "name": "cell_j",
+      "type": "integer",
+      "unit": "index",
+      "description": "격자 행 index, 북→남 증가",
+      "source": "derived"
+    },
+    {
+      "name": "x_center",
+      "type": "number",
+      "unit": "m",
+      "description": "셀 중심의 사이트 로컬 x (동쪽 +)",
+      "source": "derived"
+    },
+    {
+      "name": "z_center",
+      "type": "number",
+      "unit": "m",
+      "description": "셀 중심의 사이트 로컬 z (남쪽 +)",
+      "source": "derived"
+    },
+    {
+      "name": "lat",
+      "type": "number",
+      "unit": "deg",
+      "description": "셀 중심 위도 (WGS84)",
+      "source": "derived"
+    },
+    {
+      "name": "lon",
+      "type": "number",
+      "unit": "deg",
+      "description": "셀 중심 경도 (WGS84)",
+      "source": "derived"
+    },
+    {
+      "name": "n_buildings",
+      "type": "integer",
+      "unit": "count",
+      "description": "중심점이 셀 안에 있는 건물 수",
+      "source": "buildings.json"
+    },
+    {
+      "name": "footprint_area_m2",
+      "type": "number",
+      "unit": "m2",
+      "description": "셀 내부 건물 평면 점유면적 (라스터 적산)",
+      "source": "buildings.json"
+    },
+    {
+      "name": "lambda_p",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "평면적비 λp = footprint_area/셀면적 (0~1)",
+      "source": "Grimmond&Oke 1999"
+    },
+    {
+      "name": "h_mean",
+      "type": "number",
+      "unit": "m",
+      "description": "셀 내 건물 높이 산술평균 (중심점 귀속)",
+      "source": "buildings.json"
+    },
+    {
+      "name": "h_max",
+      "type": "number",
+      "unit": "m",
+      "description": "셀 내 건물 최고높이",
+      "source": "buildings.json"
+    },
+    {
+      "name": "h_std",
+      "type": "number",
+      "unit": "m",
+      "description": "셀 내 건물 높이 표준편차 (모표준편차)",
+      "source": "buildings.json"
+    },
+    {
+      "name": "h_area_weighted_mean",
+      "type": "number",
+      "unit": "m",
+      "description": "면적가중 평균높이 = built_volume/footprint_area",
+      "source": "derived"
+    },
+    {
+      "name": "built_volume_m3",
+      "type": "number",
+      "unit": "m3",
+      "description": "셀 내 건물 체적 (라스터 Σ H·dA)",
+      "source": "derived"
+    },
+    {
+      "name": "lambda_f_000",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "풍향 0° 전면면적지수 λf (풍상 벽면 투영면적/셀면적, 1 초과 가능)",
+      "source": "Grimmond&Oke 1999 raster wall method"
+    },
+    {
+      "name": "lambda_f_045",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "풍향 45° 전면면적지수 λf (풍상 벽면 투영면적/셀면적, 1 초과 가능)",
+      "source": "Grimmond&Oke 1999 raster wall method"
+    },
+    {
+      "name": "lambda_f_090",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "풍향 90° 전면면적지수 λf (풍상 벽면 투영면적/셀면적, 1 초과 가능)",
+      "source": "Grimmond&Oke 1999 raster wall method"
+    },
+    {
+      "name": "lambda_f_135",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "풍향 135° 전면면적지수 λf (풍상 벽면 투영면적/셀면적, 1 초과 가능)",
+      "source": "Grimmond&Oke 1999 raster wall method"
+    },
+    {
+      "name": "lambda_f_180",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "풍향 180° 전면면적지수 λf (풍상 벽면 투영면적/셀면적, 1 초과 가능)",
+      "source": "Grimmond&Oke 1999 raster wall method"
+    },
+    {
+      "name": "lambda_f_225",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "풍향 225° 전면면적지수 λf (풍상 벽면 투영면적/셀면적, 1 초과 가능)",
+      "source": "Grimmond&Oke 1999 raster wall method"
+    },
+    {
+      "name": "lambda_f_270",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "풍향 270° 전면면적지수 λf (풍상 벽면 투영면적/셀면적, 1 초과 가능)",
+      "source": "Grimmond&Oke 1999 raster wall method"
+    },
+    {
+      "name": "lambda_f_315",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "풍향 315° 전면면적지수 λf (풍상 벽면 투영면적/셀면적, 1 초과 가능)",
+      "source": "Grimmond&Oke 1999 raster wall method"
+    },
+    {
+      "name": "z0_000",
+      "type": "number",
+      "unit": "m",
+      "description": "풍향 0° 공기역학적 조도길이 z0 = H·(z0/H), Macdonald et al. 1998",
+      "source": "Macdonald et al. 1998 eq.(26)"
+    },
+    {
+      "name": "z0_045",
+      "type": "number",
+      "unit": "m",
+      "description": "풍향 45° 공기역학적 조도길이 z0 = H·(z0/H), Macdonald et al. 1998",
+      "source": "Macdonald et al. 1998 eq.(26)"
+    },
+    {
+      "name": "z0_090",
+      "type": "number",
+      "unit": "m",
+      "description": "풍향 90° 공기역학적 조도길이 z0 = H·(z0/H), Macdonald et al. 1998",
+      "source": "Macdonald et al. 1998 eq.(26)"
+    },
+    {
+      "name": "z0_135",
+      "type": "number",
+      "unit": "m",
+      "description": "풍향 135° 공기역학적 조도길이 z0 = H·(z0/H), Macdonald et al. 1998",
+      "source": "Macdonald et al. 1998 eq.(26)"
+    },
+    {
+      "name": "z0_180",
+      "type": "number",
+      "unit": "m",
+      "description": "풍향 180° 공기역학적 조도길이 z0 = H·(z0/H), Macdonald et al. 1998",
+      "source": "Macdonald et al. 1998 eq.(26)"
+    },
+    {
+      "name": "z0_225",
+      "type": "number",
+      "unit": "m",
+      "description": "풍향 225° 공기역학적 조도길이 z0 = H·(z0/H), Macdonald et al. 1998",
+      "source": "Macdonald et al. 1998 eq.(26)"
+    },
+    {
+      "name": "z0_270",
+      "type": "number",
+      "unit": "m",
+      "description": "풍향 270° 공기역학적 조도길이 z0 = H·(z0/H), Macdonald et al. 1998",
+      "source": "Macdonald et al. 1998 eq.(26)"
+    },
+    {
+      "name": "z0_315",
+      "type": "number",
+      "unit": "m",
+      "description": "풍향 315° 공기역학적 조도길이 z0 = H·(z0/H), Macdonald et al. 1998",
+      "source": "Macdonald et al. 1998 eq.(26)"
+    },
+    {
+      "name": "zd_000",
+      "type": "number",
+      "unit": "m",
+      "description": "풍향 0° 영면변위 zd = H·(zd/H) (λp 만의 함수이므로 방위 불변)",
+      "source": "Macdonald et al. 1998 eq.(23)"
+    },
+    {
+      "name": "zd_045",
+      "type": "number",
+      "unit": "m",
+      "description": "풍향 45° 영면변위 zd = H·(zd/H) (λp 만의 함수이므로 방위 불변)",
+      "source": "Macdonald et al. 1998 eq.(23)"
+    },
+    {
+      "name": "zd_090",
+      "type": "number",
+      "unit": "m",
+      "description": "풍향 90° 영면변위 zd = H·(zd/H) (λp 만의 함수이므로 방위 불변)",
+      "source": "Macdonald et al. 1998 eq.(23)"
+    },
+    {
+      "name": "zd_135",
+      "type": "number",
+      "unit": "m",
+      "description": "풍향 135° 영면변위 zd = H·(zd/H) (λp 만의 함수이므로 방위 불변)",
+      "source": "Macdonald et al. 1998 eq.(23)"
+    },
+    {
+      "name": "zd_180",
+      "type": "number",
+      "unit": "m",
+      "description": "풍향 180° 영면변위 zd = H·(zd/H) (λp 만의 함수이므로 방위 불변)",
+      "source": "Macdonald et al. 1998 eq.(23)"
+    },
+    {
+      "name": "zd_225",
+      "type": "number",
+      "unit": "m",
+      "description": "풍향 225° 영면변위 zd = H·(zd/H) (λp 만의 함수이므로 방위 불변)",
+      "source": "Macdonald et al. 1998 eq.(23)"
+    },
+    {
+      "name": "zd_270",
+      "type": "number",
+      "unit": "m",
+      "description": "풍향 270° 영면변위 zd = H·(zd/H) (λp 만의 함수이므로 방위 불변)",
+      "source": "Macdonald et al. 1998 eq.(23)"
+    },
+    {
+      "name": "zd_315",
+      "type": "number",
+      "unit": "m",
+      "description": "풍향 315° 영면변위 zd = H·(zd/H) (λp 만의 함수이므로 방위 불변)",
+      "source": "Macdonald et al. 1998 eq.(23)"
+    },
+    {
+      "name": "terrain_elev_mean",
+      "type": "number",
+      "unit": "m",
+      "description": "셀 내 지형 표고 평균 (도메인 최저점=0 정규화)",
+      "source": "terrain.json"
+    },
+    {
+      "name": "terrain_elev_std",
+      "type": "number",
+      "unit": "m",
+      "description": "셀 내 지형 표고 표준편차",
+      "source": "terrain.json"
+    },
+    {
+      "name": "s_mean_h2_d000",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m 높이·풍향 0° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h2_d000",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·0° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h2_d000",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·0° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h2_d000",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·0° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h2_d045",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m 높이·풍향 45° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h2_d045",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·45° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h2_d045",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·45° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h2_d045",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·45° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h2_d090",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m 높이·풍향 90° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h2_d090",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·90° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h2_d090",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·90° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h2_d090",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·90° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h2_d135",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m 높이·풍향 135° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h2_d135",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·135° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h2_d135",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·135° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h2_d135",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·135° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h2_d180",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m 높이·풍향 180° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h2_d180",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·180° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h2_d180",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·180° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h2_d180",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·180° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h2_d225",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m 높이·풍향 225° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h2_d225",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·225° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h2_d225",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·225° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h2_d225",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·225° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h2_d270",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m 높이·풍향 270° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h2_d270",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·270° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h2_d270",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·270° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h2_d270",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·270° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h2_d315",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m 높이·풍향 315° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h2_d315",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·315° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h2_d315",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·315° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h2_d315",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "2m·315° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h10_d000",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m 높이·풍향 0° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h10_d000",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·0° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h10_d000",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·0° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h10_d000",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·0° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h10_d045",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m 높이·풍향 45° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h10_d045",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·45° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h10_d045",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·45° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h10_d045",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·45° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h10_d090",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m 높이·풍향 90° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h10_d090",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·90° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h10_d090",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·90° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h10_d090",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·90° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h10_d135",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m 높이·풍향 135° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h10_d135",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·135° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h10_d135",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·135° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h10_d135",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·135° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h10_d180",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m 높이·풍향 180° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h10_d180",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·180° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h10_d180",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·180° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h10_d180",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·180° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h10_d225",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m 높이·풍향 225° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h10_d225",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·225° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h10_d225",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·225° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h10_d225",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·225° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h10_d270",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m 높이·풍향 270° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h10_d270",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·270° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h10_d270",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·270° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h10_d270",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·270° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h10_d315",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m 높이·풍향 315° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h10_d315",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·315° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h10_d315",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·315° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h10_d315",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "10m·315° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h40_d000",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m 높이·풍향 0° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h40_d000",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·0° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h40_d000",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·0° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h40_d000",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·0° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h40_d045",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m 높이·풍향 45° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h40_d045",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·45° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h40_d045",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·45° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h40_d045",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·45° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h40_d090",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m 높이·풍향 90° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h40_d090",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·90° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h40_d090",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·90° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h40_d090",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·90° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h40_d135",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m 높이·풍향 135° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h40_d135",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·135° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h40_d135",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·135° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h40_d135",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·135° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h40_d180",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m 높이·풍향 180° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h40_d180",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·180° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h40_d180",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·180° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h40_d180",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·180° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h40_d225",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m 높이·풍향 225° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h40_d225",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·225° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h40_d225",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·225° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h40_d225",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·225° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h40_d270",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m 높이·풍향 270° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h40_d270",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·270° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h40_d270",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·270° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h40_d270",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·270° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h40_d315",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m 높이·풍향 315° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h40_d315",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·315° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h40_d315",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·315° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h40_d315",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "40m·315° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h90_d000",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m 높이·풍향 0° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h90_d000",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·0° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h90_d000",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·0° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h90_d000",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·0° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h90_d045",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m 높이·풍향 45° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h90_d045",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·45° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h90_d045",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·45° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h90_d045",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·45° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h90_d090",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m 높이·풍향 90° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h90_d090",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·90° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h90_d090",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·90° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h90_d090",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·90° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h90_d135",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m 높이·풍향 135° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h90_d135",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·135° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h90_d135",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·135° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h90_d135",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·135° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h90_d180",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m 높이·풍향 180° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h90_d180",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·180° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h90_d180",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·180° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h90_d180",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·180° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h90_d225",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m 높이·풍향 225° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h90_d225",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·225° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h90_d225",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·225° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h90_d225",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·225° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h90_d270",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m 높이·풍향 270° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h90_d270",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·270° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h90_d270",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·270° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h90_d270",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·270° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_mean_h90_d315",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m 높이·풍향 315° 의 셀 평균 풍속비 U/U0 (건물내부 제외)",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_std_h90_d315",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·315° 셀 내 풍속비 표준편차",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_min_h90_d315",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·315° 셀 내 풍속비 최솟값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "s_max_h90_d315",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "90m·315° 셀 내 풍속비 최댓값",
+      "source": "diagnostic model v3 (exact(해석적 광선추적, v3))"
+    },
+    {
+      "name": "ventilation_index",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "환기지수 = 보행자 2m 슬라이스의 8방위 평균 풍속비",
+      "source": "derived (논문 3.5)"
+    },
+    {
+      "name": "stagnation_potential",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "오염 정체 잠재도 = 1/max(ventilation_index, 0.05)  (OSPM 원리 C ∝ 1/U)",
+      "source": "derived (논문 3.5)"
+    },
+    {
+      "name": "district_name",
+      "type": "string",
+      "unit": "",
+      "description": "셀 중심이 속한 행정/통계 단위명",
+      "source": "districts.json"
+    },
+    {
+      "name": "aqi",
+      "type": "number",
+      "unit": "AQI",
+      "description": "해당 단위의 US EPA AQI (0~500) 정규화값",
+      "source": "districts.json / EPA 40CFR58 AppG"
+    },
+    {
+      "name": "pm25",
+      "type": "number",
+      "unit": "ug/m3",
+      "description": "초미세먼지 PM2.5 농도",
+      "source": "districts.json"
+    },
+    {
+      "name": "no2",
+      "type": "number",
+      "unit": "ppb",
+      "description": "이산화질소 NO2 농도",
+      "source": "districts.json"
+    },
+    {
+      "name": "o3",
+      "type": "number",
+      "unit": "ppb",
+      "description": "오존 O3 농도",
+      "source": "districts.json"
+    },
+    {
+      "name": "air_measure",
+      "type": "string",
+      "unit": "",
+      "description": "대기질 측정 성격 (realtime | annual_mean)",
+      "source": "meta.json"
+    },
+    {
+      "name": "air_observed_at",
+      "type": "string",
+      "unit": "",
+      "description": "aqi/pm25/no2/o3 의 **관측 시점**. 서울은 YYYYMMDDHHMM 형식의 단일 실시간 스냅샷(예: 202606241900 = 2026-06-24 19:00 KST), 뉴욕은 NYCCAS 연평균의 대상 연도(예: 2024). CSV 생성일과 무관하며, 생성일보다 훨씬 오래된 값일 수 있다. timeseries CSV 와의 조인 키로도 쓴다.",
+      "source": "meta.json air.measuredAt"
+    },
+    {
+      "name": "air_source",
+      "type": "string",
+      "unit": "",
+      "description": "대기질 원자료 출처 기관·데이터셋명",
+      "source": "meta.json air.source"
+    }
+  ],
+  "buildings_columns": [
+    {
+      "name": "site",
+      "type": "string",
+      "unit": "",
+      "description": "사이트 식별자",
+      "source": "sites.json"
+    },
+    {
+      "name": "idx",
+      "type": "integer",
+      "unit": "index",
+      "description": "buildings.json 내 0-기반 순번",
+      "source": "buildings.json"
+    },
+    {
+      "name": "lat",
+      "type": "number",
+      "unit": "deg",
+      "description": "발자국 중심 위도 (WGS84)",
+      "source": "derived"
+    },
+    {
+      "name": "lon",
+      "type": "number",
+      "unit": "deg",
+      "description": "발자국 중심 경도 (WGS84)",
+      "source": "derived"
+    },
+    {
+      "name": "x",
+      "type": "number",
+      "unit": "m",
+      "description": "발자국 중심 로컬 x (동쪽 +)",
+      "source": "buildings.json"
+    },
+    {
+      "name": "z",
+      "type": "number",
+      "unit": "m",
+      "description": "발자국 중심 로컬 z (남쪽 +)",
+      "source": "buildings.json"
+    },
+    {
+      "name": "height_m",
+      "type": "number",
+      "unit": "m",
+      "description": "옥상까지 높이. 출처가 사이트마다 다르므로 **반드시 height_source 와 함께 읽어라** (NYC 는 height_roof(ft)×0.3048).",
+      "source": "buildings.json"
+    },
+    {
+      "name": "height_source",
+      "type": "string",
+      "unit": "",
+      "description": "height_m 의 출처: measured(NYC height_roof, 사진측량 실측 — LiDAR 아님) | osm_height(OSM height 태그) | osm_levels(OSM building:levels×3.3 m 환산, 실측 아님) | default_fallback(태그가 전혀 없어 3층×3.3 m = 9.9 m 상수로 대체). 판정은 buildings.json 의 bin/levels/height 필드로 사후 추정한 것이며 근사다 (schema caveats 참조).",
+      "source": "derived from buildings.json"
+    },
+    {
+      "name": "height_imputed",
+      "type": "integer",
+      "unit": "0/1",
+      "description": "height_m 이 관측·신고값이 아니라 **9.9 m 상수 대체값**이면 1 (= height_source == 'default_fallback'), 아니면 0. 주의: 0 이라고 실측이라는 뜻은 아니다 — osm_levels 는 층수×3.3 m 환산 추정치다.",
+      "source": "derived from buildings.json"
+    },
+    {
+      "name": "base_elev_m",
+      "type": "number",
+      "unit": "m",
+      "description": "기저 지형 표고 (도메인 최저점=0 정규화)",
+      "source": "buildings.json"
+    },
+    {
+      "name": "footprint_area_m2",
+      "type": "number",
+      "unit": "m2",
+      "description": "발자국 면적 (shoelace)",
+      "source": "derived"
+    },
+    {
+      "name": "perimeter_m",
+      "type": "number",
+      "unit": "m",
+      "description": "발자국 둘레",
+      "source": "derived"
+    },
+    {
+      "name": "compactness",
+      "type": "number",
+      "unit": "dimensionless",
+      "description": "형상 조밀도 4πA/P² (원=1, 세장할수록 0)",
+      "source": "derived"
+    },
+    {
+      "name": "n_neighbors_50m",
+      "type": "integer",
+      "unit": "count",
+      "description": "중심간 거리 50m 이내 이웃 건물 수 (자기 제외)",
+      "source": "derived"
+    },
+    {
+      "name": "mean_neighbor_height_m",
+      "type": "number",
+      "unit": "m",
+      "description": "50m 이웃 건물 평균높이 (없으면 공란)",
+      "source": "derived"
+    },
+    {
+      "name": "max_neighbor_height_m",
+      "type": "number",
+      "unit": "m",
+      "description": "50m 이웃 건물 최고높이 (없으면 공란)",
+      "source": "derived"
+    },
+    {
+      "name": "district",
+      "type": "string",
+      "unit": "",
+      "description": "중심점이 속한 행정/통계 단위명",
+      "source": "districts.json"
+    },
+    {
+      "name": "year_built",
+      "type": "integer",
+      "unit": "year",
+      "description": "준공연도 (NYC construction_year). ⚠ **seoul_gangnam 은 4,572행 전부 공란**이다 — OSM 에 준공연도 태그를 수집하지 않았기 때문이며, 이 컬럼은 사실상 nyc_bronx 전용이다(브롱크스 결측 158/9,239 = 1.71%, 범위 1800~2026).",
+      "source": "buildings.json"
+    }
+  ]
+}

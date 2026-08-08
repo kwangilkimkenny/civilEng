@@ -1,0 +1,211 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "buildings",
+  "description": "건물 단위 형태 지표 연구 데이터셋. 사이트별로 dataset/out/<site_id>_buildings.csv 1개가 이 스키마를 따른다.",
+  "type": "object",
+  "note": "CSV 1행 = 이 객체 1개. 결측은 빈 문자열로 기록된다.",
+  "caveats": [
+    "좌표계·단위는 morphology_cells 와 동일(로컬미터, 동 +x, 남 +z).",
+    "x,z 는 발자국 다각형의 면적가중 중심이다.",
+    "n_neighbors_50m 및 이웃 통계는 **중심점 간 거리** 50m 기준이며 외벽 간 거리가 아니다. 또한 도메인(사이트 반경) 밖 건물은 집계에서 제외되므로 경계 부근 값은 과소평가된다.",
+    "⚠⚠ [최우선] **seoul_gangnam 의 height_m 73.51%(3,361/4,572행, height_source='default_fallback')는 실측이 아니라 9.90 m 상수 대체값이다.** OSM 에 height 태그도 building:levels 태그도 없을 때 fetch_data.parse_height 가 3층×3.3 m = 9.9 m 를 돌려주기 때문이다(height_m 이 정확히 9.90 m 인 행은 3,368행 = 73.67% 이고, 그중 7행은 levels='3' 이 명시돼 osm_levels 로 분류된다). 그 결과 강남 높이는 p5=p25=p50=9.90 m, 고유값 169개뿐인 계단형 분포다(평균 19.63 m, p95 69.00 m, 최대 204.00 m 는 실측 태그가 있는 상위 26%가 만든다). → **강남 높이 중앙값 9.90 m 를 도시 대표 높이로 인용하지 말라.** 두 도시 높이를 비교할 때는 상위 분포(p95, 최대, h_area_weighted_mean, lambda_f)처럼 실측값이 지배하는 지표를 쓰고, 중앙값·p25·최빈값 비교는 무효로 간주하라. 분석 시 height_imputed==0 으로 필터링해 민감도를 확인할 것을 권장한다.",
+    "nyc_bronx 의 height_m 은 NYC Building Footprints 의 height_roof(ft)×0.3048 이며 **사진측량(photogrammetry) 기반 실측이다 — LiDAR 가 아니다.** (같은 데이터셋에서 LiDAR 유래인 것은 ground_elevation 쪽이며 본 CSV 의 base_elev_m 계열이다.) 문서·논문에서 브롱크스 높이를 'LiDAR 실측'이라고 쓰지 말 것. 상수 대체는 29동(0.31%)뿐인데, 이는 sources_nyc.py 가 height_roof 결측 또는 ≤0.5 m 인 건물에 같은 9.9 m 폴백을 적용한 결과다(height_source='default_fallback').",
+    "height_source 판정은 **사후 추정**이며 근사다. buildings.json 에 OSM 의 `levels` 원문은 보존돼 있지만 `height` 태그 원문은 보존돼 있지 않기 때문에, height==9.9 이고 levels 가 공란인 건물을 'default_fallback' 으로 판정한다. 따라서 **height=9.9 를 명시한 OSM 건물은 'default_fallback' 으로 오분류된다.** 오분류 상한은 작다(강남에서 height==9.9 인 3,399동 중 3,392동 = 99.8%가 levels 공란). NYC 도 실제 옥상고가 정확히 9.90 m(32.48 ft)인 건물은 구분되지 않는다. 'osm_levels' 는 층수×3.3 m 환산이므로 **실측이 아니다** — height_imputed==0 을 '실측'과 동일시하지 말라. 엄밀히 실측인 것은 height_source=='measured' 뿐이다.",
+    "year_built 는 **seoul_gangnam 전 행(4,572/4,572 = 100%) 결측**이다. OSM 수집 시 준공연도 태그를 가져오지 않았기 때문이며, 사실상 nyc_bronx 전용 컬럼이다(브롱크스 결측 158/9,239 = 1.71%, 범위 1800~2026). 건축연한을 도시 간 비교 변수로 쓸 수 없다.",
+    "height_m 은 서울 OSM 태그 기반 추정, 뉴욕은 height_roof(피트)×0.3048 이다 — 출처가 다르다."
+  ],
+  "references": [
+    "Macdonald, R.W., Griffiths, R.F., Hall, D.J. (1998) An improved method for the estimation of surface roughness of obstacle arrays. Atmos. Environ. 32(11), 1857-1864. doi:10.1016/S1352-2310(97)00403-2  — zd/H, z0/H 식과 A=4.43, beta=1.0(staggered array, Hall et al. 1996 풍동자료 적합), Cd=1.2, kappa=0.4",
+    "Grimmond, C.S.B., Oke, T.R. (1999) Aerodynamic properties of urban areas derived from analysis of surface form. J. Appl. Meteorol. 38, 1262-1292. — lambda_p/lambda_f 정의",
+    "US EPA, 40 CFR Part 58 Appendix G (AQI); PM2.5 breakpoint 2024 개정 반영",
+    "본 프로젝트 논문 paper/논문.md 3.2(진단모델), 3.5(C ∝ 1/U 정체 잠재도)"
+  ],
+  "columnOrder": [
+    "site",
+    "idx",
+    "lat",
+    "lon",
+    "x",
+    "z",
+    "height_m",
+    "height_source",
+    "height_imputed",
+    "base_elev_m",
+    "footprint_area_m2",
+    "perimeter_m",
+    "compactness",
+    "n_neighbors_50m",
+    "mean_neighbor_height_m",
+    "max_neighbor_height_m",
+    "district",
+    "year_built"
+  ],
+  "properties": {
+    "site": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "",
+      "description": "사이트 식별자",
+      "source": "sites.json"
+    },
+    "idx": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "unit": "index",
+      "description": "buildings.json 내 0-기반 순번",
+      "source": "buildings.json"
+    },
+    "lat": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "unit": "deg",
+      "description": "발자국 중심 위도 (WGS84)",
+      "source": "derived"
+    },
+    "lon": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "unit": "deg",
+      "description": "발자국 중심 경도 (WGS84)",
+      "source": "derived"
+    },
+    "x": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "unit": "m",
+      "description": "발자국 중심 로컬 x (동쪽 +)",
+      "source": "buildings.json"
+    },
+    "z": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "unit": "m",
+      "description": "발자국 중심 로컬 z (남쪽 +)",
+      "source": "buildings.json"
+    },
+    "height_m": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "unit": "m",
+      "description": "옥상까지 높이. 출처가 사이트마다 다르므로 **반드시 height_source 와 함께 읽어라** (NYC 는 height_roof(ft)×0.3048).",
+      "source": "buildings.json"
+    },
+    "height_source": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "",
+      "description": "height_m 의 출처: measured(NYC height_roof, 사진측량 실측 — LiDAR 아님) | osm_height(OSM height 태그) | osm_levels(OSM building:levels×3.3 m 환산, 실측 아님) | default_fallback(태그가 전혀 없어 3층×3.3 m = 9.9 m 상수로 대체). 판정은 buildings.json 의 bin/levels/height 필드로 사후 추정한 것이며 근사다 (schema caveats 참조).",
+      "source": "derived from buildings.json"
+    },
+    "height_imputed": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "unit": "0/1",
+      "description": "height_m 이 관측·신고값이 아니라 **9.9 m 상수 대체값**이면 1 (= height_source == 'default_fallback'), 아니면 0. 주의: 0 이라고 실측이라는 뜻은 아니다 — osm_levels 는 층수×3.3 m 환산 추정치다.",
+      "source": "derived from buildings.json"
+    },
+    "base_elev_m": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "unit": "m",
+      "description": "기저 지형 표고 (도메인 최저점=0 정규화)",
+      "source": "buildings.json"
+    },
+    "footprint_area_m2": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "unit": "m2",
+      "description": "발자국 면적 (shoelace)",
+      "source": "derived"
+    },
+    "perimeter_m": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "unit": "m",
+      "description": "발자국 둘레",
+      "source": "derived"
+    },
+    "compactness": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "unit": "dimensionless",
+      "description": "형상 조밀도 4πA/P² (원=1, 세장할수록 0)",
+      "source": "derived"
+    },
+    "n_neighbors_50m": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "unit": "count",
+      "description": "중심간 거리 50m 이내 이웃 건물 수 (자기 제외)",
+      "source": "derived"
+    },
+    "mean_neighbor_height_m": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "unit": "m",
+      "description": "50m 이웃 건물 평균높이 (없으면 공란)",
+      "source": "derived"
+    },
+    "max_neighbor_height_m": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "unit": "m",
+      "description": "50m 이웃 건물 최고높이 (없으면 공란)",
+      "source": "derived"
+    },
+    "district": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "",
+      "description": "중심점이 속한 행정/통계 단위명",
+      "source": "districts.json"
+    },
+    "year_built": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "unit": "year",
+      "description": "준공연도 (NYC construction_year). ⚠ **seoul_gangnam 은 4,572행 전부 공란**이다 — OSM 에 준공연도 태그를 수집하지 않았기 때문이며, 이 컬럼은 사실상 nyc_bronx 전용이다(브롱크스 결측 158/9,239 = 1.71%, 범위 1800~2026).",
+      "source": "buildings.json"
+    }
+  },
+  "required": [
+    "site",
+    "idx"
+  ]
+}

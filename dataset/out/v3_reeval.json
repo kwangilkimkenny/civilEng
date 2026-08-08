@@ -1,0 +1,3108 @@
+{
+ "meta": {
+  "task": "[B1] h₀ / C / Conf 결론을 v3(최근접 샘플러) 기반에서 재평가",
+  "generated": "2026-08-09T00:53:10",
+  "python": "3.11.15",
+  "sampler_v2": "bilinear (research/validation/diagnostic_model._make_sampler 원본)",
+  "sampler_v3": "nearest / piecewise-constant (dataset/model_v3.sample_nearest 와 동일 semantics)",
+  "how": "dataset/*.py 를 읽기전용으로 import 한 뒤 런타임에 EX.sample_bilinear 와 BM.set_sampler 만 교체. 파일 수정 없음. 파라미터(h₀·C·계수) 미변경.",
+  "cfd_recomputed": 0,
+  "results_json_md5": "d388db506c971e6cbe974bec78e50c1a",
+  "results_json_md5_expected": "d388db506c971e6cbe974bec78e50c1a",
+  "results_json_unchanged": true,
+  "reproduction_checks": {
+   "h0_sweep_csv_4dp": {
+    "n_compared": 208,
+    "n_mismatch": 0,
+    "sample": []
+   },
+   "v2_baseline_r": {
+    "single": 0.3319,
+    "aligned": 0.2422,
+    "staggered": 0.2001,
+    "canyon": 0.7614,
+    "gangnam": 0.2721
+   },
+   "v2_baseline_sign": {
+    "gangnam": 0.6861,
+    "bronx": 0.866
+   },
+   "v2_K7_mac_dr": {
+    "single": 0.0581,
+    "aligned": 0.1643,
+    "staggered": 0.1935,
+    "canyon": -0.0181,
+    "gangnam": -0.0988
+   },
+   "note": "[V4]/[V3] 가 보고한 v2 수치(게재 baseline, K7_mac Δr, 부호 +0.686/+0.866, dx=3.03 스텝표 +0.681/+0.765/+0.912)를 전부 재현했다."
+  }
+ },
+ "h0": {
+  "question": "v2 에서 'canyon 만 혼자 높은 h₀ 를 선호'하던 갈등이 v3 에서도 존재하는가",
+  "verdict": "존속 — 단일 상수로 해결되지 않는다. 다만 갈등의 **비용**은 절반 가까이 줄었다.",
+  "conflict": {
+   "tolerance": 0.02,
+   "v2": {
+    "intersection": [],
+    "canyon_min_allowed": 60,
+    "others_max_allowed": 45,
+    "minimax_h0": 4,
+    "minimax_worst_loss": 0.0927,
+    "minimax_binding": "canyon|h2|bbox"
+   },
+   "v3": {
+    "intersection": [],
+    "canyon_min_allowed": 80,
+    "others_max_allowed": 60,
+    "minimax_h0": 4,
+    "minimax_worst_loss": 0.0541,
+    "minimax_binding": "canyon|h10|bbox"
+   },
+   "note": "'허용 h₀' = 그 창의 최적 pearson 대비 손실 ≤ 0.02 인 h₀. canyon 을 빼면 v2·v3 모두 {4,6} 이 전 창 공통 — 갈등은 정확히 canyon 축이다."
+  },
+  "per_window": [
+   {
+    "window": "aligned|h2|bbox",
+    "grade": "유효",
+    "dhbar": 38.0,
+    "h0_opt_v2": 4.0,
+    "h0_opt_v3": 4.0,
+    "r_110_v2": 0.24218582449802306,
+    "r_110_v3": 0.2962700844025413,
+    "r_best_v2": 0.44447537841707974,
+    "r_best_v3": 0.44151447401882427
+   },
+   {
+    "window": "aligned|h10|bbox",
+    "grade": "유효",
+    "dhbar": 30.0,
+    "h0_opt_v2": 4.0,
+    "h0_opt_v3": 4.0,
+    "r_110_v2": 0.18639080760512539,
+    "r_110_v3": 0.23642203774458834,
+    "r_best_v2": 0.43113208818019016,
+    "r_best_v3": 0.431305312496851
+   },
+   {
+    "window": "bronx|h2|bbox",
+    "grade": "무효",
+    "dhbar": 7.968486151451937,
+    "h0_opt_v2": 6.0,
+    "h0_opt_v3": 6.0,
+    "r_110_v2": 0.22811544476833645,
+    "r_110_v3": 0.23158878664429028,
+    "r_best_v2": 0.33800880551075874,
+    "r_best_v3": 0.34319174320362816
+   },
+   {
+    "window": "bronx|h2|poly",
+    "grade": "부분유효",
+    "dhbar": 7.492408759124088,
+    "h0_opt_v2": 4.0,
+    "h0_opt_v3": 4.0,
+    "r_110_v2": 0.12977473579690615,
+    "r_110_v3": 0.12011738082878796,
+    "r_best_v2": 0.37888015588201407,
+    "r_best_v3": 0.4394143520096826
+   },
+   {
+    "window": "bronx|h10|bbox",
+    "grade": "부분유효",
+    "dhbar": 2.337765071544629,
+    "h0_opt_v2": 4.0,
+    "h0_opt_v3": 4.0,
+    "r_110_v2": 0.05750416213331894,
+    "r_110_v3": 0.046039924146810754,
+    "r_best_v2": 0.11463402527425118,
+    "r_best_v3": 0.10806256725446381
+   },
+   {
+    "window": "bronx|h10|poly",
+    "grade": "부분유효",
+    "dhbar": 2.3849029754204403,
+    "h0_opt_v2": 4.0,
+    "h0_opt_v3": 4.0,
+    "r_110_v2": 0.01428412702112425,
+    "r_110_v3": 0.045577341891506175,
+    "r_best_v2": 0.08192736004486452,
+    "r_best_v3": 0.13391357366830864
+   },
+   {
+    "window": "canyon|h2|bbox",
+    "grade": "부분유효",
+    "dhbar": 48.0,
+    "h0_opt_v2": 150.0,
+    "h0_opt_v3": 150.0,
+    "r_110_v2": 0.7614284489991731,
+    "r_110_v3": 0.7859242669114361,
+    "r_best_v2": 0.7653570144691658,
+    "r_best_v3": 0.7879901764795942
+   },
+   {
+    "window": "canyon|h10|bbox",
+    "grade": "부분유효",
+    "dhbar": 40.0,
+    "h0_opt_v2": 110.0,
+    "h0_opt_v3": 150.0,
+    "r_110_v2": 0.7735958842661717,
+    "r_110_v3": 0.7812826835833999,
+    "r_best_v2": 0.7735958842661717,
+    "r_best_v3": 0.7816942974312757
+   },
+   {
+    "window": "gangnam|h2|bbox",
+    "grade": "무효",
+    "dhbar": 44.22368055411747,
+    "h0_opt_v2": 6.0,
+    "h0_opt_v3": 4.0,
+    "r_110_v2": 0.2721201467595046,
+    "r_110_v3": 0.23281030809899794,
+    "r_best_v2": 0.2914610094034752,
+    "r_best_v3": 0.299244196022773
+   },
+   {
+    "window": "gangnam|h2|poly",
+    "grade": "부분유효",
+    "dhbar": 40.42436284239777,
+    "h0_opt_v2": 4.0,
+    "h0_opt_v3": 4.0,
+    "r_110_v2": 0.23986442749362788,
+    "r_110_v3": 0.20146534865360025,
+    "r_best_v2": 0.33901212845157147,
+    "r_best_v3": 0.3020353002934518
+   },
+   {
+    "window": "gangnam|h10|bbox",
+    "grade": "부분유효",
+    "dhbar": 56.449944586018454,
+    "h0_opt_v2": 4.0,
+    "h0_opt_v3": 4.0,
+    "r_110_v2": 0.32917804328512323,
+    "r_110_v3": 0.3137998891950171,
+    "r_best_v2": 0.4744597253792471,
+    "r_best_v3": 0.4631593950955711
+   },
+   {
+    "window": "gangnam|h10|poly",
+    "grade": "부분유효",
+    "dhbar": 55.59267433987814,
+    "h0_opt_v2": 4.0,
+    "h0_opt_v3": 4.0,
+    "r_110_v2": 0.2386933174466065,
+    "r_110_v3": 0.32427900518250335,
+    "r_best_v2": 0.5030394373988814,
+    "r_best_v3": 0.5138995892306445
+   },
+   {
+    "window": "single|h2|bbox",
+    "grade": "유효",
+    "dhbar": 58.0,
+    "h0_opt_v2": 4.0,
+    "h0_opt_v3": 4.0,
+    "r_110_v2": 0.3318684511782987,
+    "r_110_v3": 0.37446501243286534,
+    "r_best_v2": 0.4311901163369919,
+    "r_best_v3": 0.43225744182815595
+   },
+   {
+    "window": "single|h10|bbox",
+    "grade": "유효",
+    "dhbar": 50.0,
+    "h0_opt_v2": 4.0,
+    "h0_opt_v3": 4.0,
+    "r_110_v2": 0.3093432137137954,
+    "r_110_v3": 0.34676456719460497,
+    "r_best_v2": 0.4282841565925407,
+    "r_best_v3": 0.4286047585849061
+   },
+   {
+    "window": "staggered|h2|bbox",
+    "grade": "유효",
+    "dhbar": 38.0,
+    "h0_opt_v2": 4.0,
+    "h0_opt_v3": 4.0,
+    "r_110_v2": 0.2001292065777103,
+    "r_110_v3": 0.2710313627515222,
+    "r_best_v2": 0.44181595666577034,
+    "r_best_v3": 0.4414203891186327
+   },
+   {
+    "window": "staggered|h10|bbox",
+    "grade": "유효",
+    "dhbar": 30.0,
+    "h0_opt_v2": 4.0,
+    "h0_opt_v3": 4.0,
+    "r_110_v2": 0.1288878936415321,
+    "r_110_v3": 0.1930697801087818,
+    "r_best_v2": 0.4294121239985118,
+    "r_best_v3": 0.4306743035304987
+   }
+  ],
+  "recommendation_180": {
+   "rule": "h₀ = 1.80·Δh̄",
+   "per_window": [
+    {
+     "window": "aligned|h10|bbox",
+     "grade": "유효",
+     "h0_rec": 54.0,
+     "d_r_v2": 0.1336625324221798,
+     "d_r_v3": 0.12436938691668867,
+     "step_spread_v2": {
+      "min": 0.06315050711211607,
+      "max": 0.13425628698245934,
+      "spread": 0.07110577987034326
+     },
+     "step_spread_v3": {
+      "min": 0.12364331825403813,
+      "max": 0.12436938691668867,
+      "spread": 0.0007260686626505419
+     }
+    },
+    {
+     "window": "aligned|h2|bbox",
+     "grade": "유효",
+     "h0_rec": 68.4,
+     "d_r_v2": 0.0912176119253375,
+     "d_r_v3": 0.08054052556230717,
+     "step_spread_v2": {
+      "min": 0.05119004501318728,
+      "max": 0.09254286816859478,
+      "spread": 0.041352823155407496
+     },
+     "step_spread_v3": {
+      "min": 0.08054052556230717,
+      "max": 0.08073597841285052,
+      "spread": 0.00019545285054334283
+     }
+    },
+    {
+     "window": "bronx|h10|bbox",
+     "grade": "부분유효",
+     "h0_rec": 4.207977128780333,
+     "d_r_v2": 0.05705412237009655,
+     "d_r_v3": 0.062022643107653055,
+     "step_spread_v2": {
+      "min": 0.05705412237009655,
+      "max": 0.06998281858840083,
+      "spread": 0.01292869621830428
+     },
+     "step_spread_v3": {
+      "min": 0.062022643107653055,
+      "max": 0.0745464057672656,
+      "spread": 0.012523762659612539
+     }
+    },
+    {
+     "window": "bronx|h10|poly",
+     "grade": "부분유효",
+     "h0_rec": 4.292825355756793,
+     "d_r_v2": 0.06750142049093834,
+     "d_r_v3": 0.08830678260968003,
+     "step_spread_v2": {
+      "min": 0.06750142049093834,
+      "max": 0.11713365705767192,
+      "spread": 0.04963223656673359
+     },
+     "step_spread_v3": {
+      "min": 0.08830678260968003,
+      "max": 0.12100498253245773,
+      "spread": 0.0326981999227777
+     }
+    },
+    {
+     "window": "bronx|h2|bbox",
+     "grade": "무효",
+     "h0_rec": 14.343275072613487,
+     "d_r_v2": 0.06754706122092902,
+     "d_r_v3": 0.054308858877121,
+     "step_spread_v2": {
+      "min": 0.05582028299443609,
+      "max": 0.08311799773329612,
+      "spread": 0.02729771473886003
+     },
+     "step_spread_v3": {
+      "min": 0.05143395740768053,
+      "max": 0.06096231295548882,
+      "spread": 0.009528355547808287
+     }
+    },
+    {
+     "window": "bronx|h2|poly",
+     "grade": "부분유효",
+     "h0_rec": 13.486335766423359,
+     "d_r_v2": 0.16295825217334567,
+     "d_r_v3": 0.204408950398495,
+     "step_spread_v2": {
+      "min": 0.16295825217334567,
+      "max": 0.22654824486434944,
+      "spread": 0.06358999269100377
+     },
+     "step_spread_v3": {
+      "min": 0.204408950398495,
+      "max": 0.2715752828794801,
+      "spread": 0.06716633248098508
+     }
+    },
+    {
+     "window": "canyon|h10|bbox",
+     "grade": "부분유효",
+     "h0_rec": 72.0,
+     "d_r_v2": -0.008812312196789351,
+     "d_r_v3": -0.012506912936391057,
+     "step_spread_v2": {
+      "min": -0.012135962733890504,
+      "max": 0.005231739592854834,
+      "spread": 0.017367702326745338
+     },
+     "step_spread_v3": {
+      "min": -0.012506912936391057,
+      "max": -0.009405121306243935,
+      "spread": 0.0031017916301471216
+     }
+    },
+    {
+     "window": "canyon|h2|bbox",
+     "grade": "부분유효",
+     "h0_rec": 86.4,
+     "d_r_v2": -0.009553708360167001,
+     "d_r_v3": -0.006693491443345856,
+     "step_spread_v2": {
+      "min": -0.014551139262584556,
+      "max": 0.0030099178736551213,
+      "spread": 0.017561057136239677
+     },
+     "step_spread_v3": {
+      "min": -0.006693491443345856,
+      "max": -0.004691817105623941,
+      "spread": 0.002001674337721915
+     }
+    },
+    {
+     "window": "gangnam|h10|bbox",
+     "grade": "부분유효",
+     "h0_rec": 101.60990025483322,
+     "d_r_v2": 0.006088377661521038,
+     "d_r_v3": 0.004901549522001836,
+     "step_spread_v2": {
+      "min": 0.005628486263612065,
+      "max": 0.008915209634805854,
+      "spread": 0.0032867233711937893
+     },
+     "step_spread_v3": {
+      "min": 0.004546899211700983,
+      "max": 0.004901549522001836,
+      "spread": 0.0003546503103008525
+     }
+    },
+    {
+     "window": "gangnam|h10|poly",
+     "grade": "부분유효",
+     "h0_rec": 100.06681381178065,
+     "d_r_v2": 0.014982236642722135,
+     "d_r_v3": 0.012480755638018814,
+     "step_spread_v2": {
+      "min": 0.014104529661411416,
+      "max": 0.016844784643344615,
+      "spread": 0.002740254981933199
+     },
+     "step_spread_v3": {
+      "min": 0.012355626963110378,
+      "max": 0.012863337494059546,
+      "spread": 0.0005077105309491681
+     }
+    },
+    {
+     "window": "gangnam|h2|bbox",
+     "grade": "무효",
+     "h0_rec": 79.60262499741145,
+     "d_r_v2": 0.0006473288062126548,
+     "d_r_v3": -0.008513672380243198,
+     "step_spread_v2": {
+      "min": -0.010837489859840899,
+      "max": 0.0006473288062126548,
+      "spread": 0.011484818666053553
+     },
+     "step_spread_v3": {
+      "min": -0.008513672380243198,
+      "max": -0.006289615849655789,
+      "spread": 0.0022240565305874094
+     }
+    },
+    {
+     "window": "gangnam|h2|poly",
+     "grade": "부분유효",
+     "h0_rec": 72.76385311631599,
+     "d_r_v2": 0.02217280468946567,
+     "d_r_v3": 0.00868330275744153,
+     "step_spread_v2": {
+      "min": 0.02217280468946567,
+      "max": 0.034415280768148704,
+      "spread": 0.012242476078683034
+     },
+     "step_spread_v3": {
+      "min": 0.00868330275744153,
+      "max": 0.009986559934369865,
+      "spread": 0.0013032571769283352
+     }
+    },
+    {
+     "window": "single|h10|bbox",
+     "grade": "유효",
+     "h0_rec": 90.0,
+     "d_r_v2": 0.03241837499992123,
+     "d_r_v3": 0.02768728139911386,
+     "step_spread_v2": {
+      "min": 0.03241837499992123,
+      "max": 0.038884224305098164,
+      "spread": 0.006465849305176935
+     },
+     "step_spread_v3": {
+      "min": 0.02768728139911386,
+      "max": 0.028623219983222203,
+      "spread": 0.0009359385841083423
+     }
+    },
+    {
+     "window": "single|h2|bbox",
+     "grade": "유효",
+     "h0_rec": 104.4,
+     "d_r_v2": 0.007733364269910781,
+     "d_r_v3": 0.006421111103781185,
+     "step_spread_v2": {
+      "min": 0.007733364269910781,
+      "max": 0.011050334198946465,
+      "spread": 0.0033169699290356847
+     },
+     "step_spread_v3": {
+      "min": 0.006421111103781185,
+      "max": 0.006691813674580327,
+      "spread": 0.00027070257079914173
+     }
+    },
+    {
+     "window": "staggered|h10|bbox",
+     "grade": "유효",
+     "h0_rec": 54.0,
+     "d_r_v2": 0.17200698957875546,
+     "d_r_v3": 0.15826861774547482,
+     "step_spread_v2": {
+      "min": 0.0724723034087905,
+      "max": 0.17543275258135618,
+      "spread": 0.10296044917256568
+     },
+     "step_spread_v3": {
+      "min": 0.15826861774547482,
+      "max": 0.16413530271970028,
+      "spread": 0.005866684974225461
+     }
+    },
+    {
+     "window": "staggered|h2|bbox",
+     "grade": "유효",
+     "h0_rec": 68.4,
+     "d_r_v2": 0.11470758332298867,
+     "d_r_v3": 0.09718548367391783,
+     "step_spread_v2": {
+      "min": 0.0619884358641233,
+      "max": 0.11882461967243033,
+      "spread": 0.056836183808307024
+     },
+     "step_spread_v3": {
+      "min": 0.09718548367391783,
+      "max": 0.10212945103497151,
+      "spread": 0.0049439673610536805
+     }
+    }
+   ],
+   "guard_verdict": {
+    "v2": "조건부 — canyon Δr 이 6 스텝조합에서 −0.0146 ~ +0.0030 (폭 0.018) 로 흔들려 가드(−0.02) 통과 판정이 스텝 선택에 좌우됐다.",
+    "v3": "무조건 — canyon Δr −0.0067 ~ −0.0047 (폭 0.0020). 16창 × 6스텝 = 96 조합 전부 Δr ≥ −0.02. 스텝 의존성이 사라졌다.",
+    "changed": true
+   },
+   "bronx_evidence": {
+    "v2_base": 0.16295825217334567,
+    "v3_base": 0.204408950398495,
+    "v3_range": {
+     "min": 0.204408950398495,
+     "max": 0.2715752828794801,
+     "spread": 0.06716633248098508
+    },
+    "note": "[V4] 의 '살아남은 근거'(브롱크스 poly +0.163)는 v3 에서 +0.204 로 커졌고 정밀 스텝에서 +0.272 까지 간다."
+   }
+  }
+ },
+ "C": {
+  "question": "(h₀ × C) 209조합 재보정의 가드∧부호 교집합이 v3 에서도 공집합인가",
+  "verdict": "공집합 유지 — v3 baseline 을 기준으로 재면 교집합 0. 게재값 기준으로 재면 2가 나오지만 둘 다 C 가 퇴화(측면 계조 1단)해 앱 이식 하한(27 m)에도 못 미친다.",
+  "tally": {
+   "v2": {
+    "paper": {
+     "n": 209,
+     "guard": 15,
+     "guard_valid": 17,
+     "sign": 24,
+     "sign_strict": 16,
+     "inter": 0,
+     "inter_valid": 0,
+     "best_guard": "hk1.2×Cm6",
+     "best_sign_mindr": {
+      "rule": "hnone×Cm1.5",
+      "label": "h₀ → 0 (정규화 제거) · C = 1.5·Δh̄",
+      "min_dr": -0.09063163692365461,
+      "min_dr_valid": -0.09063163692365461,
+      "corr_gangnam": -0.0003899397856683473,
+      "corr_bronx": -0.6044114218143434,
+      "binding": "canyon"
+     }
+    },
+    "selfbase": {
+     "n": 209,
+     "guard": 15,
+     "guard_valid": 17,
+     "sign": 24,
+     "sign_strict": 16,
+     "inter": 0,
+     "inter_valid": 0,
+     "best_guard": "hk1.2×Cm6",
+     "best_sign_mindr": {
+      "rule": "hnone×Cm1.5",
+      "label": "h₀ → 0 (정규화 제거) · C = 1.5·Δh̄",
+      "min_dr": -0.09066008592283059,
+      "min_dr_valid": -0.09066008592283059,
+      "corr_gangnam": -0.0003899397856683473,
+      "corr_bronx": -0.6044114218143434,
+      "binding": "canyon"
+     }
+    }
+   },
+   "v3": {
+    "paper": {
+     "n": 209,
+     "guard": 67,
+     "guard_valid": 106,
+     "sign": 25,
+     "sign_strict": 15,
+     "inter": 2,
+     "inter_valid": 2,
+     "best_guard": "hnone×Ca150",
+     "best_sign_mindr": {
+      "rule": "hk0.2×Cm1.5",
+      "label": "h₀ = 0.2·Δh̄ · C = 1.5·Δh̄",
+      "min_dr": -0.017758306089609155,
+      "min_dr_valid": -0.017758306089609155,
+      "corr_gangnam": -0.026167601019581283,
+      "corr_bronx": -0.6252716687420821,
+      "binding": "canyon"
+     }
+    },
+    "selfbase": {
+     "n": 209,
+     "guard": 19,
+     "guard_valid": 26,
+     "sign": 25,
+     "sign_strict": 15,
+     "inter": 0,
+     "inter_valid": 0,
+     "best_guard": "hk1.2×Cm6",
+     "best_sign_mindr": {
+      "rule": "hk0.2×Cm1.5",
+      "label": "h₀ = 0.2·Δh̄ · C = 1.5·Δh̄",
+      "min_dr": -0.04228257300104632,
+      "min_dr_valid": -0.04228257300104632,
+      "corr_gangnam": -0.026167601019581283,
+      "corr_bronx": -0.6252716687420821,
+      "binding": "canyon"
+     }
+    }
+   }
+  },
+  "baseline": {
+   "v2": {
+    "r": {
+     "single": 0.3318684511783,
+     "aligned": 0.24218582449802406,
+     "staggered": 0.20012920657770938,
+     "canyon": 0.7614284489991759,
+     "gangnam": 0.2721201467595046
+    },
+    "sign_corr": {
+     "gangnam": 0.6861050442579673,
+     "bronx": 0.8659697206133706
+    }
+   },
+   "v3": {
+    "r": {
+     "single": 0.3744650124328631,
+     "aligned": 0.296270084402539,
+     "staggered": 0.27103136275152484,
+     "canyon": 0.7859242669114371,
+     "gangnam": 0.23281030809899786
+    },
+    "sign_corr": {
+     "gangnam": 0.5768658026234048,
+     "bronx": 0.8060984713909679
+    }
+   }
+  },
+  "v3_paper_referenced_hits": [
+   {
+    "rule": "hnone × Cm1.5",
+    "label": "h₀ → 0 (정규화 제거) × C = 1.5·Δh̄",
+    "C_applied_min": 11.239,
+    "lat_levels": 1,
+    "C_app_ok": false,
+    "min_dr_paper": -0.0178,
+    "corr_gangnam": -0.026,
+    "corr_bronx": -0.625,
+    "reject": "측면 마칭 계조가 1단 → Conf 가 이진 지시자로 퇴화. C_APP_MIN(27 m) 미달로 앱 이식 불가. 게다가 min_dr 이 v3 가 새로 번 개선분(+0.04~+0.07)을 그대로 소진한 값이다."
+   },
+   {
+    "rule": "hk0.2 × Cm1.5",
+    "label": "h₀ = 0.2·Δh̄ × C = 1.5·Δh̄",
+    "C_applied_min": 11.239,
+    "lat_levels": 1,
+    "C_app_ok": false,
+    "min_dr_paper": -0.0178,
+    "corr_gangnam": -0.026,
+    "corr_bronx": -0.625,
+    "reject": "위와 동일(사실상 같은 C 퇴화 해)"
+   }
+  ],
+  "binding_shape": "canyon (v2 부호통과 24개 · v3 25개 전부에서 구속형상)",
+  "relaxation": {
+   "v2": {
+    "paper": [
+     {
+      "threshold": 0.0,
+      "n_feasible": 0
+     },
+     {
+      "threshold": -0.01,
+      "n_feasible": 0
+     },
+     {
+      "threshold": -0.02,
+      "n_feasible": 0
+     },
+     {
+      "threshold": -0.05,
+      "n_feasible": 0
+     },
+     {
+      "threshold": -0.1,
+      "n_feasible": 1
+     },
+     {
+      "threshold": -0.2,
+      "n_feasible": 14
+     },
+     {
+      "threshold": -0.3,
+      "n_feasible": 24
+     }
+    ],
+    "self": [
+     {
+      "threshold": 0.0,
+      "n_feasible": 0
+     },
+     {
+      "threshold": -0.01,
+      "n_feasible": 0
+     },
+     {
+      "threshold": -0.02,
+      "n_feasible": 0
+     },
+     {
+      "threshold": -0.05,
+      "n_feasible": 0
+     },
+     {
+      "threshold": -0.1,
+      "n_feasible": 1
+     },
+     {
+      "threshold": -0.2,
+      "n_feasible": 14
+     },
+     {
+      "threshold": -0.3,
+      "n_feasible": 24
+     }
+    ]
+   },
+   "v3": {
+    "paper": [
+     {
+      "threshold": 0.0,
+      "n_feasible": 0
+     },
+     {
+      "threshold": -0.01,
+      "n_feasible": 0
+     },
+     {
+      "threshold": -0.02,
+      "n_feasible": 2
+     },
+     {
+      "threshold": -0.05,
+      "n_feasible": 7
+     },
+     {
+      "threshold": -0.1,
+      "n_feasible": 18
+     },
+     {
+      "threshold": -0.2,
+      "n_feasible": 25
+     },
+     {
+      "threshold": -0.3,
+      "n_feasible": 25
+     }
+    ],
+    "self": [
+     {
+      "threshold": 0.0,
+      "n_feasible": 0
+     },
+     {
+      "threshold": -0.01,
+      "n_feasible": 0
+     },
+     {
+      "threshold": -0.02,
+      "n_feasible": 0
+     },
+     {
+      "threshold": -0.05,
+      "n_feasible": 2
+     },
+     {
+      "threshold": -0.1,
+      "n_feasible": 13
+     },
+     {
+      "threshold": -0.2,
+      "n_feasible": 25
+     },
+     {
+      "threshold": -0.3,
+      "n_feasible": 25
+     }
+    ]
+   }
+  }
+ },
+ "conf": {
+  "question": "13함수형 × 1378조합 중 R1~R7 을 만족하는 것이 v3 에서 생기는가 / 특히 v2 최선절충 K7_mac 이 채택 가능해지는가",
+  "verdict": "**결론이 바뀌었다.** K7_mac 은 v3 에서도 기각(R2 불만족 — 고밀 실도시에서 Conf_eff 가 여전히 양수). 그러나 v2 에서 공집합이던 R1∧R2∧R4′∧R5 가 v3 에서 18~22 조합(전부 K9_down)으로 열렸고, 그 후보는 R7·섭동·블록부트스트랩을 모두 통과한다. 단 R4(기준장 무효 창 gangnam bbox 포함)는 여전히 0.",
+  "counts": {
+   "v2": {
+    "n": 1378,
+    "R4_paper": 31,
+    "R4v_paper": 130,
+    "R4_self": 31,
+    "R4v_self": 130,
+    "R5": 964,
+    "R1_and_R2": 4,
+    "full_R4_paper": 0,
+    "full_R4v_paper": 0,
+    "full_R4v_self": 0
+   },
+   "v3": {
+    "n": 1378,
+    "R4_paper": 0,
+    "R4v_paper": 537,
+    "R4_self": 26,
+    "R4v_self": 367,
+    "R5": 973,
+    "R1_and_R2": 24,
+    "full_R4_paper": 0,
+    "full_R4v_paper": 22,
+    "full_R4v_self": 18
+   }
+  },
+  "candidates": {
+   "v2": [
+    {
+     "gate": "K0_base",
+     "label": "현행 (Gmul ≡ 1)",
+     "theta": [],
+     "h0_rule": "h1.8",
+     "win_m": 100.0,
+     "n_param": 0,
+     "judge": {
+      "R1": true,
+      "R2": false,
+      "R3": true,
+      "R4": true,
+      "R4v": true,
+      "R5": false,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.009525259360994687,
+     "min_dr_valid_paper": -0.009525259360994687,
+     "min_dr_self": -0.009553708360170665,
+     "min_dr_valid_self": -0.009553708360170665,
+     "r": {
+      "single": 0.3396018154482082,
+      "aligned": 0.33340343642336084,
+      "staggered": 0.3148367899007014,
+      "canyon": 0.7518747406390053,
+      "gangnam": 0.2727674755657172
+     },
+     "r_poly": {
+      "gangnam": 0.26203723218309366,
+      "bronx": 0.29273298797025193
+     },
+     "corr": {
+      "gangnam": 0.4975346865037277,
+      "bronx": 0.3744895437482696
+     },
+     "ce_site": {
+      "gangnam": 0.8237897306680679,
+      "bronx": 0.8473462164402008
+     }
+    },
+    {
+     "gate": "K1_cont",
+     "label": "코리도 연속성 게이트",
+     "theta": [],
+     "h0_rule": "h1.8",
+     "win_m": 100.0,
+     "n_param": 0,
+     "judge": {
+      "R1": true,
+      "R2": false,
+      "R3": false,
+      "R4": false,
+      "R4v": false,
+      "R5": false,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.07172249092381869,
+     "min_dr_valid_paper": -0.04334866301313567,
+     "min_dr_self": -0.07174263768332326,
+     "min_dr_valid_self": -0.04337711201231165,
+     "r": {
+      "single": 0.35933378493088725,
+      "aligned": 0.3614034213960666,
+      "staggered": 0.3648632049763537,
+      "canyon": 0.7180513369868643,
+      "gangnam": 0.20037750907618132
+     },
+     "r_poly": {
+      "gangnam": 0.29072981176129464,
+      "bronx": 0.3459997998198445
+     },
+     "corr": {
+      "gangnam": 0.0828393682724102,
+      "bronx": -0.03225156517563004
+     },
+     "ce_site": {
+      "gangnam": 0.34243496507406235,
+      "bronx": 0.5393864810466766
+     }
+    },
+    {
+     "gate": "K2_ar",
+     "label": "측면 종횡비 밴드",
+     "theta": [
+      0.4,
+      2.5
+     ],
+     "h0_rule": "h110",
+     "win_m": 100.0,
+     "n_param": 2,
+     "judge": {
+      "R1": true,
+      "R2": false,
+      "R3": false,
+      "R4": false,
+      "R4v": false,
+      "R5": false,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.1818599291837136,
+     "min_dr_valid_paper": -0.17088904891092493,
+     "min_dr_self": -0.18188007594321817,
+     "min_dr_valid_self": -0.1709174979101009,
+     "r": {
+      "single": 0.36844210691203,
+      "aligned": 0.2833596357047082,
+      "staggered": 0.21722093111259264,
+      "canyon": 0.590510951089075,
+      "gangnam": 0.0902400708162864
+     },
+     "r_poly": {
+      "gangnam": 0.18511105724337804,
+      "bronx": 0.13408209318296424
+     },
+     "corr": {
+      "gangnam": 0.4031059304341394,
+      "bronx": 0.8311621332172391
+     },
+     "ce_site": {
+      "gangnam": 0.627336859703064,
+      "bronx": 0.8156619518995285
+     }
+    },
+    {
+     "gate": "K3_lp",
+     "label": "λp 레짐 반전(tanh)",
+     "theta": [
+      0.6,
+      0.12
+     ],
+     "h0_rule": "h1.8",
+     "win_m": 60.0,
+     "n_param": 3,
+     "judge": {
+      "R1": true,
+      "R2": false,
+      "R3": false,
+      "R4": false,
+      "R4v": false,
+      "R5": false,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.04147468262842288,
+     "min_dr_valid_paper": -0.03694139403404395,
+     "min_dr_self": -0.04149482938792745,
+     "min_dr_valid_self": -0.03696984303321993,
+     "r": {
+      "single": 0.3435396894240689,
+      "aligned": 0.3344665250202478,
+      "staggered": 0.3159340452564754,
+      "canyon": 0.724458605965956,
+      "gangnam": 0.23062531737157713
+     },
+     "r_poly": {
+      "gangnam": 0.2792464709357035,
+      "bronx": 0.3116719930217447
+     },
+     "corr": {
+      "gangnam": 0.37577623970920093,
+      "bronx": 0.20341459032037346
+     },
+     "ce_site": {
+      "gangnam": 0.7653986811637878,
+      "bronx": 0.7883017659187317
+     }
+    },
+    {
+     "gate": "K4_lf",
+     "label": "λf 방향성 감쇠(tanh)",
+     "theta": [
+      0.6,
+      0.4
+     ],
+     "h0_rule": "h1.8",
+     "win_m": 100.0,
+     "n_param": 3,
+     "judge": {
+      "R1": true,
+      "R2": false,
+      "R3": true,
+      "R4": false,
+      "R4v": true,
+      "R5": true,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.11289022880266525,
+     "min_dr_valid_paper": -0.017519226945533983,
+     "min_dr_self": -0.11291037556216982,
+     "min_dr_valid_self": -0.01754767594470996,
+     "r": {
+      "single": 0.3788753595960557,
+      "aligned": 0.3833661022468279,
+      "staggered": 0.37074672058550745,
+      "canyon": 0.743880773054466,
+      "gangnam": 0.15920977119733476
+     },
+     "r_poly": {
+      "gangnam": 0.24551128268286618,
+      "bronx": 0.3231146440293638
+     },
+     "corr": {
+      "gangnam": -0.07859806908962942,
+      "bronx": -0.0317860438951805
+     },
+     "ce_site": {
+      "gangnam": 0.13217563601210713,
+      "bronx": 0.5238783322274685
+     }
+    },
+    {
+     "gate": "K5_contlf",
+     "label": "연속성 × λf 감쇠",
+     "theta": [
+      0.9,
+      0.05
+     ],
+     "h0_rule": "h1.8",
+     "win_m": 60.0,
+     "n_param": 3,
+     "judge": {
+      "R1": true,
+      "R2": false,
+      "R3": false,
+      "R4": false,
+      "R4v": false,
+      "R5": false,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.07220373487460136,
+     "min_dr_valid_paper": -0.04354081596911574,
+     "min_dr_self": -0.07222388163410592,
+     "min_dr_valid_self": -0.04356926496829172,
+     "r": {
+      "single": 0.3598326934302822,
+      "aligned": 0.36140342140835413,
+      "staggered": 0.36486320499271113,
+      "canyon": 0.7178591840308842,
+      "gangnam": 0.19989626512539865
+     },
+     "r_poly": {
+      "gangnam": 0.2795335918761713,
+      "bronx": 0.3459998003336665
+     },
+     "corr": {
+      "gangnam": 0.05201599682428739,
+      "bronx": -0.03283926171006555
+     },
+     "ce_site": {
+      "gangnam": 0.29415806010365486,
+      "bronx": 0.5385231003165245
+     }
+    },
+    {
+     "gate": "K6_contar",
+     "label": "연속성 × 종횡비 밴드",
+     "theta": [
+      0.4,
+      2.5
+     ],
+     "h0_rule": "h110",
+     "win_m": 100.0,
+     "n_param": 2,
+     "judge": {
+      "R1": true,
+      "R2": false,
+      "R3": false,
+      "R4": false,
+      "R4v": false,
+      "R5": false,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.20730078393302687,
+     "min_dr_valid_paper": -0.20730078393302687,
+     "min_dr_self": -0.20732923293220284,
+     "min_dr_valid_self": -0.20732923293220284,
+     "r": {
+      "single": 0.37401746068860575,
+      "aligned": 0.3107948558325233,
+      "staggered": 0.2937177947085703,
+      "canyon": 0.5540992160669731,
+      "gangnam": 0.14793236746197788
+     },
+     "r_poly": {
+      "gangnam": 0.2703443769908052,
+      "bronx": 0.26586566096417263
+     },
+     "corr": {
+      "gangnam": 0.12954007522901206,
+      "bronx": 0.5198479473074384
+     },
+     "ce_site": {
+      "gangnam": 0.2974054776132107,
+      "bronx": 0.5286500751972198
+     }
+    },
+    {
+     "gate": "K7_mac",
+     "label": "Macdonald 감쇠 반전",
+     "theta": [
+      1.0
+     ],
+     "h0_rule": "h1.8",
+     "win_m": 100.0,
+     "n_param": 2,
+     "judge": {
+      "R1": true,
+      "R2": false,
+      "R3": true,
+      "R4": false,
+      "R4v": true,
+      "R5": true,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.09881112759345906,
+     "min_dr_valid_paper": -0.018071014873664915,
+     "min_dr_self": -0.09883127435296363,
+     "min_dr_valid_self": -0.018099463872840893,
+     "r": {
+      "single": 0.3900303471746932,
+      "aligned": 0.4065353654185103,
+      "staggered": 0.3936036748829631,
+      "canyon": 0.743328985126335,
+      "gangnam": 0.17328887240654095
+     },
+     "r_poly": {
+      "gangnam": 0.2649662123946689,
+      "bronx": 0.33542799851074007
+     },
+     "corr": {
+      "gangnam": -0.061053885950341225,
+      "bronx": -0.11941480925353508
+     },
+     "ce_site": {
+      "gangnam": 0.18977170158177614,
+      "bronx": 0.4368281550705433
+     }
+    },
+    {
+     "gate": "K8_lin",
+     "label": "λp 선형 반전",
+     "theta": [
+      1.0
+     ],
+     "h0_rule": "h110",
+     "win_m": 60.0,
+     "n_param": 2,
+     "judge": {
+      "R1": true,
+      "R2": false,
+      "R3": false,
+      "R4": false,
+      "R4v": false,
+      "R5": false,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.04130106929681576,
+     "min_dr_valid_paper": -0.04130106929681576,
+     "min_dr_self": -0.04132951829599174,
+     "min_dr_valid_self": -0.04132951829599174,
+     "r": {
+      "single": 0.373580073803765,
+      "aligned": 0.2956272621086517,
+      "staggered": 0.2631138740476421,
+      "canyon": 0.7200989307031842,
+      "gangnam": 0.2584730163259675
+     },
+     "r_poly": {
+      "gangnam": 0.29820517136804,
+      "bronx": 0.1759503216108799
+     },
+     "corr": {
+      "gangnam": 0.41053159513642107,
+      "bronx": 0.7654602478008619
+     },
+     "ce_site": {
+      "gangnam": 0.6038149446249008,
+      "bronx": 0.5980629622936249
+     }
+    },
+    {
+     "gate": "K9_down",
+     "label": "하강류 조건부 협착 − 블로킹",
+     "theta": [
+      15.0,
+      0.5
+     ],
+     "h0_rule": "h1.8",
+     "win_m": 200.0,
+     "n_param": 3,
+     "judge": {
+      "R1": false,
+      "R2": true,
+      "R3": false,
+      "R4": false,
+      "R4v": false,
+      "R5": true,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.06483769408375623,
+     "min_dr_valid_paper": -0.05076489109043536,
+     "min_dr_self": -0.0648578408432608,
+     "min_dr_valid_self": -0.05079334008961134,
+     "r": {
+      "single": 0.4281420962332527,
+      "aligned": 0.4408462607830323,
+      "staggered": 0.4537276211307098,
+      "canyon": 0.7106351089095646,
+      "gangnam": 0.20726230591624378
+     },
+     "r_poly": {
+      "gangnam": 0.2868184227805078,
+      "bronx": 0.33221190830276875
+     },
+     "corr": {
+      "gangnam": -0.20321888803174357,
+      "bronx": -0.6480719437934903
+     },
+     "ce_site": {
+      "gangnam": -0.3529839627444744,
+      "bronx": -0.3872578293085098
+     }
+    },
+    {
+     "gate": "K10_dnlf",
+     "label": "연속성 × λf 감쇠 − 블로킹",
+     "theta": [
+      0.5,
+      0.2,
+      0.1
+     ],
+     "h0_rule": "h1.8",
+     "win_m": 60.0,
+     "n_param": 4,
+     "judge": {
+      "R1": true,
+      "R2": false,
+      "R3": false,
+      "R4": false,
+      "R4v": false,
+      "R5": true,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.10404909432088663,
+     "min_dr_valid_paper": -0.06409928270217347,
+     "min_dr_self": -0.1040692410803912,
+     "min_dr_valid_self": -0.06412773170134944,
+     "r": {
+      "single": 0.38837123510329025,
+      "aligned": 0.4033722058110759,
+      "staggered": 0.40336209467403755,
+      "canyon": 0.6973007172978265,
+      "gangnam": 0.16805090567911338
+     },
+     "r_poly": {
+      "gangnam": 0.24701999837135075,
+      "bronx": 0.36915016862120087
+     },
+     "corr": {
+      "gangnam": -0.14394738016166736,
+      "bronx": -0.22058200178534856
+     },
+     "ce_site": {
+      "gangnam": 0.05440414394252002,
+      "bronx": 0.3191909808665514
+     }
+    },
+    {
+     "gate": "KC1_const",
+     "label": "상수 게이트 (≡ a_ch 재보정)",
+     "theta": [
+      0.875
+     ],
+     "h0_rule": "h1.8",
+     "win_m": 100.0,
+     "n_param": 1,
+     "judge": {
+      "R1": true,
+      "R2": false,
+      "R3": true,
+      "R4": true,
+      "R4v": true,
+      "R5": false,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.017506282519631933,
+     "min_dr_valid_paper": -0.017506282519631933,
+     "min_dr_self": -0.01753473151880791,
+     "min_dr_valid_self": -0.01753473151880791,
+     "r": {
+      "single": 0.3577285809321319,
+      "aligned": 0.3565163179193258,
+      "staggered": 0.34205523483397415,
+      "canyon": 0.743893717480368,
+      "gangnam": 0.26554594383780605
+     },
+     "r_poly": {
+      "gangnam": 0.26753265665618847,
+      "bronx": 0.3062450914963674
+     },
+     "corr": {
+      "gangnam": 0.4343757072219721,
+      "bronx": 0.27396863645495
+     },
+     "ce_site": {
+      "gangnam": 0.720816045999527,
+      "bronx": 0.741427943110466
+     }
+    },
+    {
+     "gate": "KC2_affine",
+     "label": "상수 배율 + 상수 오프셋",
+     "theta": [
+      1.0,
+      0.5
+     ],
+     "h0_rule": "h1.8",
+     "win_m": 100.0,
+     "n_param": 2,
+     "judge": {
+      "R1": true,
+      "R2": false,
+      "R3": true,
+      "R4": true,
+      "R4v": true,
+      "R5": false,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.00952525936099502,
+     "min_dr_valid_paper": -0.00952525936099502,
+     "min_dr_self": -0.009553708360170998,
+     "min_dr_valid_self": -0.009553708360170998,
+     "r": {
+      "single": 0.3396018154482081,
+      "aligned": 0.3334034364233607,
+      "staggered": 0.31483678990070096,
+      "canyon": 0.751874740639005,
+      "gangnam": 0.26954673834777315
+     },
+     "r_poly": {
+      "gangnam": 0.2616646970525505,
+      "bronx": 0.2927329879702519
+     },
+     "corr": {
+      "gangnam": 0.4931049557241261,
+      "bronx": 0.37158496997655416
+     },
+     "ce_site": {
+      "gangnam": 1.3237897753715515,
+      "bronx": 1.3473461866378784
+     }
+    }
+   ],
+   "v3": [
+    {
+     "gate": "K0_base",
+     "label": "현행 (Gmul ≡ 1)",
+     "theta": [],
+     "h0_rule": "h110",
+     "win_m": 100.0,
+     "n_param": 0,
+     "judge": {
+      "R1": true,
+      "R2": false,
+      "R3": true,
+      "R4": false,
+      "R4v": true,
+      "R5": false,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.03928969190100215,
+     "min_dr_valid_paper": 0.024524266911437165,
+     "min_dr_self": 0.0,
+     "min_dr_valid_self": 0.0,
+     "r": {
+      "single": 0.3744650124328631,
+      "aligned": 0.296270084402539,
+      "staggered": 0.27103136275152484,
+      "canyon": 0.7859242669114371,
+      "gangnam": 0.23281030809899786
+     },
+     "r_poly": {
+      "gangnam": 0.20146534865360025,
+      "bronx": 0.12011738082878809
+     },
+     "corr": {
+      "gangnam": 0.57686580295266,
+      "bronx": 0.8060984711717537
+     },
+     "ce_site": {
+      "gangnam": 0.8089665174484253,
+      "bronx": 0.8854115009307861
+     }
+    },
+    {
+     "gate": "K1_cont",
+     "label": "코리도 연속성 게이트",
+     "theta": [],
+     "h0_rule": "h110",
+     "win_m": 100.0,
+     "n_param": 0,
+     "judge": {
+      "R1": true,
+      "R2": false,
+      "R3": true,
+      "R4": false,
+      "R4v": true,
+      "R5": false,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.10614705014955716,
+     "min_dr_valid_paper": 0.024524266911437165,
+     "min_dr_self": -0.06685735824855502,
+     "min_dr_valid_self": 0.0,
+     "r": {
+      "single": 0.3744650124328631,
+      "aligned": 0.296270084402539,
+      "staggered": 0.3106546130405257,
+      "canyon": 0.7859242669114371,
+      "gangnam": 0.16595294985044284
+     },
+     "r_poly": {
+      "gangnam": 0.2383967633871991,
+      "bronx": 0.32865896837395486
+     },
+     "corr": {
+      "gangnam": 0.11637952669956245,
+      "bronx": 0.4645993554418673
+     },
+     "ce_site": {
+      "gangnam": 0.30099257081747055,
+      "bronx": 0.5263212062418461
+     }
+    },
+    {
+     "gate": "K2_ar",
+     "label": "측면 종횡비 밴드",
+     "theta": [
+      0.4,
+      2.5
+     ],
+     "h0_rule": "h1.8",
+     "win_m": 100.0,
+     "n_param": 2,
+     "judge": {
+      "R1": true,
+      "R2": false,
+      "R3": false,
+      "R4": false,
+      "R4v": false,
+      "R5": false,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.18243078558679404,
+     "min_dr_valid_paper": -0.09802547551730545,
+     "min_dr_self": -0.1431410936857919,
+     "min_dr_valid_self": -0.12254974242874261,
+     "r": {
+      "single": 0.41030382458817655,
+      "aligned": 0.41126719606085294,
+      "staggered": 0.37303905616807115,
+      "canyon": 0.6633745244826945,
+      "gangnam": 0.08966921441320597
+     },
+     "r_poly": {
+      "gangnam": 0.16782844353683307,
+      "bronx": 0.3260695479911694
+     },
+     "corr": {
+      "gangnam": 0.25322696104247916,
+      "bronx": 0.2010033393410243
+     },
+     "ce_site": {
+      "gangnam": 0.5735845863819122,
+      "bronx": 0.8503982871770859
+     }
+    },
+    {
+     "gate": "K3_lp",
+     "label": "λp 레짐 반전(tanh)",
+     "theta": [
+      0.6,
+      0.12
+     ],
+     "h0_rule": "h1.8",
+     "win_m": 60.0,
+     "n_param": 3,
+     "judge": {
+      "R1": true,
+      "R2": false,
+      "R3": true,
+      "R4": false,
+      "R4v": true,
+      "R5": false,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.06850946588698884,
+     "min_dr_valid_paper": -0.00048429755830314836,
+     "min_dr_self": -0.029219773985986686,
+     "min_dr_valid_self": -0.025008564469740313,
+     "r": {
+      "single": 0.3837780308555834,
+      "aligned": 0.3776968885524326,
+      "staggered": 0.369056099859375,
+      "canyon": 0.7609157024416968,
+      "gangnam": 0.20359053411301117
+     },
+     "r_poly": {
+      "gangnam": 0.225520690575022,
+      "bronx": 0.34068248123551803
+     },
+     "corr": {
+      "gangnam": 0.3248340426711681,
+      "bronx": 0.1329998599876881
+     },
+     "ce_site": {
+      "gangnam": 0.7486241012811661,
+      "bronx": 0.8276213854551315
+     }
+    },
+    {
+     "gate": "K4_lf",
+     "label": "λf 방향성 감쇠(tanh)",
+     "theta": [
+      0.6,
+      0.8
+     ],
+     "h0_rule": "h1.8",
+     "win_m": 60.0,
+     "n_param": 3,
+     "judge": {
+      "R1": false,
+      "R2": false,
+      "R3": true,
+      "R4": false,
+      "R4v": true,
+      "R5": true,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.12640252994085954,
+     "min_dr_valid_paper": -0.013974633570067896,
+     "min_dr_self": -0.0871128380398574,
+     "min_dr_valid_self": -0.03849890048150506,
+     "r": {
+      "single": 0.43815329497190714,
+      "aligned": 0.4613653048842249,
+      "staggered": 0.4529697540485581,
+      "canyon": 0.7474253664299321,
+      "gangnam": 0.14569747005914047
+     },
+     "r_poly": {
+      "gangnam": 0.19989276153620583,
+      "bronx": 0.391925249760539
+     },
+     "corr": {
+      "gangnam": -0.06626272968618173,
+      "bronx": -0.24525662416025262
+     },
+     "ce_site": {
+      "gangnam": 0.07972022125613876,
+      "bronx": 0.32074275612831116
+     }
+    },
+    {
+     "gate": "K5_contlf",
+     "label": "연속성 × λf 감쇠",
+     "theta": [
+      0.9,
+      0.8
+     ],
+     "h0_rule": "h1.8",
+     "win_m": 60.0,
+     "n_param": 3,
+     "judge": {
+      "R1": true,
+      "R2": false,
+      "R3": true,
+      "R4": false,
+      "R4v": true,
+      "R5": true,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.1232659384597074,
+     "min_dr_valid_paper": 0.0054425835793912025,
+     "min_dr_self": -0.08397624655870525,
+     "min_dr_valid_self": -0.019081683332045962,
+     "r": {
+      "single": 0.4139866182497253,
+      "aligned": 0.42533500850178324,
+      "staggered": 0.4254785371067281,
+      "canyon": 0.7668425835793912,
+      "gangnam": 0.1488340615402926
+     },
+     "r_poly": {
+      "gangnam": 0.21654161264556965,
+      "bronx": 0.40012458018867675
+     },
+     "corr": {
+      "gangnam": -0.026082665677350025,
+      "bronx": -0.23167931388674054
+     },
+     "ce_site": {
+      "gangnam": 0.16403787024319172,
+      "bronx": 0.3481278792023659
+     }
+    },
+    {
+     "gate": "K6_contar",
+     "label": "연속성 × 종횡비 밴드",
+     "theta": [
+      0.4,
+      2.5
+     ],
+     "h0_rule": "h1.8",
+     "win_m": 100.0,
+     "n_param": 2,
+     "judge": {
+      "R1": true,
+      "R2": false,
+      "R3": false,
+      "R4": false,
+      "R4v": false,
+      "R5": false,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.16336325036900406,
+     "min_dr_valid_paper": -0.09802547551730545,
+     "min_dr_self": -0.12407355846800192,
+     "min_dr_valid_self": -0.12254974242874261,
+     "r": {
+      "single": 0.41030382458817655,
+      "aligned": 0.41126719606085294,
+      "staggered": 0.3891495423952015,
+      "canyon": 0.6633745244826945,
+      "gangnam": 0.10873674963099594
+     },
+     "r_poly": {
+      "gangnam": 0.20167231828947121,
+      "bronx": 0.39342731206025433
+     },
+     "corr": {
+      "gangnam": 0.03920574673479993,
+      "bronx": -0.10763767104921018
+     },
+     "ce_site": {
+      "gangnam": 0.2515164315700531,
+      "bronx": 0.5145449414849281
+     }
+    },
+    {
+     "gate": "K7_mac",
+     "label": "Macdonald 감쇠 반전",
+     "theta": [
+      1.5
+     ],
+     "h0_rule": "h1.8",
+     "win_m": 60.0,
+     "n_param": 2,
+     "judge": {
+      "R1": true,
+      "R2": false,
+      "R3": true,
+      "R4": false,
+      "R4v": true,
+      "R5": true,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.14457802636805886,
+     "min_dr_valid_paper": 0.0030693146401086224,
+     "min_dr_self": -0.10528833446705671,
+     "min_dr_valid_self": -0.021454952271328542,
+     "r": {
+      "single": 0.41371616674090533,
+      "aligned": 0.45150786232550505,
+      "staggered": 0.4415919865504701,
+      "canyon": 0.7644693146401086,
+      "gangnam": 0.12752197363194115
+     },
+     "r_poly": {
+      "gangnam": 0.19582869282789425,
+      "bronx": 0.4013948347891488
+     },
+     "corr": {
+      "gangnam": -0.14005227633255876,
+      "bronx": -0.28341263213907175
+     },
+     "ce_site": {
+      "gangnam": 0.04035471426323056,
+      "bronx": 0.2973061054944992
+     }
+    },
+    {
+     "gate": "K8_lin",
+     "label": "λp 선형 반전",
+     "theta": [
+      1.0
+     ],
+     "h0_rule": "h110",
+     "win_m": 60.0,
+     "n_param": 2,
+     "judge": {
+      "R1": true,
+      "R2": false,
+      "R3": true,
+      "R4": false,
+      "R4v": true,
+      "R5": false,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.050316812974718794,
+     "min_dr_valid_paper": -0.005125519606743234,
+     "min_dr_self": -0.0296497865181804,
+     "min_dr_valid_self": -0.0296497865181804,
+     "r": {
+      "single": 0.4079180019287725,
+      "aligned": 0.3440487027595738,
+      "staggered": 0.32466031223567254,
+      "canyon": 0.7562744803932567,
+      "gangnam": 0.22178318702528121
+     },
+     "r_poly": {
+      "gangnam": 0.24152858692594245,
+      "bronx": 0.17257278804114892
+     },
+     "corr": {
+      "gangnam": 0.3352346676667427,
+      "bronx": 0.6725017843003033
+     },
+     "ce_site": {
+      "gangnam": 0.5878882259130478,
+      "bronx": 0.6267629563808441
+     }
+    },
+    {
+     "gate": "K9_down",
+     "label": "하강류 조건부 협착 − 블로킹",
+     "theta": [
+      10.0,
+      0.3
+     ],
+     "h0_rule": "h1.8",
+     "win_m": 60.0,
+     "n_param": 3,
+     "judge": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": false,
+      "R4v": true,
+      "R5": true,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": true
+     },
+     "min_dr_paper": -0.122141657843786,
+     "min_dr_valid_paper": -0.0011358840100271772,
+     "min_dr_self": -0.08285196594278385,
+     "min_dr_valid_self": -0.025660150921464342,
+     "r": {
+      "single": 0.39953207798307916,
+      "aligned": 0.4203635282739959,
+      "staggered": 0.4301535422363051,
+      "canyon": 0.7602641159899728,
+      "gangnam": 0.149958342156214
+     },
+     "r_poly": {
+      "gangnam": 0.2221113016993979,
+      "bronx": 0.3791055080691202
+     },
+     "corr": {
+      "gangnam": -0.19577686626855778,
+      "bronx": -0.5959722657069441
+     },
+     "ce_site": {
+      "gangnam": -0.1175200892612338,
+      "bronx": -0.13081735465675592
+     }
+    },
+    {
+     "gate": "K10_dnlf",
+     "label": "연속성 × λf 감쇠 − 블로킹",
+     "theta": [
+      0.5,
+      0.4,
+      0.2
+     ],
+     "h0_rule": "h1.8",
+     "win_m": 60.0,
+     "n_param": 4,
+     "judge": {
+      "R1": false,
+      "R2": false,
+      "R3": true,
+      "R4": false,
+      "R4v": true,
+      "R5": true,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.15584744763995412,
+     "min_dr_valid_paper": -0.014155827784346875,
+     "min_dr_self": -0.11655775573895197,
+     "min_dr_valid_self": -0.03868009469578404,
+     "r": {
+      "single": 0.4314538281933625,
+      "aligned": 0.46459047934847675,
+      "staggered": 0.46202154764334685,
+      "canyon": 0.7472441722156531,
+      "gangnam": 0.11625255236004589
+     },
+     "r_poly": {
+      "gangnam": 0.19360046749607232,
+      "bronx": 0.4192969105558284
+     },
+     "corr": {
+      "gangnam": -0.15286382318928543,
+      "bronx": -0.388747034190799
+     },
+     "ce_site": {
+      "gangnam": -0.06661512958817184,
+      "bronx": 0.11812340607866645
+     }
+    },
+    {
+     "gate": "KC1_const",
+     "label": "상수 게이트 (≡ a_ch 재보정)",
+     "theta": [
+      1.0
+     ],
+     "h0_rule": "h110",
+     "win_m": 100.0,
+     "n_param": 1,
+     "judge": {
+      "R1": true,
+      "R2": false,
+      "R3": true,
+      "R4": false,
+      "R4v": true,
+      "R5": false,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.03928969190100215,
+     "min_dr_valid_paper": 0.024524266911437165,
+     "min_dr_self": 0.0,
+     "min_dr_valid_self": 0.0,
+     "r": {
+      "single": 0.3744650124328631,
+      "aligned": 0.296270084402539,
+      "staggered": 0.27103136275152484,
+      "canyon": 0.7859242669114371,
+      "gangnam": 0.23281030809899786
+     },
+     "r_poly": {
+      "gangnam": 0.20146534865360025,
+      "bronx": 0.12011738082878809
+     },
+     "corr": {
+      "gangnam": 0.57686580295266,
+      "bronx": 0.8060984711717537
+     },
+     "ce_site": {
+      "gangnam": 0.8089665174484253,
+      "bronx": 0.8854115009307861
+     }
+    },
+    {
+     "gate": "KC2_affine",
+     "label": "상수 배율 + 상수 오프셋",
+     "theta": [
+      1.0,
+      -0.25
+     ],
+     "h0_rule": "h110",
+     "win_m": 100.0,
+     "n_param": 2,
+     "judge": {
+      "R1": false,
+      "R2": false,
+      "R3": true,
+      "R4": false,
+      "R4v": true,
+      "R5": false,
+      "R6": true,
+      "R7": null,
+      "all_ok": false,
+      "all_ok_valid": false
+     },
+     "min_dr_paper": -0.03843548169738989,
+     "min_dr_valid_paper": 0.024524266911436943,
+     "min_dr_self": -2.220446049250313e-16,
+     "min_dr_valid_self": -2.220446049250313e-16,
+     "r": {
+      "single": 0.3744650124328631,
+      "aligned": 0.29627008440253894,
+      "staggered": 0.2710313627515248,
+      "canyon": 0.7859242669114369,
+      "gangnam": 0.23366451830261012
+     },
+     "r_poly": {
+      "gangnam": 0.20182729979652783,
+      "bronx": 0.1201173808287881
+     },
+     "corr": {
+      "gangnam": 0.5802949214344362,
+      "bronx": 0.8060984727448127
+     },
+     "ce_site": {
+      "gangnam": 0.5589665025472641,
+      "bronx": 0.6354115009307861
+     }
+    }
+   ]
+  },
+  "K7_mac": {
+   "v2": {
+    "theta": [
+     1.0
+    ],
+    "win_m": 100.0,
+    "h0_rule": "h1.8",
+    "R2": false,
+    "ce_site": {
+     "gangnam": 0.1898,
+     "bronx": 0.4368
+    },
+    "corr": {
+     "gangnam": -0.0611,
+     "bronx": -0.1194
+    },
+    "min_dr_valid_paper": -0.0181,
+    "min_dr_paper": -0.0988
+   },
+   "v3": {
+    "theta": [
+     1.5
+    ],
+    "win_m": 60.0,
+    "h0_rule": "h1.8",
+    "R2": false,
+    "ce_site": {
+     "gangnam": 0.0404,
+     "bronx": 0.2973
+    },
+    "corr": {
+     "gangnam": -0.1401,
+     "bronx": -0.2834
+    },
+    "min_dr_valid_paper": -0.0215,
+    "min_dr_valid_self": -0.0215,
+    "min_dr_paper": -0.1446,
+    "min_dr_self": -0.1053,
+    "R7": true,
+    "perturb_R2_kept": 0,
+    "perturb_n": 6,
+    "bootstrap": {
+     "gangnam": {
+      "n": 600,
+      "mean": -0.1367427744565143,
+      "p05": -0.2429193077385354,
+      "p95": -0.036706969693210155,
+      "p_nonneg": 0.016666666666666666
+     },
+     "bronx": {
+      "n": 600,
+      "mean": -0.28656750734562375,
+      "p05": -0.37259167794953174,
+      "p95": -0.19923235101281714,
+      "p_nonneg": 0.0
+     }
+    }
+   },
+   "verdict": "기각 유지. v3 에서 부호 여유는 커졌고(−0.061→−0.140) 부트스트랩도 P(corr≥0) 43 %→1.7 % 로 좋아졌지만, **R2 는 6가지 섭동 전부에서 불만족**이고 v3 자체 baseline 기준 유효창 가드도 canyon −0.0215 로 아슬하게 어긴다."
+  },
+  "K9_down": {
+   "formula": "Conf_eff = Conf·Cont·clip((max(h_L,h_R)−h_dn)/h_dn,0,1) − a_bk·[1−exp(−9.6·λf_loc)]",
+   "why_v2_failed": "게이트가 측면 차폐건물 옥상고 max(h_L,h_R) 를 쓰는데, bilinear 램프가 그 높이를 20~25 % 과소평가했다(정렬배열 40.0 m → 30.9 m). 그래서 하강류 인자 D_flow 가 저밀도 형상에서 죽어 R1(저밀도 가속 유지)을 못 지켰다. v3 에서는 40.0 m 를 정확히 읽어 D_flow = 1.000 이 된다.",
+   "lateral_ramp_evidence": [
+    {
+     "case": "single",
+     "true_roof": 60.0,
+     "hlat_v2": 47.5,
+     "hlat_v3": 60.0,
+     "D_flow_v2": 0.979,
+     "D_flow_v3": 1.0
+    },
+    {
+     "case": "aligned",
+     "true_roof": 40.0,
+     "hlat_v2": 30.9,
+     "hlat_v3": 40.0,
+     "D_flow_v2": 0.878,
+     "D_flow_v3": 1.0
+    },
+    {
+     "case": "staggered",
+     "true_roof": 40.0,
+     "hlat_v2": 31.6,
+     "hlat_v3": 40.0,
+     "D_flow_v2": 0.895,
+     "D_flow_v3": 1.0
+    },
+    {
+     "case": "canyon",
+     "true_roof": 50.0,
+     "hlat_v2": 47.2,
+     "hlat_v3": 50.0,
+     "D_flow_v2": 1.0,
+     "D_flow_v3": 1.0
+    }
+   ],
+   "v2_rows_passing": {
+    "R1": 8,
+    "R2": 180,
+    "R1_and_R2": 0,
+    "R4v_paper": 0,
+    "of": 200
+   },
+   "v3_rows_passing": {
+    "R1": 46,
+    "R2": 176,
+    "R1_and_R2": 22,
+    "R4v_paper": 106,
+    "of": 200
+   },
+   "feasible_plateau": {
+    "n_self_referenced": 18,
+    "n_paper_referenced": 22,
+    "a_bk": "0.2 로 고정(격자 0.1/0.2/0.3/0.5/0.8 중 하나만 살아남음)",
+    "h_dn": [
+     10.0,
+     15.0,
+     20.0
+    ],
+    "h0_rule": [
+     "h110",
+     "h1.8"
+    ],
+    "win_m": [
+     60.0,
+     100.0,
+     150.0,
+     200.0
+    ],
+    "note": "h₀ 규칙과 이동창 전 범위에서 살아남는다 — 칼날해가 아니다. 다만 a_bk 축은 단일값에 고정된다."
+   },
+   "best": {
+    "theta": [
+     10.0,
+     0.2
+    ],
+    "h0_rule": "h1.8",
+    "win_m": 60.0,
+    "n_param": 3,
+    "r": {
+     "single": 0.3946,
+     "aligned": 0.4078,
+     "staggered": 0.4173,
+     "canyon": 0.7681,
+     "gangnam": 0.1562
+    },
+    "d_vs_v3_base": {
+     "single": 0.0202,
+     "aligned": 0.1115,
+     "staggered": 0.1463,
+     "canyon": -0.0178,
+     "gangnam": -0.0766
+    },
+    "r_poly": {
+     "gangnam": 0.2244,
+     "bronx": 0.374
+    },
+    "r_poly_v3_base": {
+     "gangnam": 0.2015,
+     "bronx": 0.1201
+    },
+    "corr": {
+     "gangnam": -0.1958,
+     "bronx": -0.596
+    },
+    "ce_site": {
+     "gangnam": -0.0392,
+     "bronx": -0.0533
+    }
+   },
+   "adversarial": {
+    "R7": {
+     "stable": true,
+     "max_range": 0.050565670040468746,
+     "sign_stable": true,
+     "cfd_sign_flip": false,
+     "spread": {
+      "d_int|single|h2|bbox": {
+       "min": 0.01818554434175451,
+       "max": 0.018894312861998996,
+       "range": 0.0007087685202444849,
+       "base": 0.018645954446433577,
+       "sign_flip": false
+      },
+      "d_int|aligned|h2|bbox": {
+       "min": 0.04220314079090204,
+       "max": 0.043872784945033494,
+       "range": 0.0016696441541314555,
+       "base": 0.0435529183091482,
+       "sign_flip": false
+      },
+      "d_int|staggered|h2|bbox": {
+       "min": 0.059271896365665266,
+       "max": 0.06671317059884974,
+       "range": 0.0074412742331844695,
+       "base": 0.06193669581086847,
+       "sign_flip": false
+      },
+      "d_int|canyon|h2|bbox": {
+       "min": -0.01934504728289188,
+       "max": -0.0183962114755164,
+       "range": 0.000948835807375481,
+       "base": -0.018966659478117487,
+       "sign_flip": false
+      },
+      "d_int|gangnam|h2|bbox": {
+       "min": -0.07919415221874013,
+       "max": -0.07433829356254074,
+       "range": 0.004855858656199391,
+       "base": -0.07433829356254074,
+       "sign_flip": false
+      },
+      "d_int|gangnam|h2|poly": {
+       "min": 0.011962650288356386,
+       "max": 0.019529575393135823,
+       "range": 0.007566925104779437,
+       "base": 0.011962650288356386,
+       "sign_flip": false
+      },
+      "d_int|bronx|h2|poly": {
+       "min": 0.025995324372926343,
+       "max": 0.07656099441339509,
+       "range": 0.050565670040468746,
+       "base": 0.054579176841837496,
+       "sign_flip": false
+      }
+     },
+     "sign_rows": [
+      {
+       "kind": "sign",
+       "lat_step": 9.0,
+       "d_step": 14.0,
+       "site": "gangnam",
+       "corr_base": 0.42794062836574,
+       "corr_cand": -0.19577686626855778,
+       "d_int": -0.6237174946342978
+      },
+      {
+       "kind": "sign",
+       "lat_step": 9.0,
+       "d_step": 14.0,
+       "site": "bronx",
+       "corr_base": 0.26314970129696685,
+       "corr_cand": -0.5959722657069441,
+       "d_int": -0.859121967003911
+      },
+      {
+       "kind": "sign",
+       "lat_step": 6.0,
+       "d_step": 7.0,
+       "site": "gangnam",
+       "corr_base": 0.42615067108251165,
+       "corr_cand": -0.20196959850985818,
+       "d_int": -0.6281202695923698
+      },
+      {
+       "kind": "sign",
+       "lat_step": 6.0,
+       "d_step": 7.0,
+       "site": "bronx",
+       "corr_base": 0.19564561196696698,
+       "corr_cand": -0.633771177651269,
+       "d_int": -0.829416789618236
+      },
+      {
+       "kind": "sign",
+       "lat_step": 4.0,
+       "d_step": 5.0,
+       "site": "gangnam",
+       "corr_base": 0.4331931906947583,
+       "corr_cand": -0.20917620992458946,
+       "d_int": -0.6423694006193478
+      },
+      {
+       "kind": "sign",
+       "lat_step": 4.0,
+       "d_step": 5.0,
+       "site": "bronx",
+       "corr_base": 0.18958651490043263,
+       "corr_cand": -0.6515874724611591,
+       "d_int": -0.8411739873615918
+      }
+     ]
+    },
+    "perturb_all_ok": true,
+    "perturb_n": 10,
+    "bootstrap": {
+     "gangnam": {
+      "n": 600,
+      "mean": -0.19312823584547714,
+      "p05": -0.29700083428681195,
+      "p95": -0.09951304239137196,
+      "p_nonneg": 0.0
+     },
+     "bronx": {
+      "n": 600,
+      "mean": -0.601091139280192,
+      "p05": -0.6928268525482484,
+      "p95": -0.508822722806736,
+      "p_nonneg": 0.0
+     }
+    }
+   },
+   "caveat": "R4′(기준장 무효 창 gangnam bbox 제외)에서만 성립한다. gangnam bbox 를 포함한 R4 에서는 v2·v3 모두 0. 이 창은 λ=0.629 로 2D CFD 기준장이 질량보존을 못 지키는 창이므로 제외는 정당화 가능하지만, **그 제외가 결론의 전제**라는 점을 논문에 명시해야 한다."
+  },
+  "baseline_bootstrap": {
+   "gangnam": {
+    "n": 600,
+    "mean": 0.578634154992367,
+    "p05": 0.4935214741250387,
+    "p95": 0.652633322967035,
+    "p_nonneg": 1.0
+   },
+   "bronx": {
+    "n": 600,
+    "mean": 0.805242549799163,
+    "p05": 0.7569840974717644,
+    "p95": 0.8471350205607577,
+    "p_nonneg": 1.0
+   }
+  }
+ },
+ "sign": {
+  "question": "corr(λp, ventilation_index) 가 v3 에서 수렴하는가 / 후류항이 살아나 부호가 저절로 음으로 뒤집히는가",
+  "verdict": "**수렴한다. 그러나 뒤집히지는 않는다.** v3 baseline 부호는 강남 +0.577 / 브롱크스 +0.806 으로 여전히 양수다. 따라서 Conf 재정식화는 불필요해지지 않는다.",
+  "protocol": "반경 1300 m · 8방위 · slice 2 m · 100 m 셀 (morphology 파이프라인과 동일). 게이트 K0_base, h₀=110 m, C=75 m = 논문 baseline 그대로.",
+  "spread": {
+   "gangnam_v2": {
+    "min": 0.6808849511349025,
+    "max": 0.920473583089264,
+    "spread": 0.23958863195436142,
+    "at_base": 0.6861050442205974
+   },
+   "gangnam_v3": {
+    "min": 0.57686580295266,
+    "max": 0.5917934473169894,
+    "spread": 0.014927644364329362,
+    "at_base": 0.57686580295266
+   },
+   "bronx_v2": {
+    "min": 0.8396011752982677,
+    "max": 0.8897399375120248,
+    "spread": 0.050138762213757126,
+    "at_base": 0.8659697205618908
+   },
+   "bronx_v3": {
+    "min": 0.7847249083086675,
+    "max": 0.8091690586125032,
+    "spread": 0.024444150303835732,
+    "at_base": 0.8060984711717537
+   }
+  },
+  "table": [
+   {
+    "mode": "v2",
+    "raster_dx": 5.882352941176471,
+    "lat_step": 9.0,
+    "d_step": 14.0,
+    "site": "gangnam",
+    "corr": 0.7685267077941772,
+    "a_ch_Conf": 0.34295236498117443,
+    "a_wk_Shelter": 0.10003037340939044,
+    "shel_dh_mean": 29.584081649780273
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 5.882352941176471,
+    "lat_step": 9.0,
+    "d_step": 14.0,
+    "site": "bronx",
+    "corr": 0.8897399375120248,
+    "a_ch_Conf": 0.3415944045782089,
+    "a_wk_Shelter": 0.02088279593735933,
+    "shel_dh_mean": 12.233377456665039
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 5.882352941176471,
+    "lat_step": 6.0,
+    "d_step": 10.0,
+    "site": "gangnam",
+    "corr": 0.8169082320701396,
+    "a_ch_Conf": 0.3723397260904312,
+    "a_wk_Shelter": 0.0919748816639185,
+    "shel_dh_mean": 26.88188362121582
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 5.882352941176471,
+    "lat_step": 6.0,
+    "d_step": 10.0,
+    "site": "bronx",
+    "corr": 0.8776540939181076,
+    "a_ch_Conf": 0.3713833039999008,
+    "a_wk_Shelter": 0.02118796072900295,
+    "shel_dh_mean": 11.230929374694824
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 5.882352941176471,
+    "lat_step": 4.0,
+    "d_step": 7.0,
+    "site": "gangnam",
+    "corr": 0.8578875854553737,
+    "a_ch_Conf": 0.3821440538764,
+    "a_wk_Shelter": 0.07703738920390606,
+    "shel_dh_mean": 22.341938018798828
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 5.882352941176471,
+    "lat_step": 4.0,
+    "d_step": 7.0,
+    "site": "bronx",
+    "corr": 0.8738455537789797,
+    "a_ch_Conf": 0.3918948340415954,
+    "a_wk_Shelter": 0.019827013090252876,
+    "shel_dh_mean": 10.09976577758789
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 5.882352941176471,
+    "lat_step": 2.0,
+    "d_step": 3.0,
+    "site": "gangnam",
+    "corr": 0.920473583089264,
+    "a_ch_Conf": 0.399154135286808,
+    "a_wk_Shelter": 0.042216618172824384,
+    "shel_dh_mean": 14.331722259521484
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 5.882352941176471,
+    "lat_step": 2.0,
+    "d_step": 3.0,
+    "site": "bronx",
+    "corr": 0.872012045303799,
+    "a_ch_Conf": 0.4013064604997635,
+    "a_wk_Shelter": 0.014203338604420423,
+    "shel_dh_mean": 7.460669040679932
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 5.882352941176471,
+    "lat_step": 1.5,
+    "d_step": 2.0,
+    "site": "gangnam",
+    "corr": 0.9184187543979957,
+    "a_ch_Conf": 0.4072550842165947,
+    "a_wk_Shelter": 0.030292607843875885,
+    "shel_dh_mean": 11.13315200805664
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 5.882352941176471,
+    "lat_step": 1.5,
+    "d_step": 2.0,
+    "site": "bronx",
+    "corr": 0.8706373275135997,
+    "a_ch_Conf": 0.4070311743021011,
+    "a_wk_Shelter": 0.011606002226471901,
+    "shel_dh_mean": 6.436837673187256
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 4.0,
+    "lat_step": 9.0,
+    "d_step": 14.0,
+    "site": "gangnam",
+    "corr": 0.6861050442205974,
+    "a_ch_Conf": 0.3459916868805885,
+    "a_wk_Shelter": 0.11953378319740295,
+    "shel_dh_mean": 33.85106658935547
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 4.0,
+    "lat_step": 9.0,
+    "d_step": 14.0,
+    "site": "bronx",
+    "corr": 0.8659697205618908,
+    "a_ch_Conf": 0.35588541090488435,
+    "a_wk_Shelter": 0.023950741812586784,
+    "shel_dh_mean": 12.792109489440918
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 4.0,
+    "lat_step": 6.0,
+    "d_step": 10.0,
+    "site": "gangnam",
+    "corr": 0.7407546619984025,
+    "a_ch_Conf": 0.36455842316150666,
+    "a_wk_Shelter": 0.1117759421467781,
+    "shel_dh_mean": 30.353975296020508
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 4.0,
+    "lat_step": 6.0,
+    "d_step": 10.0,
+    "site": "bronx",
+    "corr": 0.8556840516699679,
+    "a_ch_Conf": 0.381583988070488,
+    "a_wk_Shelter": 0.02457331623882055,
+    "shel_dh_mean": 12.025381088256836
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 4.0,
+    "lat_step": 4.0,
+    "d_step": 7.0,
+    "site": "gangnam",
+    "corr": 0.7943956166028646,
+    "a_ch_Conf": 0.38208419770002366,
+    "a_wk_Shelter": 0.0967839352786541,
+    "shel_dh_mean": 26.633581161499023
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 4.0,
+    "lat_step": 4.0,
+    "d_step": 7.0,
+    "site": "bronx",
+    "corr": 0.8498156872436742,
+    "a_ch_Conf": 0.3991179674863815,
+    "a_wk_Shelter": 0.023581330385059118,
+    "shel_dh_mean": 10.923572540283203
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 4.0,
+    "lat_step": 2.0,
+    "d_step": 3.0,
+    "site": "gangnam",
+    "corr": 0.9018407682373496,
+    "a_ch_Conf": 0.39102497935295105,
+    "a_wk_Shelter": 0.0540875643491745,
+    "shel_dh_mean": 16.93631362915039
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 4.0,
+    "lat_step": 2.0,
+    "d_step": 3.0,
+    "site": "bronx",
+    "corr": 0.8541546830314127,
+    "a_ch_Conf": 0.4136890786886215,
+    "a_wk_Shelter": 0.017717841267585754,
+    "shel_dh_mean": 8.329916000366211
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 4.0,
+    "lat_step": 1.5,
+    "d_step": 2.0,
+    "site": "gangnam",
+    "corr": 0.9134049668447006,
+    "a_ch_Conf": 0.39713055968284605,
+    "a_wk_Shelter": 0.044852777384221554,
+    "shel_dh_mean": 14.612152099609375
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 4.0,
+    "lat_step": 1.5,
+    "d_step": 2.0,
+    "site": "bronx",
+    "corr": 0.8577487963192856,
+    "a_ch_Conf": 0.4176350864768028,
+    "a_wk_Shelter": 0.014639908261597155,
+    "shel_dh_mean": 7.220173358917236
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 3.0303030303030303,
+    "lat_step": 9.0,
+    "d_step": 14.0,
+    "site": "gangnam",
+    "corr": 0.6808849511349025,
+    "a_ch_Conf": 0.3451995000243187,
+    "a_wk_Shelter": 0.1243377260863781,
+    "shel_dh_mean": 34.618370056152344
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 3.0303030303030303,
+    "lat_step": 9.0,
+    "d_step": 14.0,
+    "site": "bronx",
+    "corr": 0.8566353025494947,
+    "a_ch_Conf": 0.358217636346817,
+    "a_wk_Shelter": 0.024942564591765404,
+    "shel_dh_mean": 13.087373733520508
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 3.0303030303030303,
+    "lat_step": 6.0,
+    "d_step": 10.0,
+    "site": "gangnam",
+    "corr": 0.7222638818738403,
+    "a_ch_Conf": 0.36667867362499235,
+    "a_wk_Shelter": 0.11772723346948623,
+    "shel_dh_mean": 31.609424591064453
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 3.0303030303030303,
+    "lat_step": 6.0,
+    "d_step": 10.0,
+    "site": "bronx",
+    "corr": 0.8396011752982677,
+    "a_ch_Conf": 0.3875511807203293,
+    "a_wk_Shelter": 0.025816581025719643,
+    "shel_dh_mean": 12.201803207397461
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 3.0303030303030303,
+    "lat_step": 4.0,
+    "d_step": 7.0,
+    "site": "gangnam",
+    "corr": 0.7653735154034154,
+    "a_ch_Conf": 0.37749508023262024,
+    "a_wk_Shelter": 0.1076068565249443,
+    "shel_dh_mean": 28.61220932006836
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 3.0303030303030303,
+    "lat_step": 4.0,
+    "d_step": 7.0,
+    "site": "bronx",
+    "corr": 0.8398543370462855,
+    "a_ch_Conf": 0.40382561445236204,
+    "a_wk_Shelter": 0.025762110948562622,
+    "shel_dh_mean": 11.448461532592773
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 3.0303030303030303,
+    "lat_step": 2.0,
+    "d_step": 3.0,
+    "site": "gangnam",
+    "corr": 0.8953420872902699,
+    "a_ch_Conf": 0.38720066159963606,
+    "a_wk_Shelter": 0.057802840322256084,
+    "shel_dh_mean": 18.001789093017578
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 3.0303030303030303,
+    "lat_step": 2.0,
+    "d_step": 3.0,
+    "site": "bronx",
+    "corr": 0.8494910939177973,
+    "a_ch_Conf": 0.4163722863793373,
+    "a_wk_Shelter": 0.018880208395421504,
+    "shel_dh_mean": 8.770047187805176
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 3.0303030303030303,
+    "lat_step": 1.5,
+    "d_step": 2.0,
+    "site": "gangnam",
+    "corr": 0.912124845660647,
+    "a_ch_Conf": 0.3921534910798073,
+    "a_wk_Shelter": 0.047976257279515266,
+    "shel_dh_mean": 15.543275833129883
+   },
+   {
+    "mode": "v2",
+    "raster_dx": 3.0303030303030303,
+    "lat_step": 1.5,
+    "d_step": 2.0,
+    "site": "bronx",
+    "corr": 0.8514804716896435,
+    "a_ch_Conf": 0.42066765546798707,
+    "a_wk_Shelter": 0.01663465555757284,
+    "shel_dh_mean": 7.824382781982422
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 5.882352941176471,
+    "lat_step": 9.0,
+    "d_step": 14.0,
+    "site": "gangnam",
+    "corr": 0.5779705853252257,
+    "a_ch_Conf": 0.33841275215148925,
+    "a_wk_Shelter": 0.15607980415225028,
+    "shel_dh_mean": 40.652591705322266
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 5.882352941176471,
+    "lat_step": 9.0,
+    "d_step": 14.0,
+    "site": "bronx",
+    "corr": 0.8091690586125032,
+    "a_ch_Conf": 0.36995780825614927,
+    "a_wk_Shelter": 0.0303157739341259,
+    "shel_dh_mean": 14.124062538146973
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 5.882352941176471,
+    "lat_step": 6.0,
+    "d_step": 10.0,
+    "site": "gangnam",
+    "corr": 0.5839418634296711,
+    "a_ch_Conf": 0.3537566488981247,
+    "a_wk_Shelter": 0.16265865713357924,
+    "shel_dh_mean": 40.04032897949219
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 5.882352941176471,
+    "lat_step": 6.0,
+    "d_step": 10.0,
+    "site": "bronx",
+    "corr": 0.7988802853505103,
+    "a_ch_Conf": 0.391330374777317,
+    "a_wk_Shelter": 0.0328540725633502,
+    "shel_dh_mean": 13.73735237121582
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 5.882352941176471,
+    "lat_step": 4.0,
+    "d_step": 7.0,
+    "site": "gangnam",
+    "corr": 0.5775693180573366,
+    "a_ch_Conf": 0.3608182007074356,
+    "a_wk_Shelter": 0.1665597304701805,
+    "shel_dh_mean": 39.28041458129883
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 5.882352941176471,
+    "lat_step": 4.0,
+    "d_step": 7.0,
+    "site": "bronx",
+    "corr": 0.7961112896932023,
+    "a_ch_Conf": 0.3986051282286644,
+    "a_wk_Shelter": 0.034910873696207996,
+    "shel_dh_mean": 13.492271423339844
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 5.882352941176471,
+    "lat_step": 2.0,
+    "d_step": 3.0,
+    "site": "gangnam",
+    "corr": 0.5808138076148617,
+    "a_ch_Conf": 0.36523293793201445,
+    "a_wk_Shelter": 0.168516144156456,
+    "shel_dh_mean": 39.20768737792969
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 5.882352941176471,
+    "lat_step": 2.0,
+    "d_step": 3.0,
+    "site": "bronx",
+    "corr": 0.7968406427646968,
+    "a_ch_Conf": 0.4050179627537727,
+    "a_wk_Shelter": 0.036205679550766943,
+    "shel_dh_mean": 13.39208984375
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 5.882352941176471,
+    "lat_step": 1.5,
+    "d_step": 2.0,
+    "site": "gangnam",
+    "corr": 0.5876003234531694,
+    "a_ch_Conf": 0.37608439207077027,
+    "a_wk_Shelter": 0.1685507856309414,
+    "shel_dh_mean": 39.54118347167969
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 5.882352941176471,
+    "lat_step": 1.5,
+    "d_step": 2.0,
+    "site": "bronx",
+    "corr": 0.7983578138737849,
+    "a_ch_Conf": 0.41551258295774457,
+    "a_wk_Shelter": 0.03612721059471369,
+    "shel_dh_mean": 13.383641242980957
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 4.0,
+    "lat_step": 9.0,
+    "d_step": 14.0,
+    "site": "gangnam",
+    "corr": 0.57686580295266,
+    "a_ch_Conf": 0.3397659373283386,
+    "a_wk_Shelter": 0.1566531553864479,
+    "shel_dh_mean": 40.69284439086914
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 4.0,
+    "lat_step": 9.0,
+    "d_step": 14.0,
+    "site": "bronx",
+    "corr": 0.8060984711717537,
+    "a_ch_Conf": 0.37187283039093016,
+    "a_wk_Shelter": 0.03043933380395174,
+    "shel_dh_mean": 14.098928451538086
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 4.0,
+    "lat_step": 6.0,
+    "d_step": 10.0,
+    "site": "gangnam",
+    "corr": 0.5826445555872267,
+    "a_ch_Conf": 0.35631292194128034,
+    "a_wk_Shelter": 0.16371263191103935,
+    "shel_dh_mean": 39.865211486816406
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 4.0,
+    "lat_step": 6.0,
+    "d_step": 10.0,
+    "site": "bronx",
+    "corr": 0.7904055411442716,
+    "a_ch_Conf": 0.3958232054114342,
+    "a_wk_Shelter": 0.033301926031708715,
+    "shel_dh_mean": 13.702939987182617
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 4.0,
+    "lat_step": 4.0,
+    "d_step": 7.0,
+    "site": "gangnam",
+    "corr": 0.5893539008487675,
+    "a_ch_Conf": 0.36958644837141036,
+    "a_wk_Shelter": 0.1666552573442459,
+    "shel_dh_mean": 39.430301666259766
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 4.0,
+    "lat_step": 4.0,
+    "d_step": 7.0,
+    "site": "bronx",
+    "corr": 0.7879419230001717,
+    "a_ch_Conf": 0.41247165888547893,
+    "a_wk_Shelter": 0.034831533953547475,
+    "shel_dh_mean": 13.476149559020996
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 4.0,
+    "lat_step": 2.0,
+    "d_step": 3.0,
+    "site": "gangnam",
+    "corr": 0.5869626932942182,
+    "a_ch_Conf": 0.3751291966438293,
+    "a_wk_Shelter": 0.16998775452375411,
+    "shel_dh_mean": 39.287925720214844
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 4.0,
+    "lat_step": 2.0,
+    "d_step": 3.0,
+    "site": "bronx",
+    "corr": 0.7869785367785821,
+    "a_ch_Conf": 0.4188364282250404,
+    "a_wk_Shelter": 0.036691236495971676,
+    "shel_dh_mean": 13.300098419189453
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 4.0,
+    "lat_step": 1.5,
+    "d_step": 2.0,
+    "site": "gangnam",
+    "corr": 0.5897510494338377,
+    "a_ch_Conf": 0.37991366654634473,
+    "a_wk_Shelter": 0.17028554454445838,
+    "shel_dh_mean": 39.38475799560547
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 4.0,
+    "lat_step": 1.5,
+    "d_step": 2.0,
+    "site": "bronx",
+    "corr": 0.78755239588125,
+    "a_ch_Conf": 0.423534725010395,
+    "a_wk_Shelter": 0.03682402987033129,
+    "shel_dh_mean": 13.283479690551758
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 3.0303030303030303,
+    "lat_step": 9.0,
+    "d_step": 14.0,
+    "site": "gangnam",
+    "corr": 0.5777015327107742,
+    "a_ch_Conf": 0.34099717587232586,
+    "a_wk_Shelter": 0.15741091072559357,
+    "shel_dh_mean": 40.78525161743164
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 3.0303030303030303,
+    "lat_step": 9.0,
+    "d_step": 14.0,
+    "site": "bronx",
+    "corr": 0.8052585634145041,
+    "a_ch_Conf": 0.3725500425696373,
+    "a_wk_Shelter": 0.03063312340527773,
+    "shel_dh_mean": 14.076452255249023
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 3.0303030303030303,
+    "lat_step": 6.0,
+    "d_step": 10.0,
+    "site": "gangnam",
+    "corr": 0.5860781352847518,
+    "a_ch_Conf": 0.35906634986400604,
+    "a_wk_Shelter": 0.163810096681118,
+    "shel_dh_mean": 39.91035079956055
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 3.0303030303030303,
+    "lat_step": 6.0,
+    "d_step": 10.0,
+    "site": "bronx",
+    "corr": 0.7907982035599549,
+    "a_ch_Conf": 0.3992979365587234,
+    "a_wk_Shelter": 0.0332144483923912,
+    "shel_dh_mean": 13.691595077514648
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 3.0303030303030303,
+    "lat_step": 4.0,
+    "d_step": 7.0,
+    "site": "gangnam",
+    "corr": 0.5917934473169894,
+    "a_ch_Conf": 0.37151608407497405,
+    "a_wk_Shelter": 0.1669261321425438,
+    "shel_dh_mean": 39.37848663330078
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 3.0303030303030303,
+    "lat_step": 4.0,
+    "d_step": 7.0,
+    "site": "bronx",
+    "corr": 0.7870237466548278,
+    "a_ch_Conf": 0.41517041265964505,
+    "a_wk_Shelter": 0.03496797513216734,
+    "shel_dh_mean": 13.460185050964355
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 3.0303030303030303,
+    "lat_step": 2.0,
+    "d_step": 3.0,
+    "site": "gangnam",
+    "corr": 0.589987566503233,
+    "a_ch_Conf": 0.37963317990303036,
+    "a_wk_Shelter": 0.17038549184799193,
+    "shel_dh_mean": 39.13399887084961
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 3.0303030303030303,
+    "lat_step": 2.0,
+    "d_step": 3.0,
+    "site": "bronx",
+    "corr": 0.7847249083086675,
+    "a_ch_Conf": 0.4241963097453117,
+    "a_wk_Shelter": 0.03692729882895946,
+    "shel_dh_mean": 13.244546890258789
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 3.0303030303030303,
+    "lat_step": 1.5,
+    "d_step": 2.0,
+    "site": "gangnam",
+    "corr": 0.589627382449835,
+    "a_ch_Conf": 0.3800112363696098,
+    "a_wk_Shelter": 0.17064833641052246,
+    "shel_dh_mean": 39.436946868896484
+   },
+   {
+    "mode": "v3",
+    "raster_dx": 3.0303030303030303,
+    "lat_step": 1.5,
+    "d_step": 2.0,
+    "site": "bronx",
+    "corr": 0.784926317333597,
+    "a_ch_Conf": 0.4244401654601097,
+    "a_wk_Shelter": 0.037060282193124294,
+    "shel_dh_mean": 13.244115829467773
+   }
+  ],
+  "v3_gain": {
+   "gangnam": -0.109,
+   "bronx": -0.06,
+   "note": "같은 (dx 4 m, 9/14) 설정에서 v2→v3 로 강남 +0.686→+0.577, 브롱크스 +0.866→+0.806. 후류항이 살아난 만큼 개선되지만 부호를 뒤집기에는 한참 모자란다."
+  },
+  "why_not_flipped": {
+   "a_ch_Conf": {
+    "gangnam": 0.34,
+    "bronx": 0.372
+   },
+   "a_wk_Shelter": {
+    "gangnam": 0.157,
+    "bronx": 0.03
+   },
+   "note": "협착 가속항이 후류 감속항보다 강남 2.2배 · 브롱크스 12배 크다. 브롱크스(저층)에서는 후류가 거의 0 이므로 샘플러를 고쳐도 부호를 못 바꾼다. 부호 결함의 원인은 후류항이 아니라 **Conf 가 밀도에 단조증가한다는 사실 자체**다 — 이 진단은 v2 에서와 동일하며 v3 에서 더 선명해졌다."
+  },
+  "v2_nonconvergence_explained": "v2 에서 스텝을 정밀화하면 강남 부호가 +0.681→+0.912 로 악화됐는데, 그 구간에서 첫 차폐 Δh 평균이 33.9 m → 14.6 m 로 붕괴하고 후류항 a_wk·Shelter 가 0.120 → 0.045 로 죽는다. 정확히 램프 아티팩트다. v3 에서는 Δh 가 40.7 → 39.4 로 거의 불변이고 부호 변동폭이 0.240 → 0.015 로 줄었다."
+ },
+ "conclusions": {
+  "changed": [
+   {
+    "id": "C1",
+    "topic": "h₀ 권고안의 조건부 꼬리표",
+    "was": "h₀ = 1.80·Δh̄ 는 '조건부 채택' — canyon 가드 통과가 스텝 선택에 좌우됨",
+    "now": "**무조건 통과**. canyon Δr 스텝 변동폭 0.0176 → 0.0020, 16창 × 6스텝 96조합 전부 Δr ≥ −0.02. 조건부 꼬리표를 뗄 수 있다.",
+    "evidence": "v3_reeval.csv section=h0_rec_step"
+   },
+   {
+    "id": "C2",
+    "topic": "Conf 재정식화의 전면 기각",
+    "was": "13함수형 × 1378조합 중 R1~R5 전부 만족 0 → 기각. 최선 절충은 K7_mac.",
+    "now": "**R4′(기준장 무효 창 제외) 기준에서는 더 이상 공집합이 아니다.** K9_down(Blocken 하강류 조건부 + 블로킹)이 18~22 조합에서 R1∧R2∧R3∧R4′∧R5∧R6∧R7 을 만족하고 섭동·부트스트랩도 통과한다. v2 에서 K9_down 이 떨어진 이유는 물리가 아니라 **측면 마칭이 읽는 차폐건물 옥상고까지 램프가 깎아먹었기 때문**이었다.",
+    "evidence": "v3_reeval.csv section=conf_cand / conf_count / adv_*"
+   },
+   {
+    "id": "C3",
+    "topic": "최선 절충 후보",
+    "was": "K7_mac (Conf·[2exp(−kλf)−1])",
+    "now": "**K9_down 으로 교체.** K7_mac 은 v3 에서도 R2 불만족(고밀 실도시 Conf_eff 가 양수)이고 자체 baseline 기준 canyon 가드도 −0.0215 로 어긴다."
+   },
+   {
+    "id": "C4",
+    "topic": "부호 목적함수의 수렴성",
+    "was": "baseline 부호가 이산화에 흔들려 수렴 안정이 아니었다(+0.681~+0.912)",
+    "now": "**수렴한다.** v3 강남 변동폭 0.240 → 0.015, 브롱크스 0.050 → 0.024. 이제 부호값을 '모델의 성질'로 인용할 수 있다."
+   }
+  ],
+  "kept": [
+   {
+    "id": "K1",
+    "topic": "h₀ 단일 상수 불가",
+    "statement": "canyon 만 높은 h₀(≥80 m)를 요구하고 나머지 15창은 낮은 h₀(≤60 m)를 요구하는 갈등이 v3 에서도 그대로 있다. 전 창 동시 허용 h₀ 는 공집합. 다만 단일 상수를 강행할 때의 최악 손실은 0.093 → 0.054 로 줄었다."
+   },
+   {
+    "id": "K2",
+    "topic": "C 재보정 교집합 공집합",
+    "statement": "v3 자체 baseline 기준으로 가드∧부호 교집합은 여전히 0. 게재값 기준으로 2개가 나오지만 둘 다 C≈11 m 로 측면 계조가 1단뿐인 퇴화해이고 앱 이식 하한 27 m 미달이다. C 는 건드릴 것이 아니다."
+   },
+   {
+    "id": "K3",
+    "topic": "부호 결함의 원인 진단",
+    "statement": "협착항이 후류항보다 강남 2.2배·브롱크스 12배 크다. 부호 결함은 Conf 가 밀도에 단조증가하는 구조 자체에서 온다 — v2 진단과 동일."
+   },
+   {
+    "id": "K4",
+    "topic": "K7_mac 기각",
+    "statement": "v3 에서도 R2 불만족. 섭동 6가지 전부에서 R2 회복 실패."
+   }
+  ],
+  "recommendation": {
+   "this_round": "**파라미터 변경 없음**(과제 지침 준수). 위 재판정 결과만 보고한다.",
+   "next_round": [
+    "1. h₀ = 1.80·Δh̄ 는 '조건부'를 떼고 **채택 후보로 승격**해도 된다 — v3 에서 96조합 전부 가드 통과, 브롱크스 개선 +0.204~+0.272.",
+    "2. C 재보정은 **영구 폐기**를 권고한다. v2·v3 어느 쪽에서도 비퇴화 해가 없다.",
+    "3. Conf 재정식화는 **K9_down 을 단독 후보로 재상정**한다. 단 채택 전에 (a) gangnam bbox 를 R4 에서 빼는 근거를 논문 본문에 명시하고, (b) a_bk 축이 0.2 단일값에 고정되는 것을 더 촘촘한 격자로 확인하고, (c) 자유 파라미터 3개(h_dn, a_bk, win_m)의 값을 문헌에서 고정할 수 있는지 검토하라.",
+    "4. 논문의 h₀/C/Conf 절은 **v3 기준으로 다시 쓴다**. v2 위에서 내린 판정은 샘플러 결함 위에서 내린 것이므로 그대로 실으면 안 된다."
+   ]
+  }
+ }
+}

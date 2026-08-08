@@ -1,0 +1,3794 @@
+{
+  "generated_at": "2026-08-07T23:33:11",
+  "metric_definition_source": "run_validation",
+  "config": {
+    "cases": [
+      "single",
+      "aligned",
+      "staggered",
+      "canyon",
+      "gangnam",
+      "bronx"
+    ],
+    "slices": [
+      2.0,
+      10.0,
+      30.0
+    ],
+    "winds": [
+      270.0
+    ],
+    "skip_cfd": false,
+    "quick": false,
+    "span_m": 520.0,
+    "raster": "bbox",
+    "window_m": 100.0,
+    "drop_solid": false,
+    "cfd": {
+      "nu": 0.12,
+      "n_steps": 8000,
+      "U0": 1.0,
+      "clip": [
+        0.0,
+        2.2
+      ]
+    },
+    "diag_params": {
+      "a_ch": 0.42,
+      "a_wk": 0.85,
+      "a_st": 0.6,
+      "a_rf": 0.34,
+      "k_w": 8.0,
+      "k_s": 2.2,
+      "h0": 110.0,
+      "C": 75.0,
+      "r_h": 22.0,
+      "L_up": 320.0,
+      "L_dn": 180.0,
+      "d_step": 14.0,
+      "lat_step": 9.0,
+      "S_min": 0.05,
+      "S_max": 2.2
+    },
+    "grid_convention": "합성형상 +y=북 / 실도시 +y=남(geometries.py 관례)"
+  },
+  "csv": {
+    "path": "dataset/out/cfd_pairs.csv",
+    "columns": [
+      "case_id",
+      "case_label",
+      "site",
+      "slice_h_m",
+      "wind_dir_deg",
+      "cell_x_m",
+      "cell_y_m",
+      "dx_m",
+      "s_cfd",
+      "s_diag",
+      "h_local_m",
+      "h_upwind_max_m",
+      "dist_to_upwind_bldg_m",
+      "lambda_p_local",
+      "lambda_f_local",
+      "is_inside_building"
+    ],
+    "rows": 379014
+  },
+  "npz": "dataset/out/cfd_pairs_fields.npz",
+  "cases": {
+    "single|h2|d270": {
+      "case_id": "single",
+      "case_label": "단일건물(60m)",
+      "site": "synthetic",
+      "slice_h_m": 2.0,
+      "wind_dir_deg": 270.0,
+      "dx_m": 3.0,
+      "grid": [
+        120,
+        160
+      ],
+      "rows": 19200,
+      "cfd_steps": 8000,
+      "lambda_p_mean": 0.02083333333333333,
+      "lambda_f_mean": 0.020572916666666684,
+      "mean_roof_height_m": 60.0,
+      "max_roof_height_m": 60.0,
+      "open_cell_fraction": 0.9791666666666666,
+      "solid_cells": 400,
+      "t_diag_s": 2.2,
+      "t_cfd_s": 35.22,
+      "src": "geometries.py",
+      "n_buildings": null,
+      "span_m": null,
+      "raster": "analytic",
+      "term_budget": {
+        "channel": 0.011459744680851064,
+        "shelter": -0.02166924564796905,
+        "stagnation": -0.005612774749428519,
+        "roof": 0.0,
+        "shelter_raw_mean": 0.025493230174081238,
+        "shelter_active_frac": 0.07457446808510639,
+        "conf_raw_mean": 0.027285106382978725
+      },
+      "n": 18800,
+      "pearson": 0.3318684518254446,
+      "spearman": 0.39327469450113883,
+      "rmse": 0.42145132394711476,
+      "mae": 0.3023443783107682,
+      "bias": -0.1235284977459429,
+      "fac2": 0.9052659574468085,
+      "hit": 0.5712765957446808,
+      "dir_agree": 0.9094202898550725,
+      "wake_recall": 0.4381338742393509,
+      "reference_quality": {
+        "cfd_clip_frac": 0.0,
+        "cfd_mean": 1.1077062220293965,
+        "cfd_p95": 1.7660309646802084,
+        "cfd_decel_frac": 0.2097872340425532,
+        "diag_mean": 0.9841777242834534,
+        "diag_decel_frac": 0.09324468085106383,
+        "note": "cfd_clip_frac 이 크면 2D CFD 기준값이 상한에 포화해 변별력이 없다"
+      },
+      "aux": {
+        "n": 18800,
+        "dead_band": 0.08,
+        "dir_agree_uncond": 0.44941489361702125,
+        "active_frac": 0.1321276595744681,
+        "cell_share": {
+          "cfd": {
+            "decel": 0.2097872340425532,
+            "neutral": 0.3322340425531915,
+            "accel": 0.45797872340425533
+          },
+          "diag": {
+            "decel": 0.09324468085106383,
+            "neutral": 0.8648936170212767,
+            "accel": 0.04186170212765957
+          }
+        },
+        "decel_precision": 0.9857387335995437,
+        "decel_recall": 0.4381338742393509,
+        "accel_precision": 0.6747141041931385,
+        "accel_recall": 0.06167247386759582,
+        "decel_f1": 0.6066350710900474,
+        "majority_baseline": 0.45797872340425533,
+        "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+      },
+      "reference_validity": {
+        "lambda_blockage": 0.020833333333333332,
+        "lambda_line_max": 0.16666666666666666,
+        "continuity_ideal": 1.021276595744681,
+        "continuity_ratio_col": 1.0859432884653673,
+        "continuity_ratio_global": 1.0846290090704507,
+        "clip_frac": 0.0,
+        "s_cfd_mean": 1.1077062220293965,
+        "s_cfd_std": 0.42533201859059505,
+        "s_cfd_p05": 0.22249550605006868,
+        "s_cfd_p50": 1.040217238805714,
+        "s_cfd_p95": 1.7660309646802084,
+        "accel_area_frac": 0.45797872340425533,
+        "decel_area_frac": 0.2097872340425532,
+        "valid": true,
+        "mass_conserved": true,
+        "unsaturated": true,
+        "grade": "유효",
+        "verdict": "유효",
+        "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+      },
+      "categorical": {
+        "accuracy": 0.4668617021276596,
+        "kappa": 0.12074082560988281,
+        "windy_f1": 0.005247723414107115,
+        "calm_f1": 0.38327126897737035
+      },
+      "zone": {
+        "block_m": 15,
+        "n": 752,
+        "pearson": 0.3644060160651088,
+        "spearman": 0.4607044598088909,
+        "rmse": 0.41443833596348406,
+        "mae": 0.2979211772532436,
+        "bias": -0.1235284977459429,
+        "fac2": 0.9148936170212766,
+        "hit": 0.5571808510638298,
+        "dir_agree": 0.9056603773584906,
+        "wake_recall": 0.48717948717948717
+      }
+    },
+    "single|h10|d270": {
+      "case_id": "single",
+      "case_label": "단일건물(60m)",
+      "site": "synthetic",
+      "slice_h_m": 10.0,
+      "wind_dir_deg": 270.0,
+      "dx_m": 3.0,
+      "grid": [
+        120,
+        160
+      ],
+      "rows": 19200,
+      "cfd_steps": 8000,
+      "lambda_p_mean": 0.02083333333333333,
+      "lambda_f_mean": 0.020572916666666684,
+      "mean_roof_height_m": 60.0,
+      "max_roof_height_m": 60.0,
+      "open_cell_fraction": 0.9791666666666666,
+      "solid_cells": 400,
+      "t_diag_s": 2.24,
+      "t_cfd_s": 39.15,
+      "src": "geometries.py",
+      "n_buildings": null,
+      "span_m": null,
+      "raster": "analytic",
+      "term_budget": {
+        "channel": 0.011459744680851064,
+        "shelter": -0.018583268858800763,
+        "stagnation": -0.004347415157376471,
+        "roof": 0.0,
+        "shelter_raw_mean": 0.02186266924564796,
+        "shelter_active_frac": 0.07404255319148936,
+        "conf_raw_mean": 0.027285106382978725
+      },
+      "n": 18800,
+      "pearson": 0.30934321432100415,
+      "spearman": 0.3811440012344753,
+      "rmse": 0.4234020868155782,
+      "mae": 0.3051115668590102,
+      "bias": -0.11917716136472259,
+      "fac2": 0.903563829787234,
+      "hit": 0.5677659574468085,
+      "dir_agree": 0.9039803036520312,
+      "wake_recall": 0.4239350912778905,
+      "reference_quality": {
+        "cfd_clip_frac": 0.0,
+        "cfd_mean": 1.1077062220293965,
+        "cfd_p95": 1.7660309646802084,
+        "cfd_decel_frac": 0.2097872340425532,
+        "diag_mean": 0.9885290606646738,
+        "diag_decel_frac": 0.0901595744680851,
+        "note": "cfd_clip_frac 이 크면 2D CFD 기준값이 상한에 포화해 변별력이 없다"
+      },
+      "aux": {
+        "n": 18800,
+        "dead_band": 0.08,
+        "dir_agree_uncond": 0.44648936170212766,
+        "active_frac": 0.1296276595744681,
+        "cell_share": {
+          "cfd": {
+            "decel": 0.2097872340425532,
+            "neutral": 0.3322340425531915,
+            "accel": 0.45797872340425533
+          },
+          "diag": {
+            "decel": 0.0901595744680851,
+            "neutral": 0.8674468085106383,
+            "accel": 0.04239361702127659
+          }
+        },
+        "decel_precision": 0.9864306784660767,
+        "decel_recall": 0.4239350912778905,
+        "accel_precision": 0.6662484316185696,
+        "accel_recall": 0.06167247386759582,
+        "decel_f1": 0.593012945557723,
+        "majority_baseline": 0.45797872340425533,
+        "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+      },
+      "reference_validity": {
+        "lambda_blockage": 0.020833333333333332,
+        "lambda_line_max": 0.16666666666666666,
+        "continuity_ideal": 1.021276595744681,
+        "continuity_ratio_col": 1.0859432884653673,
+        "continuity_ratio_global": 1.0846290090704507,
+        "clip_frac": 0.0,
+        "s_cfd_mean": 1.1077062220293965,
+        "s_cfd_std": 0.42533201859059505,
+        "s_cfd_p05": 0.22249550605006868,
+        "s_cfd_p50": 1.040217238805714,
+        "s_cfd_p95": 1.7660309646802084,
+        "accel_area_frac": 0.45797872340425533,
+        "decel_area_frac": 0.2097872340425532,
+        "valid": true,
+        "mass_conserved": true,
+        "unsaturated": true,
+        "grade": "유효",
+        "verdict": "유효",
+        "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+      },
+      "categorical": {
+        "accuracy": 0.45920212765957447,
+        "kappa": 0.10239681683717368,
+        "windy_f1": 0.005247723414107115,
+        "calm_f1": 0.28446662507797876
+      },
+      "zone": {
+        "block_m": 15,
+        "n": 752,
+        "pearson": 0.3343898182872955,
+        "spearman": 0.42912210843248416,
+        "rmse": 0.41705888374573447,
+        "mae": 0.30098645453107614,
+        "bias": -0.11917716136472258,
+        "fac2": 0.913563829787234,
+        "hit": 0.550531914893617,
+        "dir_agree": 0.9047619047619048,
+        "wake_recall": 0.4807692307692308
+      }
+    },
+    "single|h30|d270": {
+      "case_id": "single",
+      "case_label": "단일건물(60m)",
+      "site": "synthetic",
+      "slice_h_m": 30.0,
+      "wind_dir_deg": 270.0,
+      "dx_m": 3.0,
+      "grid": [
+        120,
+        160
+      ],
+      "rows": 19200,
+      "cfd_steps": 8000,
+      "lambda_p_mean": 0.02083333333333333,
+      "lambda_f_mean": 0.020572916666666684,
+      "mean_roof_height_m": 60.0,
+      "max_roof_height_m": 60.0,
+      "open_cell_fraction": 0.9791666666666666,
+      "solid_cells": 400,
+      "t_diag_s": 2.19,
+      "t_cfd_s": 32.88,
+      "src": "geometries.py",
+      "n_buildings": null,
+      "span_m": null,
+      "raster": "analytic",
+      "term_budget": {
+        "channel": 0.00899872340425532,
+        "shelter": -0.008254617988394575,
+        "stagnation": -0.0014382802883769984,
+        "roof": 0.0007044970986460349,
+        "shelter_raw_mean": 0.009711315280464206,
+        "shelter_active_frac": 0.06872340425531914,
+        "conf_raw_mean": 0.021425531914893617
+      },
+      "n": 18800,
+      "pearson": 0.16083847692160835,
+      "spearman": 0.34474779104877906,
+      "rmse": 0.4334122354738524,
+      "mae": 0.3173632306632845,
+      "bias": -0.10769589980326663,
+      "fac2": 0.8962765957446809,
+      "hit": 0.5492553191489362,
+      "dir_agree": 0.8740655549166187,
+      "wake_recall": 0.27434077079107505,
+      "reference_quality": {
+        "cfd_clip_frac": 0.0,
+        "cfd_mean": 1.1077062220293965,
+        "cfd_p95": 1.7660309646802084,
+        "cfd_decel_frac": 0.2097872340425532,
+        "diag_mean": 1.0000103222261296,
+        "diag_decel_frac": 0.057606382978723406,
+        "note": "cfd_clip_frac 이 크면 2D CFD 기준값이 상한에 포화해 변별력이 없다"
+      },
+      "aux": {
+        "n": 18800,
+        "dead_band": 0.08,
+        "dir_agree_uncond": 0.41143617021276596,
+        "active_frac": 0.0925,
+        "cell_share": {
+          "cfd": {
+            "decel": 0.2097872340425532,
+            "neutral": 0.3322340425531915,
+            "accel": 0.45797872340425533
+          },
+          "diag": {
+            "decel": 0.057606382978723406,
+            "neutral": 0.9058510638297872,
+            "accel": 0.036542553191489364
+          }
+        },
+        "decel_precision": 0.9990766389658357,
+        "decel_recall": 0.27434077079107505,
+        "accel_precision": 0.6375545851528385,
+        "accel_recall": 0.050871080139372825,
+        "decel_f1": 0.4304754326636165,
+        "majority_baseline": 0.45797872340425533,
+        "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+      },
+      "reference_validity": {
+        "lambda_blockage": 0.020833333333333332,
+        "lambda_line_max": 0.16666666666666666,
+        "continuity_ideal": 1.021276595744681,
+        "continuity_ratio_col": 1.0859432884653673,
+        "continuity_ratio_global": 1.0846290090704507,
+        "clip_frac": 0.0,
+        "s_cfd_mean": 1.1077062220293965,
+        "s_cfd_std": 0.42533201859059505,
+        "s_cfd_p05": 0.22249550605006868,
+        "s_cfd_p50": 1.040217238805714,
+        "s_cfd_p95": 1.7660309646802084,
+        "accel_area_frac": 0.45797872340425533,
+        "decel_area_frac": 0.2097872340425532,
+        "valid": true,
+        "mass_conserved": true,
+        "unsaturated": true,
+        "grade": "유효",
+        "verdict": "유효",
+        "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+      },
+      "categorical": {
+        "accuracy": 0.4302127659574468,
+        "kappa": 0.04241430340853939,
+        "windy_f1": 0.0028033016664071016,
+        "calm_f1": 0.0
+      },
+      "zone": {
+        "block_m": 15,
+        "n": 752,
+        "pearson": 0.17959049421649714,
+        "spearman": 0.36385908213512724,
+        "rmse": 0.4276096491046085,
+        "mae": 0.3142067575458453,
+        "bias": -0.10769589980326662,
+        "fac2": 0.9055851063829787,
+        "hit": 0.5438829787234043,
+        "dir_agree": 0.855072463768116,
+        "wake_recall": 0.26282051282051283
+      }
+    },
+    "aligned|h2|d270": {
+      "case_id": "aligned",
+      "case_label": "정렬배열 3x3(40m)",
+      "site": "synthetic",
+      "slice_h_m": 2.0,
+      "wind_dir_deg": 270.0,
+      "dx_m": 3.0,
+      "grid": [
+        160,
+        200
+      ],
+      "rows": 32000,
+      "cfd_steps": 8000,
+      "lambda_p_mean": 0.0405,
+      "lambda_f_mean": 0.044062500000000004,
+      "mean_roof_height_m": 40.0,
+      "max_roof_height_m": 40.0,
+      "open_cell_fraction": 0.9595,
+      "solid_cells": 1296,
+      "t_diag_s": 3.71,
+      "t_cfd_s": 58.77,
+      "src": "geometries.py",
+      "n_buildings": null,
+      "span_m": null,
+      "raster": "analytic",
+      "term_budget": {
+        "channel": 0.0327902032308494,
+        "shelter": -0.01956500707636554,
+        "stagnation": -0.0061169837079401695,
+        "roof": 0.0,
+        "shelter_raw_mean": 0.02301765538395946,
+        "shelter_active_frac": 0.11001823866597187,
+        "conf_raw_mean": 0.07807191245440333
+      },
+      "n": 30704,
+      "pearson": 0.2421858243492333,
+      "spearman": 0.330402559105631,
+      "rmse": 0.4844549383814693,
+      "mae": 0.3761666653805376,
+      "bias": -0.07148371664213375,
+      "fac2": 0.8366010943199583,
+      "hit": 0.46221990620114645,
+      "dir_agree": 0.7624030308497204,
+      "wake_recall": 0.33943039528603,
+      "reference_quality": {
+        "cfd_clip_frac": 0.0,
+        "cfd_mean": 1.0785919290886774,
+        "cfd_p95": 1.6909840462387564,
+        "cfd_decel_frac": 0.26530745179781134,
+        "diag_mean": 1.0071082124465438,
+        "diag_decel_frac": 0.10865033871808233,
+        "note": "cfd_clip_frac 이 크면 2D CFD 기준값이 상한에 포화해 변별력이 없다"
+      },
+      "aux": {
+        "n": 30704,
+        "dead_band": 0.08,
+        "dir_agree_uncond": 0.3884835852006253,
+        "active_frac": 0.18053022407503908,
+        "cell_share": {
+          "cfd": {
+            "decel": 0.26530745179781134,
+            "neutral": 0.25970557582073994,
+            "accel": 0.47498697238144866
+          },
+          "diag": {
+            "decel": 0.10865033871808233,
+            "neutral": 0.8106109953100573,
+            "accel": 0.08073866597186034
+          }
+        },
+        "decel_precision": 0.8288369304556354,
+        "decel_recall": 0.33943039528603,
+        "accel_precision": 0.5893505445744252,
+        "accel_recall": 0.1001782775644542,
+        "decel_f1": 0.4816234105556524,
+        "majority_baseline": 0.47498697238144866,
+        "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+      },
+      "reference_validity": {
+        "lambda_blockage": 0.0405,
+        "lambda_line_max": 0.225,
+        "continuity_ideal": 1.0422094841063054,
+        "continuity_ratio_col": 1.0359094231323,
+        "continuity_ratio_global": 1.034908955960586,
+        "clip_frac": 0.0,
+        "s_cfd_mean": 1.0785919290886774,
+        "s_cfd_std": 0.4932672301386962,
+        "s_cfd_p05": 0.09940777022739763,
+        "s_cfd_p50": 1.0483606040954734,
+        "s_cfd_p95": 1.6909840462387564,
+        "accel_area_frac": 0.47498697238144866,
+        "decel_area_frac": 0.26530745179781134,
+        "valid": true,
+        "mass_conserved": true,
+        "unsaturated": true,
+        "grade": "유효",
+        "verdict": "유효",
+        "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+      },
+      "categorical": {
+        "accuracy": 0.38014590932777487,
+        "kappa": 0.07062711309567399,
+        "windy_f1": 0.09016718168132479,
+        "calm_f1": 0.18355995055624227
+      },
+      "zone": {
+        "block_m": 15,
+        "n": 1244,
+        "pearson": 0.2583826131836922,
+        "spearman": 0.3965182748462515,
+        "rmse": 0.46984708472553643,
+        "mae": 0.3665951937851264,
+        "bias": -0.06448184288730914,
+        "fac2": 0.8336012861736335,
+        "hit": 0.4654340836012862,
+        "dir_agree": 0.7436974789915967,
+        "wake_recall": 0.3205882352941177
+      }
+    },
+    "aligned|h10|d270": {
+      "case_id": "aligned",
+      "case_label": "정렬배열 3x3(40m)",
+      "site": "synthetic",
+      "slice_h_m": 10.0,
+      "wind_dir_deg": 270.0,
+      "dx_m": 3.0,
+      "grid": [
+        160,
+        200
+      ],
+      "rows": 32000,
+      "cfd_steps": 8000,
+      "lambda_p_mean": 0.0405,
+      "lambda_f_mean": 0.044062500000000004,
+      "mean_roof_height_m": 40.0,
+      "max_roof_height_m": 40.0,
+      "open_cell_fraction": 0.9595,
+      "solid_cells": 1296,
+      "t_diag_s": 4.49,
+      "t_cfd_s": 65.18,
+      "src": "geometries.py",
+      "n_buildings": null,
+      "span_m": null,
+      "raster": "analytic",
+      "term_budget": {
+        "channel": 0.032327305888483586,
+        "shelter": -0.014156243338149611,
+        "stagnation": -0.004191878517995336,
+        "roof": 0.00029898384575299634,
+        "shelter_raw_mean": 0.016654403927234836,
+        "shelter_active_frac": 0.10777097446586764,
+        "conf_raw_mean": 0.07696977592496092
+      },
+      "n": 30704,
+      "pearson": 0.18639080745418884,
+      "spearman": 0.3198563035124564,
+      "rmse": 0.4907133155164709,
+      "mae": 0.38113430855598757,
+      "bias": -0.06431376121058582,
+      "fac2": 0.8349726420010423,
+      "hit": 0.4639460656591975,
+      "dir_agree": 0.7532494758909853,
+      "wake_recall": 0.26319666093788363,
+      "reference_quality": {
+        "cfd_clip_frac": 0.0,
+        "cfd_mean": 1.0785919290886774,
+        "cfd_p95": 1.6909840462387564,
+        "cfd_decel_frac": 0.26530745179781134,
+        "diag_mean": 1.0142781678780917,
+        "diag_decel_frac": 0.08168316831683169,
+        "note": "cfd_clip_frac 이 크면 2D CFD 기준값이 상한에 포화해 변별력이 없다"
+      },
+      "aux": {
+        "n": 30704,
+        "dead_band": 0.08,
+        "dir_agree_uncond": 0.37017978113600836,
+        "active_frac": 0.15535435122459615,
+        "cell_share": {
+          "cfd": {
+            "decel": 0.26530745179781134,
+            "neutral": 0.25970557582073994,
+            "accel": 0.47498697238144866
+          },
+          "diag": {
+            "decel": 0.08168316831683169,
+            "neutral": 0.8380992704533611,
+            "accel": 0.0802175612298072
+          }
+        },
+        "decel_precision": 0.8548644338118022,
+        "decel_recall": 0.26319666093788363,
+        "accel_precision": 0.5883069427527405,
+        "accel_recall": 0.09935545803620406,
+        "decel_f1": 0.4024779425567862,
+        "majority_baseline": 0.47498697238144866,
+        "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+      },
+      "reference_validity": {
+        "lambda_blockage": 0.0405,
+        "lambda_line_max": 0.225,
+        "continuity_ideal": 1.0422094841063054,
+        "continuity_ratio_col": 1.0359094231323,
+        "continuity_ratio_global": 1.034908955960586,
+        "clip_frac": 0.0,
+        "s_cfd_mean": 1.0785919290886774,
+        "s_cfd_std": 0.4932672301386962,
+        "s_cfd_p05": 0.09940777022739763,
+        "s_cfd_p50": 1.0483606040954734,
+        "s_cfd_p95": 1.6909840462387564,
+        "accel_area_frac": 0.47498697238144866,
+        "decel_area_frac": 0.26530745179781134,
+        "valid": true,
+        "mass_conserved": true,
+        "unsaturated": true,
+        "grade": "유효",
+        "verdict": "유효",
+        "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+      },
+      "categorical": {
+        "accuracy": 0.36926784783741534,
+        "kappa": 0.05151927456450408,
+        "windy_f1": 0.08980044345898006,
+        "calm_f1": 0.085965483555845
+      },
+      "zone": {
+        "block_m": 15,
+        "n": 1244,
+        "pearson": 0.19740681153467188,
+        "spearman": 0.3555830089615864,
+        "rmse": 0.47670228108799756,
+        "mae": 0.37217231904532166,
+        "bias": -0.05671698981405195,
+        "fac2": 0.8311897106109325,
+        "hit": 0.4662379421221865,
+        "dir_agree": 0.7417840375586855,
+        "wake_recall": 0.2647058823529412
+      }
+    },
+    "aligned|h30|d270": {
+      "case_id": "aligned",
+      "case_label": "정렬배열 3x3(40m)",
+      "site": "synthetic",
+      "slice_h_m": 30.0,
+      "wind_dir_deg": 270.0,
+      "dx_m": 3.0,
+      "grid": [
+        160,
+        200
+      ],
+      "rows": 32000,
+      "cfd_steps": 8000,
+      "lambda_p_mean": 0.0405,
+      "lambda_f_mean": 0.044062500000000004,
+      "mean_roof_height_m": 40.0,
+      "max_roof_height_m": 40.0,
+      "open_cell_fraction": 0.9595,
+      "solid_cells": 1296,
+      "t_diag_s": 3.94,
+      "t_cfd_s": 61.46,
+      "src": "geometries.py",
+      "n_buildings": null,
+      "span_m": null,
+      "raster": "analytic",
+      "term_budget": {
+        "channel": 0.024303751954142784,
+        "shelter": -0.0021489463913496615,
+        "stagnation": -0.0003197688189871619,
+        "roof": 0.0012231157326258945,
+        "shelter_raw_mean": 0.0025281722251172486,
+        "shelter_active_frac": 0.04943981240229286,
+        "conf_raw_mean": 0.057866076081292336
+      },
+      "n": 30704,
+      "pearson": 0.0233132179199562,
+      "spearman": 0.22299756812827998,
+      "rmse": 0.5051728028621881,
+      "mae": 0.39231373341093834,
+      "bias": -0.055533776612245594,
+      "fac2": 0.8326928087545596,
+      "hit": 0.4587675872850443,
+      "dir_agree": 0.5937659683188554,
+      "wake_recall": 0.0,
+      "reference_quality": {
+        "cfd_clip_frac": 0.0,
+        "cfd_mean": 1.0785919290886774,
+        "cfd_p95": 1.6909840462387564,
+        "cfd_decel_frac": 0.26530745179781134,
+        "diag_mean": 1.0230581524764317,
+        "diag_decel_frac": 0.0,
+        "note": "cfd_clip_frac 이 크면 2D CFD 기준값이 상한에 포화해 변별력이 없다"
+      },
+      "aux": {
+        "n": 30704,
+        "dead_band": 0.08,
+        "dir_agree_uncond": 0.2946521625846795,
+        "active_frac": 0.06373762376237624,
+        "cell_share": {
+          "cfd": {
+            "decel": 0.26530745179781134,
+            "neutral": 0.25970557582073994,
+            "accel": 0.47498697238144866
+          },
+          "diag": {
+            "decel": 0.0,
+            "neutral": 0.9333637311099531,
+            "accel": 0.0666362688900469
+          }
+        },
+        "decel_precision": null,
+        "decel_recall": 0.0,
+        "accel_precision": 0.5679374389051809,
+        "accel_recall": 0.07967635765222161,
+        "decel_f1": 0.0,
+        "majority_baseline": 0.47498697238144866,
+        "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+      },
+      "reference_validity": {
+        "lambda_blockage": 0.0405,
+        "lambda_line_max": 0.225,
+        "continuity_ideal": 1.0422094841063054,
+        "continuity_ratio_col": 1.0359094231323,
+        "continuity_ratio_global": 1.034908955960586,
+        "clip_frac": 0.0,
+        "s_cfd_mean": 1.0785919290886774,
+        "s_cfd_std": 0.4932672301386962,
+        "s_cfd_p05": 0.09940777022739763,
+        "s_cfd_p50": 1.0483606040954734,
+        "s_cfd_p95": 1.6909840462387564,
+        "accel_area_frac": 0.47498697238144866,
+        "decel_area_frac": 0.26530745179781134,
+        "valid": true,
+        "mass_conserved": true,
+        "unsaturated": true,
+        "grade": "유효",
+        "verdict": "유효",
+        "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+      },
+      "categorical": {
+        "accuracy": 0.3580315268368942,
+        "kappa": 0.030093137648844238,
+        "windy_f1": 0.07616567662136871,
+        "calm_f1": 0.0
+      },
+      "zone": {
+        "block_m": 15,
+        "n": 1244,
+        "pearson": 0.030728405564913543,
+        "spearman": 0.18622347958997673,
+        "rmse": 0.49241493021146343,
+        "mae": 0.38345556045756457,
+        "bias": -0.047208600081224864,
+        "fac2": 0.8295819935691319,
+        "hit": 0.46141479099678456,
+        "dir_agree": 0.6041666666666666,
+        "wake_recall": 0.0
+      }
+    },
+    "staggered|h2|d270": {
+      "case_id": "staggered",
+      "case_label": "엇갈림배열 3x3(40m)",
+      "site": "synthetic",
+      "slice_h_m": 2.0,
+      "wind_dir_deg": 270.0,
+      "dx_m": 3.0,
+      "grid": [
+        160,
+        200
+      ],
+      "rows": 32000,
+      "cfd_steps": 8000,
+      "lambda_p_mean": 0.040499999999999994,
+      "lambda_f_mean": 0.0440625,
+      "mean_roof_height_m": 40.0,
+      "max_roof_height_m": 40.0,
+      "open_cell_fraction": 0.9595,
+      "solid_cells": 1296,
+      "t_diag_s": 3.8,
+      "t_cfd_s": 60.1,
+      "src": "geometries.py",
+      "n_buildings": null,
+      "span_m": null,
+      "raster": "analytic",
+      "term_budget": {
+        "channel": 0.03815620114643044,
+        "shelter": -0.01921942235341956,
+        "stagnation": -0.006116983707940171,
+        "roof": 0.0,
+        "shelter_raw_mean": 0.022611085121670073,
+        "shelter_active_frac": 0.10643564356435643,
+        "conf_raw_mean": 0.0908480979676915
+      },
+      "n": 30704,
+      "pearson": 0.20012920665998107,
+      "spearman": 0.2630564428481408,
+      "rmse": 0.49134301762631677,
+      "mae": 0.3775062632168316,
+      "bias": -0.05627402567353313,
+      "fac2": 0.8385226680562793,
+      "hit": 0.47918837936425224,
+      "dir_agree": 0.7395708154506437,
+      "wake_recall": 0.29724220623501196,
+      "reference_quality": {
+        "cfd_clip_frac": 0.0,
+        "cfd_mean": 1.0690938207586036,
+        "cfd_p95": 1.706750016920754,
+        "cfd_decel_frac": 0.27162584679520585,
+        "diag_mean": 1.0128197950850708,
+        "diag_decel_frac": 0.09588327253778009,
+        "note": "cfd_clip_frac 이 크면 2D CFD 기준값이 상한에 포화해 변별력이 없다"
+      },
+      "aux": {
+        "n": 30704,
+        "dead_band": 0.08,
+        "dir_agree_uncond": 0.39721208963001564,
+        "active_frac": 0.1897146951537259,
+        "cell_share": {
+          "cfd": {
+            "decel": 0.27162584679520585,
+            "neutral": 0.2736451276706618,
+            "accel": 0.45472902553413236
+          },
+          "diag": {
+            "decel": 0.09588327253778009,
+            "neutral": 0.7935448150078166,
+            "accel": 0.11057191245440333
+          }
+        },
+        "decel_precision": 0.8420516304347826,
+        "decel_recall": 0.29724220623501196,
+        "accel_precision": 0.5387334315169366,
+        "accel_recall": 0.1309984242945137,
+        "decel_f1": 0.4393831974477135,
+        "majority_baseline": 0.45472902553413236,
+        "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+      },
+      "reference_validity": {
+        "lambda_blockage": 0.0405,
+        "lambda_line_max": 0.15,
+        "continuity_ideal": 1.0422094841063054,
+        "continuity_ratio_col": 1.0257578124895281,
+        "continuity_ratio_global": 1.0257955210178802,
+        "clip_frac": 0.0,
+        "s_cfd_mean": 1.0690938207586036,
+        "s_cfd_std": 0.49791122650017805,
+        "s_cfd_p05": 0.07991190843423017,
+        "s_cfd_p50": 1.0310594466092673,
+        "s_cfd_p95": 1.706750016920754,
+        "accel_area_frac": 0.45472902553413236,
+        "decel_area_frac": 0.27162584679520585,
+        "valid": true,
+        "mass_conserved": true,
+        "unsaturated": true,
+        "grade": "유효",
+        "verdict": "유효",
+        "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+      },
+      "categorical": {
+        "accuracy": 0.38584549244398125,
+        "kappa": 0.06071845918025731,
+        "windy_f1": 0.0851238313924881,
+        "calm_f1": 0.06620780072107506
+      },
+      "zone": {
+        "block_m": 15,
+        "n": 1248,
+        "pearson": 0.20257715699120712,
+        "spearman": 0.3207915668656253,
+        "rmse": 0.48214767548718485,
+        "mae": 0.36997184005739947,
+        "bias": -0.04656028907818604,
+        "fac2": 0.8229166666666666,
+        "hit": 0.49198717948717946,
+        "dir_agree": 0.7044534412955465,
+        "wake_recall": 0.2877906976744186
+      }
+    },
+    "staggered|h10|d270": {
+      "case_id": "staggered",
+      "case_label": "엇갈림배열 3x3(40m)",
+      "site": "synthetic",
+      "slice_h_m": 10.0,
+      "wind_dir_deg": 270.0,
+      "dx_m": 3.0,
+      "grid": [
+        160,
+        200
+      ],
+      "rows": 32000,
+      "cfd_steps": 8000,
+      "lambda_p_mean": 0.040499999999999994,
+      "lambda_f_mean": 0.0440625,
+      "mean_roof_height_m": 40.0,
+      "max_roof_height_m": 40.0,
+      "open_cell_fraction": 0.9595,
+      "solid_cells": 1296,
+      "t_diag_s": 3.83,
+      "t_cfd_s": 59.88,
+      "src": "geometries.py",
+      "n_buildings": null,
+      "span_m": null,
+      "raster": "analytic",
+      "term_budget": {
+        "channel": 0.03766211568525273,
+        "shelter": -0.014013672337628508,
+        "stagnation": -0.004191878517995337,
+        "roof": 0.00029898384575299634,
+        "shelter_raw_mean": 0.01648667333838648,
+        "shelter_active_frac": 0.10418837936425221,
+        "conf_raw_mean": 0.0896717040125065
+      },
+      "n": 30704,
+      "pearson": 0.1288878936806216,
+      "spearman": 0.26084046490758306,
+      "rmse": 0.49816580225573054,
+      "mae": 0.3824902954944782,
+      "bias": -0.049338272083221967,
+      "fac2": 0.837480458572173,
+      "hit": 0.4775599270453361,
+      "dir_agree": 0.7184245408066654,
+      "wake_recall": 0.23609112709832134,
+      "reference_quality": {
+        "cfd_clip_frac": 0.0,
+        "cfd_mean": 1.0690938207586036,
+        "cfd_p95": 1.706750016920754,
+        "cfd_decel_frac": 0.27162584679520585,
+        "diag_mean": 1.019755548675382,
+        "diag_decel_frac": 0.07419228764981761,
+        "note": "cfd_clip_frac 이 크면 2D CFD 기준값이 상한에 포화해 변별력이 없다"
+      },
+      "aux": {
+        "n": 30704,
+        "dead_band": 0.08,
+        "dir_agree_uncond": 0.38284914017717564,
+        "active_frac": 0.17199713392391872,
+        "cell_share": {
+          "cfd": {
+            "decel": 0.27162584679520585,
+            "neutral": 0.2736451276706618,
+            "accel": 0.45472902553413236
+          },
+          "diag": {
+            "decel": 0.07419228764981761,
+            "neutral": 0.8136399166232413,
+            "accel": 0.11216779572694112
+          }
+        },
+        "decel_precision": 0.8643546971027217,
+        "decel_recall": 0.23609112709832134,
+        "accel_precision": 0.5299070847851336,
+        "accel_recall": 0.13071193238791004,
+        "decel_f1": 0.37087963834997173,
+        "majority_baseline": 0.45472902553413236,
+        "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+      },
+      "reference_validity": {
+        "lambda_blockage": 0.0405,
+        "lambda_line_max": 0.15,
+        "continuity_ideal": 1.0422094841063054,
+        "continuity_ratio_col": 1.0257578124895281,
+        "continuity_ratio_global": 1.0257955210178802,
+        "clip_frac": 0.0,
+        "s_cfd_mean": 1.0690938207586036,
+        "s_cfd_std": 0.49791122650017805,
+        "s_cfd_p05": 0.07991190843423017,
+        "s_cfd_p50": 1.0310594466092673,
+        "s_cfd_p95": 1.706750016920754,
+        "accel_area_frac": 0.45472902553413236,
+        "decel_area_frac": 0.27162584679520585,
+        "valid": true,
+        "mass_conserved": true,
+        "unsaturated": true,
+        "grade": "유효",
+        "verdict": "유효",
+        "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+      },
+      "categorical": {
+        "accuracy": 0.3790059927045336,
+        "kappa": 0.04945657975314727,
+        "windy_f1": 0.08425865447419986,
+        "calm_f1": 0.005764665988470668
+      },
+      "zone": {
+        "block_m": 15,
+        "n": 1248,
+        "pearson": 0.11950646137327794,
+        "spearman": 0.28289212981802675,
+        "rmse": 0.4899379844603766,
+        "mae": 0.3758995229337753,
+        "bias": -0.03887137030433392,
+        "fac2": 0.8221153846153846,
+        "hit": 0.4895833333333333,
+        "dir_agree": 0.684931506849315,
+        "wake_recall": 0.2180232558139535
+      }
+    },
+    "staggered|h30|d270": {
+      "case_id": "staggered",
+      "case_label": "엇갈림배열 3x3(40m)",
+      "site": "synthetic",
+      "slice_h_m": 30.0,
+      "wind_dir_deg": 270.0,
+      "dx_m": 3.0,
+      "grid": [
+        160,
+        200
+      ],
+      "rows": 32000,
+      "cfd_steps": 8000,
+      "lambda_p_mean": 0.040499999999999994,
+      "lambda_f_mean": 0.0440625,
+      "mean_roof_height_m": 40.0,
+      "max_roof_height_m": 40.0,
+      "open_cell_fraction": 0.9595,
+      "solid_cells": 1296,
+      "t_diag_s": 3.63,
+      "t_cfd_s": 60.16,
+      "src": "geometries.py",
+      "n_buildings": null,
+      "span_m": null,
+      "raster": "analytic",
+      "term_budget": {
+        "channel": 0.02870948410630537,
+        "shelter": -0.0021489463913496615,
+        "stagnation": -0.0003197688189871619,
+        "roof": 0.0012231157326258945,
+        "shelter_raw_mean": 0.0025281722251172486,
+        "shelter_active_frac": 0.04943981240229286,
+        "conf_raw_mean": 0.06835591453882231
+      },
+      "n": 30704,
+      "pearson": -0.08082773847497818,
+      "spearman": -0.006066805823315448,
+      "rmse": 0.5133568157305037,
+      "mae": 0.39328606005437367,
+      "bias": -0.041629936130009405,
+      "fac2": 0.836275403856175,
+      "hit": 0.47078556539864513,
+      "dir_agree": 0.5042235217673814,
+      "wake_recall": 0.0,
+      "reference_quality": {
+        "cfd_clip_frac": 0.0,
+        "cfd_mean": 1.0690938207586036,
+        "cfd_p95": 1.706750016920754,
+        "cfd_decel_frac": 0.27162584679520585,
+        "diag_mean": 1.0274638846285944,
+        "diag_decel_frac": 0.0,
+        "note": "cfd_clip_frac 이 크면 2D CFD 기준값이 상한에 포화해 변별력이 없다"
+      },
+      "aux": {
+        "n": 30704,
+        "dead_band": 0.08,
+        "dir_agree_uncond": 0.3147146951537259,
+        "active_frac": 0.10024752475247525,
+        "cell_share": {
+          "cfd": {
+            "decel": 0.27162584679520585,
+            "neutral": 0.2736451276706618,
+            "accel": 0.45472902553413236
+          },
+          "diag": {
+            "decel": 0.0,
+            "neutral": 0.8902748827514331,
+            "accel": 0.10972511724856696
+          }
+        },
+        "decel_precision": null,
+        "decel_recall": 0.0,
+        "accel_precision": 0.46067082220243394,
+        "accel_recall": 0.11115885976221172,
+        "decel_f1": 0.0,
+        "majority_baseline": 0.45472902553413236,
+        "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+      },
+      "reference_validity": {
+        "lambda_blockage": 0.0405,
+        "lambda_line_max": 0.15,
+        "continuity_ideal": 1.0422094841063054,
+        "continuity_ratio_col": 1.0257578124895281,
+        "continuity_ratio_global": 1.0257955210178802,
+        "clip_frac": 0.0,
+        "s_cfd_mean": 1.0690938207586036,
+        "s_cfd_std": 0.49791122650017805,
+        "s_cfd_p05": 0.07991190843423017,
+        "s_cfd_p50": 1.0310594466092673,
+        "s_cfd_p95": 1.706750016920754,
+        "accel_area_frac": 0.45472902553413236,
+        "decel_area_frac": 0.27162584679520585,
+        "valid": true,
+        "mass_conserved": true,
+        "unsaturated": true,
+        "grade": "유효",
+        "verdict": "유효",
+        "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+      },
+      "categorical": {
+        "accuracy": 0.37526055237102657,
+        "kappa": 0.042950869882110686,
+        "windy_f1": 0.05292171995589857,
+        "calm_f1": 0.0
+      },
+      "zone": {
+        "block_m": 15,
+        "n": 1248,
+        "pearson": -0.09171600875565267,
+        "spearman": -0.017163464190379684,
+        "rmse": 0.5052917804703969,
+        "mae": 0.38662828182482684,
+        "bias": -0.030619837062951582,
+        "fac2": 0.8221153846153846,
+        "hit": 0.47996794871794873,
+        "dir_agree": 0.4892086330935252,
+        "wake_recall": 0.0
+      }
+    },
+    "canyon|h2|d270": {
+      "case_id": "canyon",
+      "case_label": "협곡(정렬)",
+      "site": "synthetic",
+      "slice_h_m": 2.0,
+      "wind_dir_deg": 270.0,
+      "dx_m": 3.0,
+      "grid": [
+        140,
+        200
+      ],
+      "rows": 28000,
+      "cfd_steps": 1201,
+      "lambda_p_mean": 0.5571428571428572,
+      "lambda_f_mean": 0.07563582251082251,
+      "mean_roof_height_m": 50.0,
+      "max_roof_height_m": 50.0,
+      "open_cell_fraction": 0.44285714285714284,
+      "solid_cells": 15600,
+      "t_diag_s": 1.17,
+      "t_cfd_s": 7.61,
+      "src": "geometries.py",
+      "n_buildings": null,
+      "span_m": null,
+      "raster": "analytic",
+      "term_budget": {
+        "channel": 0.06928374193548385,
+        "shelter": -0.1141156158357772,
+        "stagnation": -0.038462496667555336,
+        "roof": 0.0,
+        "shelter_raw_mean": 0.13425366568914965,
+        "shelter_active_frac": 0.4111290322580645,
+        "conf_raw_mean": 0.1649612903225806
+      },
+      "n": 12400,
+      "pearson": 0.7614284478190736,
+      "spearman": 0.7150984446537657,
+      "rmse": 0.3845578517618245,
+      "mae": 0.21487722166576076,
+      "bias": -0.1844178023789307,
+      "fac2": 0.9400806451612903,
+      "hit": 0.7832258064516129,
+      "dir_agree": 0.8686990239336809,
+      "wake_recall": 0.9150106458481192,
+      "reference_quality": {
+        "cfd_clip_frac": 0.1464516129032258,
+        "cfd_mean": 1.1011234318110819,
+        "cfd_p95": 2.2,
+        "cfd_decel_frac": 0.4545161290322581,
+        "diag_mean": 0.9167056294321514,
+        "diag_decel_frac": 0.5883870967741935,
+        "note": "cfd_clip_frac 이 크면 2D CFD 기준값이 상한에 포화해 변별력이 없다"
+      },
+      "aux": {
+        "n": 12400,
+        "dead_band": 0.08,
+        "dir_agree_uncond": 0.7264516129032258,
+        "active_frac": 0.6031451612903226,
+        "cell_share": {
+          "cfd": {
+            "decel": 0.4545161290322581,
+            "neutral": 0.2958064516129032,
+            "accel": 0.2496774193548387
+          },
+          "diag": {
+            "decel": 0.5883870967741935,
+            "neutral": 0.3035483870967742,
+            "accel": 0.10806451612903226
+          }
+        },
+        "decel_precision": 0.7068256578947368,
+        "decel_recall": 0.9150106458481192,
+        "accel_precision": 1.0,
+        "accel_recall": 0.43281653746770027,
+        "decel_f1": 0.7975564491184658,
+        "majority_baseline": 0.4545161290322581,
+        "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+      },
+      "reference_validity": {
+        "lambda_blockage": 0.5571428571428572,
+        "lambda_line_max": 0.9285714285714286,
+        "continuity_ideal": 2.2580645161290325,
+        "continuity_ratio_col": 0.9034275792765198,
+        "continuity_ratio_global": 0.48764037694490764,
+        "clip_frac": 0.1464516129032258,
+        "s_cfd_mean": 1.1011234318110819,
+        "s_cfd_std": 0.49334295069115264,
+        "s_cfd_p05": 0.7493162741290993,
+        "s_cfd_p50": 0.9559994348392893,
+        "s_cfd_p95": 2.2,
+        "accel_area_frac": 0.2496774193548387,
+        "decel_area_frac": 0.4545161290322581,
+        "valid": false,
+        "mass_conserved": true,
+        "unsaturated": false,
+        "grade": "부분유효(상한포화, 질량은 보존)",
+        "verdict": "부분유효(상한포화, 질량은 보존)",
+        "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+      },
+      "categorical": {
+        "accuracy": 0.6843548387096774,
+        "kappa": 0.30844737904326663,
+        "windy_f1": 0.6940689655172413,
+        "calm_f1": 0.09671026555687673
+      },
+      "zone": {
+        "block_m": 15,
+        "n": 496,
+        "pearson": 0.8135613744535984,
+        "spearman": 0.8027463307028232,
+        "rmse": 0.36393919510055306,
+        "mae": 0.1907942865765632,
+        "bias": -0.18441780237893077,
+        "fac2": 0.9354838709677419,
+        "hit": 0.7963709677419355,
+        "dir_agree": 0.8881578947368421,
+        "wake_recall": 0.9565217391304348
+      }
+    },
+    "canyon|h10|d270": {
+      "case_id": "canyon",
+      "case_label": "협곡(정렬)",
+      "site": "synthetic",
+      "slice_h_m": 10.0,
+      "wind_dir_deg": 270.0,
+      "dx_m": 3.0,
+      "grid": [
+        140,
+        200
+      ],
+      "rows": 28000,
+      "cfd_steps": 1201,
+      "lambda_p_mean": 0.5571428571428572,
+      "lambda_f_mean": 0.07563582251082251,
+      "mean_roof_height_m": 50.0,
+      "max_roof_height_m": 50.0,
+      "open_cell_fraction": 0.44285714285714284,
+      "solid_cells": 15600,
+      "t_diag_s": 1.7,
+      "t_cfd_s": 8.04,
+      "src": "geometries.py",
+      "n_buildings": null,
+      "span_m": null,
+      "raster": "analytic",
+      "term_budget": {
+        "channel": 0.06919432258064515,
+        "shelter": -0.09647448069403727,
+        "stagnation": -0.027614869368168496,
+        "roof": 9.160557184750732e-05,
+        "shelter_raw_mean": 0.11349938905180855,
+        "shelter_active_frac": 0.4306451612903226,
+        "conf_raw_mean": 0.16474838709677417
+      },
+      "n": 12400,
+      "pearson": 0.7735958830778908,
+      "spearman": 0.7462450484264649,
+      "rmse": 0.37217035765226714,
+      "mae": 0.19266419352446407,
+      "bias": -0.15592685372079518,
+      "fac2": 0.9413709677419355,
+      "hit": 0.790241935483871,
+      "dir_agree": 0.8919100821106475,
+      "wake_recall": 0.9378992193044713,
+      "reference_quality": {
+        "cfd_clip_frac": 0.1464516129032258,
+        "cfd_mean": 1.1011234318110819,
+        "cfd_p95": 2.2,
+        "cfd_decel_frac": 0.4545161290322581,
+        "diag_mean": 0.9451965780902869,
+        "diag_decel_frac": 0.532016129032258,
+        "note": "cfd_clip_frac 이 크면 2D CFD 기준값이 상한에 포화해 변별력이 없다"
+      },
+      "aux": {
+        "n": 12400,
+        "dead_band": 0.08,
+        "dir_agree_uncond": 0.7891935483870968,
+        "active_frac": 0.5991129032258065,
+        "cell_share": {
+          "cfd": {
+            "decel": 0.4545161290322581,
+            "neutral": 0.2958064516129032,
+            "accel": 0.2496774193548387
+          },
+          "diag": {
+            "decel": 0.532016129032258,
+            "neutral": 0.3599193548387097,
+            "accel": 0.10806451612903226
+          }
+        },
+        "decel_precision": 0.8012733060482037,
+        "decel_recall": 0.9378992193044713,
+        "accel_precision": 1.0,
+        "accel_recall": 0.43281653746770027,
+        "decel_f1": 0.8642197335077249,
+        "majority_baseline": 0.4545161290322581,
+        "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+      },
+      "reference_validity": {
+        "lambda_blockage": 0.5571428571428572,
+        "lambda_line_max": 0.9285714285714286,
+        "continuity_ideal": 2.2580645161290325,
+        "continuity_ratio_col": 0.9034275792765198,
+        "continuity_ratio_global": 0.48764037694490764,
+        "clip_frac": 0.1464516129032258,
+        "s_cfd_mean": 1.1011234318110819,
+        "s_cfd_std": 0.49334295069115264,
+        "s_cfd_p05": 0.7493162741290993,
+        "s_cfd_p50": 0.9559994348392893,
+        "s_cfd_p95": 2.2,
+        "accel_area_frac": 0.2496774193548387,
+        "decel_area_frac": 0.4545161290322581,
+        "valid": false,
+        "mass_conserved": true,
+        "unsaturated": false,
+        "grade": "부분유효(상한포화, 질량은 보존)",
+        "verdict": "부분유효(상한포화, 질량은 보존)",
+        "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+      },
+      "categorical": {
+        "accuracy": 0.8335483870967741,
+        "kappa": 0.4795525244923636,
+        "windy_f1": 0.6940689655172413,
+        "calm_f1": 0.0
+      },
+      "zone": {
+        "block_m": 15,
+        "n": 496,
+        "pearson": 0.8089752794568386,
+        "spearman": 0.7898558220879851,
+        "rmse": 0.35566506350501537,
+        "mae": 0.18323819449239126,
+        "bias": -0.15592685372079518,
+        "fac2": 0.9354838709677419,
+        "hit": 0.8024193548387096,
+        "dir_agree": 0.9087837837837838,
+        "wake_recall": 0.9521739130434783
+      }
+    },
+    "canyon|h30|d270": {
+      "case_id": "canyon",
+      "case_label": "협곡(정렬)",
+      "site": "synthetic",
+      "slice_h_m": 30.0,
+      "wind_dir_deg": 270.0,
+      "dx_m": 3.0,
+      "grid": [
+        140,
+        200
+      ],
+      "rows": 28000,
+      "cfd_steps": 1201,
+      "lambda_p_mean": 0.5571428571428572,
+      "lambda_f_mean": 0.07563582251082251,
+      "mean_roof_height_m": 50.0,
+      "max_roof_height_m": 50.0,
+      "open_cell_fraction": 0.44285714285714284,
+      "solid_cells": 15600,
+      "t_diag_s": 1.13,
+      "t_cfd_s": 8.43,
+      "src": "geometries.py",
+      "n_buildings": null,
+      "span_m": null,
+      "raster": "analytic",
+      "term_budget": {
+        "channel": 0.05788006451612902,
+        "shelter": -0.03479433040078209,
+        "stagnation": -0.005726472940549188,
+        "roof": 0.0052501832844574796,
+        "shelter_raw_mean": 0.04093450635386128,
+        "shelter_active_frac": 0.40580645161290324,
+        "conf_raw_mean": 0.13780967741935485
+      },
+      "n": 12400,
+      "pearson": 0.7611485453618806,
+      "spearman": 0.7295535052554102,
+      "rmse": 0.3707652429052351,
+      "mae": 0.2290204330303987,
+      "bias": -0.07851398735182685,
+      "fac2": 0.9467741935483871,
+      "hit": 0.8093548387096774,
+      "dir_agree": 0.9356373653894315,
+      "wake_recall": 0.42902767920511,
+      "reference_quality": {
+        "cfd_clip_frac": 0.1464516129032258,
+        "cfd_mean": 1.1011234318110819,
+        "cfd_p95": 2.2,
+        "cfd_decel_frac": 0.4545161290322581,
+        "diag_mean": 1.0226094444592553,
+        "diag_decel_frac": 0.21862903225806452,
+        "note": "cfd_clip_frac 이 크면 2D CFD 기준값이 상한에 포화해 변별력이 없다"
+      },
+      "aux": {
+        "n": 12400,
+        "dead_band": 0.08,
+        "dir_agree_uncond": 0.5941935483870968,
+        "active_frac": 0.32201612903225807,
+        "cell_share": {
+          "cfd": {
+            "decel": 0.4545161290322581,
+            "neutral": 0.2958064516129032,
+            "accel": 0.2496774193548387
+          },
+          "diag": {
+            "decel": 0.21862903225806452,
+            "neutral": 0.6750806451612903,
+            "accel": 0.10629032258064516
+          }
+        },
+        "decel_precision": 0.8919218000737735,
+        "decel_recall": 0.42902767920511,
+        "accel_precision": 1.0,
+        "accel_recall": 0.4257105943152455,
+        "decel_f1": 0.5793698334731041,
+        "majority_baseline": 0.4545161290322581,
+        "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+      },
+      "reference_validity": {
+        "lambda_blockage": 0.5571428571428572,
+        "lambda_line_max": 0.9285714285714286,
+        "continuity_ideal": 2.2580645161290325,
+        "continuity_ratio_col": 0.9034275792765198,
+        "continuity_ratio_global": 0.48764037694490764,
+        "clip_frac": 0.1464516129032258,
+        "s_cfd_mean": 1.1011234318110819,
+        "s_cfd_std": 0.49334295069115264,
+        "s_cfd_p05": 0.7493162741290993,
+        "s_cfd_p50": 0.9559994348392893,
+        "s_cfd_p95": 2.2,
+        "accel_area_frac": 0.2496774193548387,
+        "decel_area_frac": 0.4545161290322581,
+        "valid": false,
+        "mass_conserved": true,
+        "unsaturated": false,
+        "grade": "부분유효(상한포화, 질량은 보존)",
+        "verdict": "부분유효(상한포화, 질량은 보존)",
+        "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+      },
+      "categorical": {
+        "accuracy": 0.8483064516129032,
+        "kappa": 0.5241718357316912,
+        "windy_f1": 0.6835152211372775,
+        "calm_f1": 0.0
+      },
+      "zone": {
+        "block_m": 15,
+        "n": 496,
+        "pearson": 0.7833125614589649,
+        "spearman": 0.7764005011143068,
+        "rmse": 0.3558995729408585,
+        "mae": 0.22229698717979385,
+        "bias": -0.07851398735182685,
+        "fac2": 0.9596774193548387,
+        "hit": 0.8064516129032258,
+        "dir_agree": 0.9536423841059603,
+        "wake_recall": 0.41739130434782606
+      }
+    },
+    "gangnam|h2|d270": {
+      "case_id": "gangnam",
+      "case_label": "강남 실제블록(208동)",
+      "site": "seoul_gangnam",
+      "slice_h_m": 2.0,
+      "wind_dir_deg": 270.0,
+      "dx_m": 6.0,
+      "grid": [
+        87,
+        87
+      ],
+      "rows": 7569,
+      "cfd_steps": 801,
+      "lambda_p_mean": 0.6196093974648917,
+      "lambda_f_mean": 0.5301993821395259,
+      "mean_roof_height_m": 46.2236806722689,
+      "max_roof_height_m": 150.0,
+      "open_cell_fraction": 0.3711190381820584,
+      "solid_cells": 4760,
+      "t_diag_s": 0.14,
+      "t_cfd_s": 1.62,
+      "src": "web/data/seoul_gangnam/buildings.json",
+      "n_buildings": 208,
+      "span_m": 520.0,
+      "raster": "bbox",
+      "term_budget": {
+        "channel": 0.3495404770380918,
+        "shelter": -0.22891062901631218,
+        "stagnation": -0.11586359248940487,
+        "roof": 0.0,
+        "shelter_raw_mean": 0.269306622372132,
+        "shelter_active_frac": 0.7949448202207191,
+        "conf_raw_mean": 0.832239231043076
+      },
+      "n": 2809,
+      "pearson": 0.2721201441293354,
+      "spearman": 0.2887609067997439,
+      "rmse": 1.0091359513734066,
+      "mae": 0.9045876072664096,
+      "bias": -0.7919544550856173,
+      "fac2": 0.5564257742969028,
+      "hit": 0.10537557849768601,
+      "dir_agree": 0.6098214285714286,
+      "wake_recall": 0.6656891495601173,
+      "reference_quality": {
+        "cfd_clip_frac": 0.5713777144891421,
+        "cfd_mean": 1.7981207659281795,
+        "cfd_p95": 2.2,
+        "cfd_decel_frac": 0.12139551441794233,
+        "diag_mean": 1.0061663108425623,
+        "diag_decel_frac": 0.38447846208615166,
+        "note": "cfd_clip_frac 이 크면 2D CFD 기준값이 상한에 포화해 변별력이 없다"
+      },
+      "aux": {
+        "n": 2809,
+        "dead_band": 0.08,
+        "dir_agree_uncond": 0.4955500177999288,
+        "active_frac": 0.797436810252759,
+        "cell_share": {
+          "cfd": {
+            "decel": 0.12139551441794233,
+            "neutral": 0.04699181203275187,
+            "accel": 0.8316126735493058
+          },
+          "diag": {
+            "decel": 0.38447846208615166,
+            "neutral": 0.16482734069063723,
+            "accel": 0.45069419722321113
+          }
+        },
+        "decel_precision": 0.2101851851851852,
+        "decel_recall": 0.6656891495601173,
+        "accel_precision": 0.8996840442338072,
+        "accel_recall": 0.4875856164383562,
+        "decel_f1": 0.3194933145672062,
+        "majority_baseline": 0.8316126735493058,
+        "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+      },
+      "reference_validity": {
+        "lambda_blockage": 0.6288809618179416,
+        "lambda_line_max": 0.9195402298850575,
+        "continuity_ideal": 2.694553221787113,
+        "continuity_ratio_col": 0.7839252637662797,
+        "continuity_ratio_global": 0.6673168491864521,
+        "clip_frac": 0.5713777144891421,
+        "s_cfd_mean": 1.7981207659281795,
+        "s_cfd_std": 0.6153066456569668,
+        "s_cfd_p05": 0.3454763376686031,
+        "s_cfd_p50": 2.2,
+        "s_cfd_p95": 2.2,
+        "accel_area_frac": 0.8316126735493058,
+        "decel_area_frac": 0.12139551441794233,
+        "valid": false,
+        "mass_conserved": false,
+        "unsaturated": false,
+        "grade": "무효(질량 미보존)",
+        "verdict": "무효(질량 미보존)",
+        "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+      },
+      "categorical": {
+        "accuracy": 0.16518333926664294,
+        "kappa": 0.028727502911043205,
+        "windy_f1": 0.4162957891133174,
+        "calm_f1": 0.2896551724137931
+      },
+      "h0_sensitivity": [
+        {
+          "h0": 110.0,
+          "pearson": 0.2721201441293354,
+          "rmse": 1.0091359513734066,
+          "mae": 0.9045876072664096,
+          "bias": -0.7919544550856173,
+          "hit": 0.10537557849768601,
+          "fac2": 0.5564257742969028,
+          "dir_agree": 0.6098214285714286,
+          "wake_recall": 0.6656891495601173
+        },
+        {
+          "h0": 60.0,
+          "pearson": 0.2789646532550173,
+          "rmse": 1.1606568785526736,
+          "mae": 1.031704908284745,
+          "bias": -0.9648807914933606,
+          "hit": 0.11320754716981132,
+          "fac2": 0.43752224991100036,
+          "dir_agree": 0.4782608695652174,
+          "wake_recall": 0.8269794721407625
+        },
+        {
+          "h0": 30.0,
+          "pearson": 0.2755674319987952,
+          "rmse": 1.272957335696349,
+          "mae": 1.1378948612930637,
+          "bias": -1.0935298381314256,
+          "hit": 0.10359558561765753,
+          "fac2": 0.3332146671413314,
+          "dir_agree": 0.3776771004942339,
+          "wake_recall": 0.9002932551319648
+        },
+        {
+          "h0": 15.0,
+          "pearson": 0.2823400226831091,
+          "rmse": 1.3194367392342194,
+          "mae": 1.1879137286133428,
+          "bias": -1.1521742004900586,
+          "hit": 0.09433962264150944,
+          "fac2": 0.2801708793164827,
+          "dir_agree": 0.32545605306799336,
+          "wake_recall": 0.9178885630498533
+        },
+        {
+          "h0": 8.0,
+          "pearson": 0.2911363570475234,
+          "rmse": 1.3443189212472548,
+          "mae": 1.2154852571907,
+          "bias": -1.1857133339401884,
+          "hit": 0.09113563545745818,
+          "fac2": 0.24421502313990745,
+          "dir_agree": 0.2961303462321792,
+          "wake_recall": 0.9736070381231672
+        }
+      ],
+      "zone": {
+        "block_m": 18,
+        "n": 388,
+        "pearson": 0.3336934538715305,
+        "spearman": 0.3234168422444738,
+        "rmse": 0.9404537915381245,
+        "mae": 0.848576514683309,
+        "bias": -0.7694225888490122,
+        "fac2": 0.634020618556701,
+        "hit": 0.11082474226804123,
+        "dir_agree": 0.6211180124223602,
+        "wake_recall": 0.775
+      }
+    },
+    "gangnam|h10|d270": {
+      "case_id": "gangnam",
+      "case_label": "강남 실제블록(208동)",
+      "site": "seoul_gangnam",
+      "slice_h_m": 10.0,
+      "wind_dir_deg": 270.0,
+      "dx_m": 6.0,
+      "grid": [
+        87,
+        87
+      ],
+      "rows": 7569,
+      "cfd_steps": 801,
+      "lambda_p_mean": 0.6196093974648917,
+      "lambda_f_mean": 0.5301993821395259,
+      "mean_roof_height_m": 46.2236806722689,
+      "max_roof_height_m": 150.0,
+      "open_cell_fraction": 0.5947945567446162,
+      "solid_cells": 3067,
+      "t_diag_s": 0.3,
+      "t_cfd_s": 1.5,
+      "src": "web/data/seoul_gangnam/buildings.json",
+      "n_buildings": 208,
+      "span_m": 520.0,
+      "raster": "bbox",
+      "term_budget": {
+        "channel": 0.2691358507330076,
+        "shelter": -0.2105540282792838,
+        "stagnation": -0.09651615024366365,
+        "roof": 0.10556796777189938,
+        "shelter_raw_mean": 0.24771062150503972,
+        "shelter_active_frac": 0.7503331852509996,
+        "conf_raw_mean": 0.6407996446023989
+      },
+      "n": 4502,
+      "pearson": 0.32917804263060446,
+      "spearman": 0.3513986612426638,
+      "rmse": 0.870471057498271,
+      "mae": 0.7743521430868268,
+      "bias": -0.5053313817097566,
+      "fac2": 0.6092847623278543,
+      "hit": 0.14837849844513548,
+      "dir_agree": 0.6780238500851788,
+      "wake_recall": 0.5094339622641509,
+      "reference_quality": {
+        "cfd_clip_frac": 0.4706796979120391,
+        "cfd_mean": 1.5742699533880358,
+        "cfd_p95": 2.2,
+        "cfd_decel_frac": 0.23545091070635274,
+        "diag_mean": 1.0689385716782795,
+        "diag_decel_frac": 0.3111950244335851,
+        "note": "cfd_clip_frac 이 크면 2D CFD 기준값이 상한에 포화해 변별력이 없다"
+      },
+      "aux": {
+        "n": 4502,
+        "dead_band": 0.08,
+        "dir_agree_uncond": 0.5397601066192803,
+        "active_frac": 0.7823189693469569,
+        "cell_share": {
+          "cfd": {
+            "decel": 0.23545091070635274,
+            "neutral": 0.04731230564193692,
+            "accel": 0.7172367836517104
+          },
+          "diag": {
+            "decel": 0.3111950244335851,
+            "neutral": 0.17969791203909374,
+            "accel": 0.5091070635273212
+          }
+        },
+        "decel_precision": 0.3854389721627409,
+        "decel_recall": 0.5094339622641509,
+        "accel_precision": 0.806282722513089,
+        "accel_recall": 0.5723134097243728,
+        "decel_f1": 0.4388459975619667,
+        "majority_baseline": 0.7172367836517104,
+        "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+      },
+      "reference_validity": {
+        "lambda_blockage": 0.4052054432553838,
+        "lambda_line_max": 0.6781609195402298,
+        "continuity_ideal": 1.6812527765437582,
+        "continuity_ratio_col": 0.9776715554815153,
+        "continuity_ratio_global": 0.9363671991218044,
+        "clip_frac": 0.4706796979120391,
+        "s_cfd_mean": 1.5742699533880358,
+        "s_cfd_std": 0.7390993230512362,
+        "s_cfd_p05": 0.181286008085998,
+        "s_cfd_p50": 1.9948353720957177,
+        "s_cfd_p95": 2.2,
+        "accel_area_frac": 0.7172367836517104,
+        "decel_area_frac": 0.23545091070635274,
+        "valid": false,
+        "mass_conserved": true,
+        "unsaturated": false,
+        "grade": "부분유효(상한포화, 질량은 보존)",
+        "verdict": "부분유효(상한포화, 질량은 보존)",
+        "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+      },
+      "categorical": {
+        "accuracy": 0.19968902709906708,
+        "kappa": 0.036781012371540286,
+        "windy_f1": 0.513815939712263,
+        "calm_f1": 0.3293526084223759
+      },
+      "zone": {
+        "block_m": 18,
+        "n": 595,
+        "pearson": 0.3853754319800593,
+        "spearman": 0.39217592196044526,
+        "rmse": 0.780907816734957,
+        "mae": 0.688231723575743,
+        "bias": -0.45064594385603834,
+        "fac2": 0.680672268907563,
+        "hit": 0.19327731092436976,
+        "dir_agree": 0.7247311827956989,
+        "wake_recall": 0.5461538461538461
+      }
+    },
+    "gangnam|h30|d270": {
+      "case_id": "gangnam",
+      "case_label": "강남 실제블록(208동)",
+      "site": "seoul_gangnam",
+      "slice_h_m": 30.0,
+      "wind_dir_deg": 270.0,
+      "dx_m": 6.0,
+      "grid": [
+        87,
+        87
+      ],
+      "rows": 7569,
+      "cfd_steps": 1101,
+      "lambda_p_mean": 0.6196093974648917,
+      "lambda_f_mean": 0.5301993821395259,
+      "mean_roof_height_m": 46.2236806722689,
+      "max_roof_height_m": 150.0,
+      "open_cell_fraction": 0.638525564803805,
+      "solid_cells": 2736,
+      "t_diag_s": 0.37,
+      "t_cfd_s": 1.72,
+      "src": "web/data/seoul_gangnam/buildings.json",
+      "n_buildings": 208,
+      "span_m": 520.0,
+      "raster": "bbox",
+      "term_budget": {
+        "channel": 0.21026939788950963,
+        "shelter": -0.14061272314214027,
+        "stagnation": -0.062100965764165954,
+        "roof": 0.033455821247860354,
+        "shelter_raw_mean": 0.16542673310840034,
+        "shelter_active_frac": 0.5992137388785433,
+        "conf_raw_mean": 0.5006414235464515
+      },
+      "n": 4833,
+      "pearson": 0.2903479475817233,
+      "spearman": 0.25409087953909687,
+      "rmse": 0.8613431751420936,
+      "mae": 0.7497765426652866,
+      "bias": -0.41132082357213284,
+      "fac2": 0.5456238361266295,
+      "hit": 0.20360024829298573,
+      "dir_agree": 0.6559714795008913,
+      "wake_recall": 0.4821937321937322,
+      "reference_quality": {
+        "cfd_clip_frac": 0.4134078212290503,
+        "cfd_mean": 1.452851542215487,
+        "cfd_p95": 2.2,
+        "cfd_decel_frac": 0.2905027932960894,
+        "diag_mean": 1.0415307186433544,
+        "diag_decel_frac": 0.2996068694392717,
+        "note": "cfd_clip_frac 이 크면 2D CFD 기준값이 상한에 포화해 변별력이 없다"
+      },
+      "aux": {
+        "n": 4833,
+        "dead_band": 0.08,
+        "dir_agree_uncond": 0.47734326505276226,
+        "active_frac": 0.6964618249534451,
+        "cell_share": {
+          "cfd": {
+            "decel": 0.2905027932960894,
+            "neutral": 0.07428098489551004,
+            "accel": 0.6352162218084005
+          },
+          "diag": {
+            "decel": 0.2996068694392717,
+            "neutral": 0.24974136147320505,
+            "accel": 0.4506517690875233
+          }
+        },
+        "decel_precision": 0.4675414364640884,
+        "decel_recall": 0.4821937321937322,
+        "accel_precision": 0.7029384756657484,
+        "accel_recall": 0.4986970684039088,
+        "decel_f1": 0.4747545582047686,
+        "majority_baseline": 0.6352162218084005,
+        "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+      },
+      "reference_validity": {
+        "lambda_blockage": 0.361474435196195,
+        "lambda_line_max": 0.6781609195402298,
+        "continuity_ideal": 1.5661080074487894,
+        "continuity_ratio_col": 0.9547865616432354,
+        "continuity_ratio_global": 0.9276828515692231,
+        "clip_frac": 0.4134078212290503,
+        "s_cfd_mean": 1.452851542215487,
+        "s_cfd_std": 0.7848408026994899,
+        "s_cfd_p05": 0.13547534271756853,
+        "s_cfd_p50": 1.6836170220169222,
+        "s_cfd_p95": 2.2,
+        "accel_area_frac": 0.6352162218084005,
+        "decel_area_frac": 0.2905027932960894,
+        "valid": false,
+        "mass_conserved": true,
+        "unsaturated": false,
+        "grade": "부분유효(상한포화, 질량은 보존)",
+        "verdict": "부분유효(상한포화, 질량은 보존)",
+        "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+      },
+      "categorical": {
+        "accuracy": 0.19904821022139457,
+        "kappa": 0.05468189210528682,
+        "windy_f1": 0.33011272141706927,
+        "calm_f1": 0.3911525029103609
+      },
+      "zone": {
+        "block_m": 18,
+        "n": 629,
+        "pearson": 0.3079879085389709,
+        "spearman": 0.23255138262488168,
+        "rmse": 0.7792525918787142,
+        "mae": 0.6665110055150956,
+        "bias": -0.3253196825224281,
+        "fac2": 0.6057233704292527,
+        "hit": 0.24165341812400637,
+        "dir_agree": 0.6772727272727272,
+        "wake_recall": 0.46596858638743455
+      }
+    },
+    "bronx|h2|d270": {
+      "case_id": "bronx",
+      "case_label": "브롱크스 실제블록(653동)",
+      "site": "nyc_bronx",
+      "slice_h_m": 2.0,
+      "wind_dir_deg": 270.0,
+      "dx_m": 6.0,
+      "grid": [
+        87,
+        87
+      ],
+      "rows": 7569,
+      "cfd_steps": 451,
+      "lambda_p_mean": 0.6115639233241035,
+      "lambda_f_mean": 0.14400174869478385,
+      "mean_roof_height_m": 9.968486131695956,
+      "max_roof_height_m": 19.77,
+      "open_cell_fraction": 0.3760073985995508,
+      "solid_cells": 4723,
+      "t_diag_s": 0.14,
+      "t_cfd_s": 0.7,
+      "src": "web/data/nyc_bronx/buildings.json",
+      "n_buildings": 653,
+      "span_m": 520.0,
+      "raster": "bbox",
+      "term_budget": {
+        "channel": 0.32880421644413205,
+        "shelter": -0.023850714186843834,
+        "stagnation": -0.003779757728695634,
+        "roof": 0.0,
+        "shelter_raw_mean": 0.028059663749228046,
+        "shelter_active_frac": 0.617709065354884,
+        "conf_raw_mean": 0.7828671820098384
+      },
+      "n": 2846,
+      "pearson": 0.22811544848827692,
+      "spearman": 0.16225453132346504,
+      "rmse": 0.7825736612644227,
+      "mae": 0.7000717475185984,
+      "bias": -0.5669553482449542,
+      "fac2": 0.7909346451159522,
+      "hit": 0.1661981728742094,
+      "dir_agree": 0.9545014520813165,
+      "wake_recall": 0.009009009009009009,
+      "reference_quality": {
+        "cfd_clip_frac": 0.6187631763879129,
+        "cfd_mean": 1.8681290927735463,
+        "cfd_p95": 2.2,
+        "cfd_decel_frac": 0.07800421644413212,
+        "diag_mean": 1.3011737445285927,
+        "diag_decel_frac": 0.0007027406886858749,
+        "note": "cfd_clip_frac 이 크면 2D CFD 기준값이 상한에 포화해 변별력이 없다"
+      },
+      "aux": {
+        "n": 2846,
+        "dead_band": 0.08,
+        "dir_agree_uncond": 0.7052002810962755,
+        "active_frac": 0.7259311314125088,
+        "cell_share": {
+          "cfd": {
+            "decel": 0.07800421644413212,
+            "neutral": 0.04286718200983837,
+            "accel": 0.8791286015460296
+          },
+          "diag": {
+            "decel": 0.0007027406886858749,
+            "neutral": 0.24349964862965565,
+            "accel": 0.7557976106816585
+          }
+        },
+        "decel_precision": 1.0,
+        "decel_recall": 0.009009009009009009,
+        "accel_precision": 0.9158530915853091,
+        "accel_recall": 0.7873701039168665,
+        "decel_f1": 0.01785714285714286,
+        "majority_baseline": 0.8791286015460296,
+        "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+      },
+      "reference_validity": {
+        "lambda_blockage": 0.6239926014004492,
+        "lambda_line_max": 0.8505747126436781,
+        "continuity_ideal": 2.659522136331694,
+        "continuity_ratio_col": 0.7625007749058751,
+        "continuity_ratio_global": 0.7024303604219201,
+        "clip_frac": 0.6187631763879129,
+        "s_cfd_mean": 1.8681290927735463,
+        "s_cfd_std": 0.5431290581829605,
+        "s_cfd_p05": 0.6107339370988052,
+        "s_cfd_p50": 2.2,
+        "s_cfd_p95": 2.2,
+        "accel_area_frac": 0.8791286015460296,
+        "decel_area_frac": 0.07800421644413212,
+        "valid": false,
+        "mass_conserved": false,
+        "unsaturated": false,
+        "grade": "무효(질량 미보존)",
+        "verdict": "무효(질량 미보존)",
+        "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+      },
+      "categorical": {
+        "accuracy": 0.29796205200281095,
+        "kappa": 0.0718798751822761,
+        "windy_f1": 0.6741035856573705,
+        "calm_f1": 0.0
+      },
+      "h0_sensitivity": [
+        {
+          "h0": 110.0,
+          "pearson": 0.22811544848827692,
+          "rmse": 0.7825736612644227,
+          "mae": 0.7000717475185984,
+          "bias": -0.5669553482449542,
+          "hit": 0.1661981728742094,
+          "fac2": 0.7909346451159522,
+          "dir_agree": 0.9545014520813165,
+          "wake_recall": 0.009009009009009009
+        },
+        {
+          "h0": 60.0,
+          "pearson": 0.24442348517857415,
+          "rmse": 0.7965047216881609,
+          "mae": 0.7140017090041304,
+          "bias": -0.5899807415079037,
+          "hit": 0.16549543218552354,
+          "fac2": 0.7828531271960647,
+          "dir_agree": 0.9576436222005842,
+          "wake_recall": 0.11711711711711711
+        },
+        {
+          "h0": 30.0,
+          "pearson": 0.2726039325999302,
+          "rmse": 0.8306416153888211,
+          "mae": 0.7472728477899054,
+          "bias": -0.6406366066863928,
+          "hit": 0.15460295151089248,
+          "fac2": 0.7501756851721715,
+          "dir_agree": 0.9318181818181818,
+          "wake_recall": 0.2882882882882883
+        },
+        {
+          "h0": 15.0,
+          "pearson": 0.2937627345863225,
+          "rmse": 0.9102893952071899,
+          "mae": 0.8232979739800104,
+          "bias": -0.7411881882342907,
+          "hit": 0.13000702740688685,
+          "fac2": 0.6394940267041461,
+          "dir_agree": 0.7863059083379348,
+          "wake_recall": 0.536036036036036
+        },
+        {
+          "h0": 8.0,
+          "pearson": 0.3311346329142437,
+          "rmse": 1.021814256431566,
+          "mae": 0.9339159602216445,
+          "bias": -0.8739350215224174,
+          "hit": 0.09627547434996486,
+          "fac2": 0.47048489107519326,
+          "dir_agree": 0.5039001560062403,
+          "wake_recall": 0.6801801801801802
+        }
+      ],
+      "zone": {
+        "block_m": 18,
+        "n": 445,
+        "pearson": 0.28142093452923145,
+        "spearman": 0.19237752104121383,
+        "rmse": 0.7108784654834183,
+        "mae": 0.6246143306709474,
+        "bias": -0.5345103680222728,
+        "fac2": 0.8674157303370786,
+        "hit": 0.21797752808988763,
+        "dir_agree": 0.9694444444444444,
+        "wake_recall": 0.0
+      }
+    },
+    "bronx|h10|d270": {
+      "case_id": "bronx",
+      "case_label": "브롱크스 실제블록(653동)",
+      "site": "nyc_bronx",
+      "slice_h_m": 10.0,
+      "wind_dir_deg": 270.0,
+      "dx_m": 6.0,
+      "grid": [
+        87,
+        87
+      ],
+      "rows": 7569,
+      "cfd_steps": 1901,
+      "lambda_p_mean": 0.6115639233241035,
+      "lambda_f_mean": 0.14400174869478385,
+      "mean_roof_height_m": 9.968486131695956,
+      "max_roof_height_m": 19.77,
+      "open_cell_fraction": 0.7233452239397543,
+      "solid_cells": 2094,
+      "t_diag_s": 0.6,
+      "t_cfd_s": 3.61,
+      "src": "web/data/nyc_bronx/buildings.json",
+      "n_buildings": 653,
+      "span_m": 520.0,
+      "raster": "bbox",
+      "term_budget": {
+        "channel": 0.030789260273972597,
+        "shelter": -0.001174427840044278,
+        "stagnation": -6.032997471602702e-05,
+        "roof": 0.11951953383146535,
+        "shelter_raw_mean": 0.0013816798118167978,
+        "shelter_active_frac": 0.04200913242009133,
+        "conf_raw_mean": 0.07330776255707763
+      },
+      "n": 5475,
+      "pearson": 0.05750416151007576,
+      "spearman": 0.08554670747734239,
+      "rmse": 0.8086561061770293,
+      "mae": 0.7173664497893311,
+      "bias": -0.30547478839245124,
+      "fac2": 0.6120547945205479,
+      "hit": 0.1884931506849315,
+      "dir_agree": 0.7305835892935498,
+      "wake_recall": 0.0,
+      "reference_quality": {
+        "cfd_clip_frac": 0.3128767123287671,
+        "cfd_mean": 1.4545488246831288,
+        "cfd_p95": 2.2,
+        "cfd_decel_frac": 0.2730593607305936,
+        "diag_mean": 1.1490740362906775,
+        "diag_decel_frac": 0.0,
+        "note": "cfd_clip_frac 이 크면 2D CFD 기준값이 상한에 포화해 변별력이 없다"
+      },
+      "aux": {
+        "n": 5475,
+        "dead_band": 0.08,
+        "dir_agree_uncond": 0.33881278538812787,
+        "active_frac": 0.4162557077625571,
+        "cell_share": {
+          "cfd": {
+            "decel": 0.2730593607305936,
+            "neutral": 0.058812785388127856,
+            "accel": 0.6681278538812785
+          },
+          "diag": {
+            "decel": 0.0,
+            "neutral": 0.559634703196347,
+            "accel": 0.440365296803653
+          }
+        },
+        "decel_precision": null,
+        "decel_recall": 0.0,
+        "accel_precision": 0.6905848195769391,
+        "accel_recall": 0.4551667577911427,
+        "decel_f1": 0.0,
+        "majority_baseline": 0.6681278538812785,
+        "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+      },
+      "reference_validity": {
+        "lambda_blockage": 0.27665477606024574,
+        "lambda_line_max": 0.5057471264367817,
+        "continuity_ideal": 1.3824657534246576,
+        "continuity_ratio_col": 1.0622663724089423,
+        "continuity_ratio_global": 1.052140945321724,
+        "clip_frac": 0.3128767123287671,
+        "s_cfd_mean": 1.4545488246831288,
+        "s_cfd_std": 0.736831625985832,
+        "s_cfd_p05": 0.14597171047680435,
+        "s_cfd_p50": 1.6494781069396183,
+        "s_cfd_p95": 2.2,
+        "accel_area_frac": 0.6681278538812785,
+        "decel_area_frac": 0.2730593607305936,
+        "valid": false,
+        "mass_conserved": true,
+        "unsaturated": false,
+        "grade": "부분유효(상한포화, 질량은 보존)",
+        "verdict": "부분유효(상한포화, 질량은 보존)",
+        "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+      },
+      "categorical": {
+        "accuracy": 0.1441095890410959,
+        "kappa": 0.007319705747658688,
+        "windy_f1": 0.44303294958316797,
+        "calm_f1": 0.0
+      },
+      "zone": {
+        "block_m": 18,
+        "n": 725,
+        "pearson": 0.08929694693598525,
+        "spearman": 0.0733403073695288,
+        "rmse": 0.7204937845561334,
+        "mae": 0.6289761417839631,
+        "bias": -0.28023690148302227,
+        "fac2": 0.7310344827586207,
+        "hit": 0.24,
+        "dir_agree": 0.753731343283582,
+        "wake_recall": 0.0
+      }
+    },
+    "bronx|h30|d270": {
+      "case_id": "bronx",
+      "case_label": "브롱크스 실제블록(653동)",
+      "site": "nyc_bronx",
+      "slice_h_m": 30.0,
+      "wind_dir_deg": 270.0,
+      "dx_m": 6.0,
+      "grid": [
+        87,
+        87
+      ],
+      "rows": 7569,
+      "cfd_steps": 251,
+      "lambda_p_mean": 0.6115639233241035,
+      "lambda_f_mean": 0.14400174869478385,
+      "mean_roof_height_m": 9.968486131695956,
+      "max_roof_height_m": 19.77,
+      "open_cell_fraction": 1.0,
+      "solid_cells": 0,
+      "t_diag_s": 1.01,
+      "t_cfd_s": 0.44,
+      "src": "web/data/nyc_bronx/buildings.json",
+      "n_buildings": 653,
+      "span_m": 520.0,
+      "raster": "bbox",
+      "term_budget": {
+        "channel": 0.0,
+        "shelter": 0.0,
+        "stagnation": 0.0,
+        "roof": 0.017813778090056333,
+        "shelter_raw_mean": 0.0,
+        "shelter_active_frac": 0.0,
+        "conf_raw_mean": 0.0
+      },
+      "degenerate": true,
+      "degenerate_reason": "슬라이스 30 m 위로 건물이 없어 CFD 풍속장이 균일(σ≈0) → 상관계수 정의 불가. 지표는 참고용.",
+      "n": 7569,
+      "pearson": null,
+      "spearman": null,
+      "rmse": 0.03654045974240509,
+      "mae": 0.01781377809005633,
+      "bias": 0.01781377809005633,
+      "fac2": 1.0,
+      "hit": 1.0,
+      "dir_agree": null,
+      "wake_recall": null,
+      "reference_quality": {
+        "cfd_clip_frac": 0.0,
+        "cfd_mean": 1.0,
+        "cfd_p95": 1.0,
+        "cfd_decel_frac": 0.0,
+        "diag_mean": 1.0178137780900562,
+        "diag_decel_frac": 0.0,
+        "note": "cfd_clip_frac 이 크면 2D CFD 기준값이 상한에 포화해 변별력이 없다"
+      },
+      "aux": {
+        "n": 7569,
+        "dead_band": 0.08,
+        "dir_agree_uncond": 0.9464922711058263,
+        "active_frac": 0.0,
+        "cell_share": {
+          "cfd": {
+            "decel": 0.0,
+            "neutral": 1.0,
+            "accel": 0.0
+          },
+          "diag": {
+            "decel": 0.0,
+            "neutral": 0.9464922711058263,
+            "accel": 0.0535077288941736
+          }
+        },
+        "decel_precision": null,
+        "decel_recall": null,
+        "accel_precision": 0.0,
+        "accel_recall": null,
+        "decel_f1": 0.0,
+        "majority_baseline": 1.0,
+        "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+      },
+      "reference_validity": {
+        "lambda_blockage": 0.0,
+        "lambda_line_max": 0.0,
+        "continuity_ideal": 1.0,
+        "continuity_ratio_col": 1.0,
+        "continuity_ratio_global": 1.0,
+        "clip_frac": 0.0,
+        "s_cfd_mean": 1.0,
+        "s_cfd_std": 0.0,
+        "s_cfd_p05": 1.0,
+        "s_cfd_p50": 1.0,
+        "s_cfd_p95": 1.0,
+        "accel_area_frac": 0.0,
+        "decel_area_frac": 0.0,
+        "valid": true,
+        "mass_conserved": true,
+        "unsaturated": true,
+        "grade": "유효",
+        "verdict": "유효",
+        "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+      },
+      "categorical": {
+        "accuracy": 0.9627427665477606,
+        "kappa": 0.0,
+        "windy_f1": 0.0,
+        "calm_f1": 0.0
+      },
+      "zone": {
+        "block_m": 18,
+        "n": 841,
+        "pearson": null,
+        "spearman": null,
+        "rmse": 0.03282687430896305,
+        "mae": 0.01781377809005633,
+        "bias": 0.01781377809005633,
+        "fac2": 1.0,
+        "hit": 1.0,
+        "dir_agree": null,
+        "wake_recall": null
+      }
+    }
+  },
+  "pooled": {
+    "slice_2m": {
+      "n": 98263,
+      "pearson": 0.3697105991077521,
+      "spearman": 0.4182094955309226,
+      "rmse": 0.49826115223965883,
+      "mae": 0.36659491612103,
+      "bias": -0.12588609357157166,
+      "fac2": 0.8540651109776823,
+      "hit": 0.5101207982658783,
+      "dir_agree": 0.8046183250770371,
+      "wake_recall": 0.46408051372563747,
+      "categorical": {
+        "accuracy": 0.4283809775805746,
+        "kappa": 0.0986584218331208,
+        "windy_f1": 0.20382165605095542,
+        "calm_f1": 0.1746088374700576
+      }
+    },
+    "slice_10m": {
+      "n": 102585,
+      "pearson": 0.3146783461008428,
+      "spearman": 0.3903809011382871,
+      "rmse": 0.5139055319321897,
+      "mae": 0.38002805439578624,
+      "bias": -0.11318489054884939,
+      "fac2": 0.8393527318808792,
+      "hit": 0.497938295072379,
+      "dir_agree": 0.7881250486040905,
+      "wake_recall": 0.4056811432165193,
+      "categorical": {
+        "accuracy": 0.42532533996198274,
+        "kappa": 0.09797626975550057,
+        "windy_f1": 0.20717616055138863,
+        "calm_f1": 0.10973801285219968
+      }
+    },
+    "slice_30m": {
+      "n": 97441,
+      "pearson": 0.20824221050645125,
+      "spearman": 0.28966578011078326,
+      "rmse": 0.5039737086841304,
+      "mae": 0.3751091244476859,
+      "bias": -0.08178779503316243,
+      "fac2": 0.8463685717511109,
+      "hit": 0.5119713467636826,
+      "dir_agree": 0.7201584943041109,
+      "wake_recall": 0.15205678922460866,
+      "categorical": {
+        "accuracy": 0.43189211933375066,
+        "kappa": 0.07819609685622446,
+        "windy_f1": 0.1375798880903763,
+        "calm_f1": 0.04093567251461989
+      }
+    },
+    "all": {
+      "n": 298289,
+      "pearson": 0.30342377688988365,
+      "spearman": 0.3681108777572343,
+      "rmse": 0.5055493922734293,
+      "mae": 0.37399603203034465,
+      "bias": -0.1071125711823213,
+      "fac2": 0.8464911545514585,
+      "hit": 0.5065356080847768,
+      "dir_agree": 0.7799138773515759,
+      "wake_recall": 0.34025628626692456,
+      "categorical": {
+        "accuracy": 0.4284770809516945,
+        "kappa": 0.09189236422809863,
+        "windy_f1": 0.1848340082935228,
+        "calm_f1": 0.1123810928397611
+      }
+    },
+    "_excluded_degenerate": [
+      "bronx|h30|d270"
+    ],
+    "paper_baseline_5cases": {
+      "cases": [
+        "single",
+        "aligned",
+        "staggered",
+        "canyon",
+        "gangnam"
+      ],
+      "n": 95417,
+      "pearson": 0.3252806068577367,
+      "spearman": 0.3927327685656518,
+      "rmse": 0.48723963835211315,
+      "mae": 0.3566483126629725,
+      "bias": -0.11273033412828115,
+      "fac2": 0.8559481014913485,
+      "hit": 0.5203789681084083,
+      "dir_agree": 0.7914810572313437,
+      "wake_recall": 0.46790623698261824,
+      "categorical": {
+        "accuracy": 0.43227097896601235,
+        "kappa": 0.08795215209523478,
+        "windy_f1": 0.15702959830866806,
+        "calm_f1": 0.17607153869873574
+      }
+    }
+  },
+  "reference_check": {
+    "single": {
+      "pearson": {
+        "this_run": 0.3319,
+        "results_json": 0.3319,
+        "delta": 0.0
+      },
+      "spearman": {
+        "this_run": 0.3933,
+        "results_json": 0.3933,
+        "delta": 0.0
+      },
+      "rmse": {
+        "this_run": 0.4215,
+        "results_json": 0.4215,
+        "delta": 0.0
+      },
+      "mae": {
+        "this_run": 0.3023,
+        "results_json": 0.3023,
+        "delta": 0.0
+      },
+      "bias": {
+        "this_run": -0.1235,
+        "results_json": -0.1235,
+        "delta": 0.0
+      },
+      "fac2": {
+        "this_run": 0.9053,
+        "results_json": 0.9053,
+        "delta": 0.0
+      },
+      "hit": {
+        "this_run": 0.5713,
+        "results_json": 0.5713,
+        "delta": 0.0
+      },
+      "dir_agree": {
+        "this_run": 0.9094,
+        "results_json": 0.9094,
+        "delta": 0.0
+      },
+      "wake_recall": {
+        "this_run": 0.4381,
+        "results_json": 0.4381,
+        "delta": 0.0
+      },
+      "n_cells": {
+        "this_run": 18800,
+        "results_json": 18800
+      }
+    },
+    "aligned": {
+      "pearson": {
+        "this_run": 0.2422,
+        "results_json": 0.2422,
+        "delta": 0.0
+      },
+      "spearman": {
+        "this_run": 0.3304,
+        "results_json": 0.3304,
+        "delta": 0.0
+      },
+      "rmse": {
+        "this_run": 0.4845,
+        "results_json": 0.4845,
+        "delta": 0.0
+      },
+      "mae": {
+        "this_run": 0.3762,
+        "results_json": 0.3762,
+        "delta": 0.0
+      },
+      "bias": {
+        "this_run": -0.0715,
+        "results_json": -0.0715,
+        "delta": 0.0
+      },
+      "fac2": {
+        "this_run": 0.8366,
+        "results_json": 0.8366,
+        "delta": 0.0
+      },
+      "hit": {
+        "this_run": 0.4622,
+        "results_json": 0.4622,
+        "delta": 0.0
+      },
+      "dir_agree": {
+        "this_run": 0.7624,
+        "results_json": 0.7624,
+        "delta": 0.0
+      },
+      "wake_recall": {
+        "this_run": 0.3394,
+        "results_json": 0.3394,
+        "delta": 0.0
+      },
+      "n_cells": {
+        "this_run": 30704,
+        "results_json": 30704
+      }
+    },
+    "staggered": {
+      "pearson": {
+        "this_run": 0.2001,
+        "results_json": 0.2001,
+        "delta": 0.0
+      },
+      "spearman": {
+        "this_run": 0.2631,
+        "results_json": 0.2631,
+        "delta": 0.0
+      },
+      "rmse": {
+        "this_run": 0.4913,
+        "results_json": 0.4913,
+        "delta": 0.0
+      },
+      "mae": {
+        "this_run": 0.3775,
+        "results_json": 0.3775,
+        "delta": 0.0
+      },
+      "bias": {
+        "this_run": -0.0563,
+        "results_json": -0.0563,
+        "delta": 0.0
+      },
+      "fac2": {
+        "this_run": 0.8385,
+        "results_json": 0.8385,
+        "delta": 0.0
+      },
+      "hit": {
+        "this_run": 0.4792,
+        "results_json": 0.4792,
+        "delta": 0.0
+      },
+      "dir_agree": {
+        "this_run": 0.7396,
+        "results_json": 0.7396,
+        "delta": 0.0
+      },
+      "wake_recall": {
+        "this_run": 0.2972,
+        "results_json": 0.2972,
+        "delta": 0.0
+      },
+      "n_cells": {
+        "this_run": 30704,
+        "results_json": 30704
+      }
+    },
+    "canyon": {
+      "pearson": {
+        "this_run": 0.7614,
+        "results_json": 0.7614,
+        "delta": 0.0
+      },
+      "spearman": {
+        "this_run": 0.7151,
+        "results_json": 0.7151,
+        "delta": 0.0
+      },
+      "rmse": {
+        "this_run": 0.3846,
+        "results_json": 0.3846,
+        "delta": 0.0
+      },
+      "mae": {
+        "this_run": 0.2149,
+        "results_json": 0.2149,
+        "delta": 0.0
+      },
+      "bias": {
+        "this_run": -0.1844,
+        "results_json": -0.1844,
+        "delta": 0.0
+      },
+      "fac2": {
+        "this_run": 0.9401,
+        "results_json": 0.9401,
+        "delta": 0.0
+      },
+      "hit": {
+        "this_run": 0.7832,
+        "results_json": 0.7832,
+        "delta": 0.0
+      },
+      "dir_agree": {
+        "this_run": 0.8687,
+        "results_json": 0.8687,
+        "delta": 0.0
+      },
+      "wake_recall": {
+        "this_run": 0.915,
+        "results_json": 0.915,
+        "delta": 0.0
+      },
+      "n_cells": {
+        "this_run": 12400,
+        "results_json": 12400
+      }
+    },
+    "gangnam": {
+      "pearson": {
+        "this_run": 0.2721,
+        "results_json": 0.2721,
+        "delta": 0.0
+      },
+      "spearman": {
+        "this_run": 0.2888,
+        "results_json": 0.2888,
+        "delta": 0.0
+      },
+      "rmse": {
+        "this_run": 1.0091,
+        "results_json": 1.0091,
+        "delta": 0.0
+      },
+      "mae": {
+        "this_run": 0.9046,
+        "results_json": 0.9046,
+        "delta": 0.0
+      },
+      "bias": {
+        "this_run": -0.792,
+        "results_json": -0.792,
+        "delta": 0.0
+      },
+      "fac2": {
+        "this_run": 0.5564,
+        "results_json": 0.5564,
+        "delta": 0.0
+      },
+      "hit": {
+        "this_run": 0.1054,
+        "results_json": 0.1054,
+        "delta": 0.0
+      },
+      "dir_agree": {
+        "this_run": 0.6098,
+        "results_json": 0.6098,
+        "delta": 0.0
+      },
+      "wake_recall": {
+        "this_run": 0.6657,
+        "results_json": 0.6657,
+        "delta": 0.0
+      },
+      "n_cells": {
+        "this_run": 2809,
+        "results_json": 2809
+      }
+    },
+    "_comparable": true,
+    "_note": "--quick / --raster poly / --span 변경 시 격자해상도·형상이 달라져 results.json 과 수치가 일치하지 않는다."
+  },
+  "raster_sensitivity": {
+    "gangnam": {
+      "case_id": "gangnam",
+      "site": "seoul_gangnam",
+      "span_m": 520.0,
+      "lambda_p_truth": {
+        "site": "seoul_gangnam",
+        "span_m": 520.0,
+        "n_buildings": 208,
+        "footprint_area_m2": 93438.61334999999,
+        "block_area_m2": 270400.0,
+        "lambda_p_true": 0.3455570020340236,
+        "method": "shoelace 다각형 적분(래스터 독립)"
+      },
+      "by_raster": {
+        "bbox": {
+          "label": "강남 실제블록(208동)",
+          "dx_m": 6.0,
+          "n_buildings": 208,
+          "raster_occupied_frac": 0.6288809618179416,
+          "raster_area_m2": 171360.0,
+          "mean_roof_height_m": 46.2236806722689,
+          "slices": {
+            "2": {
+              "lambda_p_mean": 0.6196093974648917,
+              "lambda_f_mean": 0.5301993821395259,
+              "cfd_steps": 801,
+              "n": 2809,
+              "pearson": 0.2721201441293354,
+              "spearman": 0.2887609067997439,
+              "rmse": 1.0091359513734066,
+              "mae": 0.9045876072664096,
+              "bias": -0.7919544550856173,
+              "fac2": 0.5564257742969028,
+              "hit": 0.10537557849768601,
+              "dir_agree": 0.6098214285714286,
+              "wake_recall": 0.6656891495601173,
+              "aux": {
+                "n": 2809,
+                "dead_band": 0.08,
+                "dir_agree_uncond": 0.4955500177999288,
+                "active_frac": 0.797436810252759,
+                "cell_share": {
+                  "cfd": {
+                    "decel": 0.12139551441794233,
+                    "neutral": 0.04699181203275187,
+                    "accel": 0.8316126735493058
+                  },
+                  "diag": {
+                    "decel": 0.38447846208615166,
+                    "neutral": 0.16482734069063723,
+                    "accel": 0.45069419722321113
+                  }
+                },
+                "decel_precision": 0.2101851851851852,
+                "decel_recall": 0.6656891495601173,
+                "accel_precision": 0.8996840442338072,
+                "accel_recall": 0.4875856164383562,
+                "decel_f1": 0.3194933145672062,
+                "majority_baseline": 0.8316126735493058,
+                "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+              },
+              "reference_quality": {
+                "lambda_blockage": 0.6288809618179416,
+                "lambda_line_max": 0.9195402298850575,
+                "continuity_ideal": 2.694553221787113,
+                "continuity_ratio_col": 0.7839252637662797,
+                "continuity_ratio_global": 0.6673168491864521,
+                "clip_frac": 0.5713777144891421,
+                "s_cfd_mean": 1.7981207659281795,
+                "s_cfd_std": 0.6153066456569668,
+                "s_cfd_p05": 0.3454763376686031,
+                "s_cfd_p50": 2.2,
+                "s_cfd_p95": 2.2,
+                "accel_area_frac": 0.8316126735493058,
+                "decel_area_frac": 0.12139551441794233,
+                "valid": false,
+                "mass_conserved": false,
+                "unsaturated": false,
+                "grade": "무효(질량 미보존)",
+                "verdict": "무효(질량 미보존)",
+                "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+              }
+            },
+            "10": {
+              "lambda_p_mean": 0.6196093974648917,
+              "lambda_f_mean": 0.5301993821395259,
+              "cfd_steps": 801,
+              "n": 4502,
+              "pearson": 0.32917804263060446,
+              "spearman": 0.3513986612426638,
+              "rmse": 0.870471057498271,
+              "mae": 0.7743521430868268,
+              "bias": -0.5053313817097566,
+              "fac2": 0.6092847623278543,
+              "hit": 0.14837849844513548,
+              "dir_agree": 0.6780238500851788,
+              "wake_recall": 0.5094339622641509,
+              "aux": {
+                "n": 4502,
+                "dead_band": 0.08,
+                "dir_agree_uncond": 0.5397601066192803,
+                "active_frac": 0.7823189693469569,
+                "cell_share": {
+                  "cfd": {
+                    "decel": 0.23545091070635274,
+                    "neutral": 0.04731230564193692,
+                    "accel": 0.7172367836517104
+                  },
+                  "diag": {
+                    "decel": 0.3111950244335851,
+                    "neutral": 0.17969791203909374,
+                    "accel": 0.5091070635273212
+                  }
+                },
+                "decel_precision": 0.3854389721627409,
+                "decel_recall": 0.5094339622641509,
+                "accel_precision": 0.806282722513089,
+                "accel_recall": 0.5723134097243728,
+                "decel_f1": 0.4388459975619667,
+                "majority_baseline": 0.7172367836517104,
+                "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+              },
+              "reference_quality": {
+                "lambda_blockage": 0.4052054432553838,
+                "lambda_line_max": 0.6781609195402298,
+                "continuity_ideal": 1.6812527765437582,
+                "continuity_ratio_col": 0.9776715554815153,
+                "continuity_ratio_global": 0.9363671991218044,
+                "clip_frac": 0.4706796979120391,
+                "s_cfd_mean": 1.5742699533880358,
+                "s_cfd_std": 0.7390993230512362,
+                "s_cfd_p05": 0.181286008085998,
+                "s_cfd_p50": 1.9948353720957177,
+                "s_cfd_p95": 2.2,
+                "accel_area_frac": 0.7172367836517104,
+                "decel_area_frac": 0.23545091070635274,
+                "valid": false,
+                "mass_conserved": true,
+                "unsaturated": false,
+                "grade": "부분유효(상한포화, 질량은 보존)",
+                "verdict": "부분유효(상한포화, 질량은 보존)",
+                "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+              }
+            }
+          },
+          "lambda_p_raster": 0.6288809618179416,
+          "area_inflation_vs_truth": 1.8339313251377571
+        },
+        "poly": {
+          "label": "강남 실제블록(208동)",
+          "dx_m": 6.0,
+          "n_buildings": 208,
+          "raster_occupied_frac": 0.33280486193684766,
+          "raster_area_m2": 90684.0,
+          "mean_roof_height_m": 42.42436284239778,
+          "slices": {
+            "2": {
+              "lambda_p_mean": 0.32573175687938555,
+              "lambda_f_mean": 0.5538327974712615,
+              "cfd_steps": 1201,
+              "n": 5050,
+              "pearson": 0.23986442799567573,
+              "spearman": 0.2109292135178639,
+              "rmse": 0.8133141989882672,
+              "mae": 0.6971530119052587,
+              "bias": -0.45052750444285994,
+              "fac2": 0.6873267326732674,
+              "hit": 0.2102970297029703,
+              "dir_agree": 0.686624203821656,
+              "wake_recall": 0.4559386973180077,
+              "aux": {
+                "n": 5050,
+                "dead_band": 0.08,
+                "dir_agree_uncond": 0.5443564356435644,
+                "active_frac": 0.7772277227722773,
+                "cell_share": {
+                  "cfd": {
+                    "decel": 0.20673267326732672,
+                    "neutral": 0.07168316831683168,
+                    "accel": 0.7215841584158416
+                  },
+                  "diag": {
+                    "decel": 0.2811881188118812,
+                    "neutral": 0.1617821782178218,
+                    "accel": 0.5570297029702971
+                  }
+                },
+                "decel_precision": 0.3352112676056338,
+                "decel_recall": 0.4559386973180077,
+                "accel_precision": 0.7888375399928902,
+                "accel_recall": 0.6089462129527992,
+                "decel_f1": 0.3863636363636363,
+                "majority_baseline": 0.7215841584158416,
+                "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+              },
+              "reference_quality": {
+                "lambda_blockage": 0.33280486193684766,
+                "lambda_line_max": 0.6436781609195402,
+                "continuity_ideal": 1.4988118811881188,
+                "continuity_ratio_col": 1.0500001888721924,
+                "continuity_ratio_global": 1.031664785808737,
+                "clip_frac": 0.34376237623762373,
+                "s_cfd_mean": 1.546271438373531,
+                "s_cfd_std": 0.6729718896483586,
+                "s_cfd_p05": 0.24369249494672984,
+                "s_cfd_p50": 1.716468112670287,
+                "s_cfd_p95": 2.2,
+                "accel_area_frac": 0.7215841584158416,
+                "decel_area_frac": 0.20673267326732672,
+                "valid": false,
+                "mass_conserved": true,
+                "unsaturated": false,
+                "grade": "부분유효(상한포화, 질량은 보존)",
+                "verdict": "부분유효(상한포화, 질량은 보존)",
+                "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+              }
+            },
+            "10": {
+              "lambda_p_mean": 0.32573175687938555,
+              "lambda_f_mean": 0.5538327974712615,
+              "cfd_steps": 1501,
+              "n": 6092,
+              "pearson": 0.23869331761463883,
+              "spearman": 0.2367250326027535,
+              "rmse": 0.7878337930733663,
+              "mae": 0.6818737731909398,
+              "bias": -0.2484043666341631,
+              "fac2": 0.5973407747866054,
+              "hit": 0.2179908076165463,
+              "dir_agree": 0.6490984743411928,
+              "wake_recall": 0.41836251774727873,
+              "aux": {
+                "n": 6092,
+                "dead_band": 0.08,
+                "dir_agree_uncond": 0.47603414313854236,
+                "active_frac": 0.7101116217990807,
+                "cell_share": {
+                  "cfd": {
+                    "decel": 0.34684832567301377,
+                    "neutral": 0.0686145764937623,
+                    "accel": 0.5845370978332239
+                  },
+                  "diag": {
+                    "decel": 0.27921864740643465,
+                    "neutral": 0.23637557452396585,
+                    "accel": 0.4844057780695995
+                  }
+                },
+                "decel_precision": 0.5196942974720753,
+                "decel_recall": 0.41836251774727873,
+                "accel_precision": 0.6519823788546255,
+                "accel_recall": 0.5402976691940466,
+                "decel_f1": 0.4635553224960671,
+                "majority_baseline": 0.5845370978332239,
+                "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+              },
+              "reference_quality": {
+                "lambda_blockage": 0.19513806315233187,
+                "lambda_line_max": 0.367816091954023,
+                "continuity_ideal": 1.2424491135915954,
+                "continuity_ratio_col": 1.065390911296872,
+                "continuity_ratio_global": 1.0586783207314818,
+                "clip_frac": 0.2762639527248851,
+                "s_cfd_mean": 1.3153539411714685,
+                "s_cfd_std": 0.7545051125956906,
+                "s_cfd_p05": 0.1290676009571429,
+                "s_cfd_p50": 1.3127230625749495,
+                "s_cfd_p95": 2.2,
+                "accel_area_frac": 0.5845370978332239,
+                "decel_area_frac": 0.34684832567301377,
+                "valid": false,
+                "mass_conserved": true,
+                "unsaturated": false,
+                "grade": "부분유효(상한포화, 질량은 보존)",
+                "verdict": "부분유효(상한포화, 질량은 보존)",
+                "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+              }
+            }
+          },
+          "lambda_p_raster": 0.33280486193684766,
+          "area_inflation_vs_truth": 0.9705195395004224
+        }
+      },
+      "delta_bbox_to_poly": {
+        "2": {
+          "pearson": {
+            "bbox": 0.2721201441293354,
+            "poly": 0.23986442799567573,
+            "delta": -0.032255716133659657
+          },
+          "spearman": {
+            "bbox": 0.2887609067997439,
+            "poly": 0.2109292135178639,
+            "delta": -0.07783169328188003
+          },
+          "rmse": {
+            "bbox": 1.0091359513734066,
+            "poly": 0.8133141989882672,
+            "delta": -0.19582175238513944
+          },
+          "mae": {
+            "bbox": 0.9045876072664096,
+            "poly": 0.6971530119052587,
+            "delta": -0.20743459536115094
+          },
+          "bias": {
+            "bbox": -0.7919544550856173,
+            "poly": -0.45052750444285994,
+            "delta": 0.3414269506427574
+          },
+          "fac2": {
+            "bbox": 0.5564257742969028,
+            "poly": 0.6873267326732674,
+            "delta": 0.13090095837636462
+          },
+          "hit": {
+            "bbox": 0.10537557849768601,
+            "poly": 0.2102970297029703,
+            "delta": 0.10492145120528427
+          },
+          "dir_agree": {
+            "bbox": 0.6098214285714286,
+            "poly": 0.686624203821656,
+            "delta": 0.07680277525022738
+          },
+          "wake_recall": {
+            "bbox": 0.6656891495601173,
+            "poly": 0.4559386973180077,
+            "delta": -0.2097504522421096
+          },
+          "lambda_p_mean": {
+            "bbox": 0.6196093974648917,
+            "poly": 0.32573175687938555,
+            "delta": -0.2938776405855062
+          },
+          "lambda_f_mean": {
+            "bbox": 0.5301993821395259,
+            "poly": 0.5538327974712615,
+            "delta": 0.023633415331735574
+          },
+          "lambda_blockage": {
+            "bbox": 0.6288809618179416,
+            "poly": 0.33280486193684766,
+            "delta": -0.29607609988109396
+          },
+          "continuity_ratio_col": {
+            "bbox": 0.7839252637662797,
+            "poly": 1.0500001888721924,
+            "delta": 0.2660749251059127
+          },
+          "clip_frac": {
+            "bbox": 0.5713777144891421,
+            "poly": 0.34376237623762373,
+            "delta": -0.22761533825151836
+          },
+          "s_cfd_mean": {
+            "bbox": 1.7981207659281795,
+            "poly": 1.546271438373531,
+            "delta": -0.2518493275546485
+          },
+          "accel_area_frac": {
+            "bbox": 0.8316126735493058,
+            "poly": 0.7215841584158416,
+            "delta": -0.11002851513346423
+          },
+          "decel_area_frac": {
+            "bbox": 0.12139551441794233,
+            "poly": 0.20673267326732672,
+            "delta": 0.08533715884938439
+          }
+        },
+        "10": {
+          "pearson": {
+            "bbox": 0.32917804263060446,
+            "poly": 0.23869331761463883,
+            "delta": -0.09048472501596563
+          },
+          "spearman": {
+            "bbox": 0.3513986612426638,
+            "poly": 0.2367250326027535,
+            "delta": -0.11467362863991029
+          },
+          "rmse": {
+            "bbox": 0.870471057498271,
+            "poly": 0.7878337930733663,
+            "delta": -0.08263726442490471
+          },
+          "mae": {
+            "bbox": 0.7743521430868268,
+            "poly": 0.6818737731909398,
+            "delta": -0.09247836989588698
+          },
+          "bias": {
+            "bbox": -0.5053313817097566,
+            "poly": -0.2484043666341631,
+            "delta": 0.25692701507559346
+          },
+          "fac2": {
+            "bbox": 0.6092847623278543,
+            "poly": 0.5973407747866054,
+            "delta": -0.011943987541248924
+          },
+          "hit": {
+            "bbox": 0.14837849844513548,
+            "poly": 0.2179908076165463,
+            "delta": 0.06961230917141081
+          },
+          "dir_agree": {
+            "bbox": 0.6780238500851788,
+            "poly": 0.6490984743411928,
+            "delta": -0.028925375743986015
+          },
+          "wake_recall": {
+            "bbox": 0.5094339622641509,
+            "poly": 0.41836251774727873,
+            "delta": -0.09107144451687221
+          },
+          "lambda_p_mean": {
+            "bbox": 0.6196093974648917,
+            "poly": 0.32573175687938555,
+            "delta": -0.2938776405855062
+          },
+          "lambda_f_mean": {
+            "bbox": 0.5301993821395259,
+            "poly": 0.5538327974712615,
+            "delta": 0.023633415331735574
+          },
+          "lambda_blockage": {
+            "bbox": 0.4052054432553838,
+            "poly": 0.19513806315233187,
+            "delta": -0.21006738010305195
+          },
+          "continuity_ratio_col": {
+            "bbox": 0.9776715554815153,
+            "poly": 1.065390911296872,
+            "delta": 0.08771935581535673
+          },
+          "clip_frac": {
+            "bbox": 0.4706796979120391,
+            "poly": 0.2762639527248851,
+            "delta": -0.19441574518715404
+          },
+          "s_cfd_mean": {
+            "bbox": 1.5742699533880358,
+            "poly": 1.3153539411714685,
+            "delta": -0.25891601221656724
+          },
+          "accel_area_frac": {
+            "bbox": 0.7172367836517104,
+            "poly": 0.5845370978332239,
+            "delta": -0.13269968581848646
+          },
+          "decel_area_frac": {
+            "bbox": 0.23545091070635274,
+            "poly": 0.34684832567301377,
+            "delta": 0.11139741496666103
+          }
+        }
+      }
+    },
+    "bronx": {
+      "case_id": "bronx",
+      "site": "nyc_bronx",
+      "span_m": 520.0,
+      "lambda_p_truth": {
+        "site": "nyc_bronx",
+        "span_m": 520.0,
+        "n_buildings": 653,
+        "footprint_area_m2": 79929.58915000001,
+        "block_area_m2": 270400.0,
+        "lambda_p_true": 0.2955975930103551,
+        "method": "shoelace 다각형 적분(래스터 독립)"
+      },
+      "by_raster": {
+        "bbox": {
+          "label": "브롱크스 실제블록(653동)",
+          "dx_m": 6.0,
+          "n_buildings": 653,
+          "raster_occupied_frac": 0.6239926014004492,
+          "raster_area_m2": 170028.0,
+          "mean_roof_height_m": 9.968486131695956,
+          "slices": {
+            "2": {
+              "lambda_p_mean": 0.6115639233241035,
+              "lambda_f_mean": 0.14400174869478385,
+              "cfd_steps": 451,
+              "n": 2846,
+              "pearson": 0.22811544848827692,
+              "spearman": 0.16225453132346504,
+              "rmse": 0.7825736612644227,
+              "mae": 0.7000717475185984,
+              "bias": -0.5669553482449542,
+              "fac2": 0.7909346451159522,
+              "hit": 0.1661981728742094,
+              "dir_agree": 0.9545014520813165,
+              "wake_recall": 0.009009009009009009,
+              "aux": {
+                "n": 2846,
+                "dead_band": 0.08,
+                "dir_agree_uncond": 0.7052002810962755,
+                "active_frac": 0.7259311314125088,
+                "cell_share": {
+                  "cfd": {
+                    "decel": 0.07800421644413212,
+                    "neutral": 0.04286718200983837,
+                    "accel": 0.8791286015460296
+                  },
+                  "diag": {
+                    "decel": 0.0007027406886858749,
+                    "neutral": 0.24349964862965565,
+                    "accel": 0.7557976106816585
+                  }
+                },
+                "decel_precision": 1.0,
+                "decel_recall": 0.009009009009009009,
+                "accel_precision": 0.9158530915853091,
+                "accel_recall": 0.7873701039168665,
+                "decel_f1": 0.01785714285714286,
+                "majority_baseline": 0.8791286015460296,
+                "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+              },
+              "reference_quality": {
+                "lambda_blockage": 0.6239926014004492,
+                "lambda_line_max": 0.8505747126436781,
+                "continuity_ideal": 2.659522136331694,
+                "continuity_ratio_col": 0.7625007749058751,
+                "continuity_ratio_global": 0.7024303604219201,
+                "clip_frac": 0.6187631763879129,
+                "s_cfd_mean": 1.8681290927735463,
+                "s_cfd_std": 0.5431290581829605,
+                "s_cfd_p05": 0.6107339370988052,
+                "s_cfd_p50": 2.2,
+                "s_cfd_p95": 2.2,
+                "accel_area_frac": 0.8791286015460296,
+                "decel_area_frac": 0.07800421644413212,
+                "valid": false,
+                "mass_conserved": false,
+                "unsaturated": false,
+                "grade": "무효(질량 미보존)",
+                "verdict": "무효(질량 미보존)",
+                "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+              }
+            },
+            "10": {
+              "lambda_p_mean": 0.6115639233241035,
+              "lambda_f_mean": 0.14400174869478385,
+              "cfd_steps": 1901,
+              "n": 5475,
+              "pearson": 0.05750416151007576,
+              "spearman": 0.08554670747734239,
+              "rmse": 0.8086561061770293,
+              "mae": 0.7173664497893311,
+              "bias": -0.30547478839245124,
+              "fac2": 0.6120547945205479,
+              "hit": 0.1884931506849315,
+              "dir_agree": 0.7305835892935498,
+              "wake_recall": 0.0,
+              "aux": {
+                "n": 5475,
+                "dead_band": 0.08,
+                "dir_agree_uncond": 0.33881278538812787,
+                "active_frac": 0.4162557077625571,
+                "cell_share": {
+                  "cfd": {
+                    "decel": 0.2730593607305936,
+                    "neutral": 0.058812785388127856,
+                    "accel": 0.6681278538812785
+                  },
+                  "diag": {
+                    "decel": 0.0,
+                    "neutral": 0.559634703196347,
+                    "accel": 0.440365296803653
+                  }
+                },
+                "decel_precision": null,
+                "decel_recall": 0.0,
+                "accel_precision": 0.6905848195769391,
+                "accel_recall": 0.4551667577911427,
+                "decel_f1": 0.0,
+                "majority_baseline": 0.6681278538812785,
+                "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+              },
+              "reference_quality": {
+                "lambda_blockage": 0.27665477606024574,
+                "lambda_line_max": 0.5057471264367817,
+                "continuity_ideal": 1.3824657534246576,
+                "continuity_ratio_col": 1.0622663724089423,
+                "continuity_ratio_global": 1.052140945321724,
+                "clip_frac": 0.3128767123287671,
+                "s_cfd_mean": 1.4545488246831288,
+                "s_cfd_std": 0.736831625985832,
+                "s_cfd_p05": 0.14597171047680435,
+                "s_cfd_p50": 1.6494781069396183,
+                "s_cfd_p95": 2.2,
+                "accel_area_frac": 0.6681278538812785,
+                "decel_area_frac": 0.2730593607305936,
+                "valid": false,
+                "mass_conserved": true,
+                "unsaturated": false,
+                "grade": "부분유효(상한포화, 질량은 보존)",
+                "verdict": "부분유효(상한포화, 질량은 보존)",
+                "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+              }
+            }
+          },
+          "lambda_p_raster": 0.6239926014004492,
+          "area_inflation_vs_truth": 2.1272222440793063
+        },
+        "poly": {
+          "label": "브롱크스 실제블록(653동)",
+          "dx_m": 6.0,
+          "n_buildings": 653,
+          "raster_occupied_frac": 0.28960232527414453,
+          "raster_area_m2": 78912.0,
+          "mean_roof_height_m": 9.492408759124087,
+          "slices": {
+            "2": {
+              "lambda_p_mean": 0.28124461414045,
+              "lambda_f_mean": 0.15524481593636885,
+              "cfd_steps": 701,
+              "n": 5377,
+              "pearson": 0.1297747380456517,
+              "spearman": 0.12240549496338225,
+              "rmse": 0.6923903237880827,
+              "mae": 0.5926456842660671,
+              "bias": -0.1691051541160755,
+              "fac2": 0.7409336061000558,
+              "hit": 0.2562767342384229,
+              "dir_agree": 0.7057451151939341,
+              "wake_recall": 0.0006501950585175553,
+              "aux": {
+                "n": 5377,
+                "dead_band": 0.08,
+                "dir_agree_uncond": 0.4751720290124605,
+                "active_frac": 0.6377161986237679,
+                "cell_share": {
+                  "cfd": {
+                    "decel": 0.2860331039613167,
+                    "neutral": 0.08220197135949414,
+                    "accel": 0.6317649246791891
+                  },
+                  "diag": {
+                    "decel": 0.001859773107680863,
+                    "neutral": 0.3051887669704296,
+                    "accel": 0.6929514599218896
+                  }
+                },
+                "decel_precision": 0.1,
+                "decel_recall": 0.0006501950585175553,
+                "accel_precision": 0.6492216854535695,
+                "accel_recall": 0.7120989108036503,
+                "decel_f1": 0.0012919896640826872,
+                "majority_baseline": 0.6317649246791891,
+                "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+              },
+              "reference_quality": {
+                "lambda_blockage": 0.28960232527414453,
+                "lambda_line_max": 0.4482758620689655,
+                "continuity_ideal": 1.4076622652036452,
+                "continuity_ratio_col": 1.001243849915374,
+                "continuity_ratio_global": 0.997740684132652,
+                "clip_frac": 0.26724939557374,
+                "s_cfd_mean": 1.4044819115120035,
+                "s_cfd_std": 0.665863149107559,
+                "s_cfd_p05": 0.33072177905583205,
+                "s_cfd_p50": 1.4103485927173849,
+                "s_cfd_p95": 2.2,
+                "accel_area_frac": 0.6317649246791891,
+                "decel_area_frac": 0.2860331039613167,
+                "valid": false,
+                "mass_conserved": true,
+                "unsaturated": false,
+                "grade": "부분유효(상한포화, 질량은 보존)",
+                "verdict": "부분유효(상한포화, 질량은 보존)",
+                "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+              }
+            },
+            "10": {
+              "lambda_p_mean": 0.28124461414045,
+              "lambda_f_mean": 0.15524481593636885,
+              "cfd_steps": 1901,
+              "n": 6796,
+              "pearson": 0.014284125741031285,
+              "spearman": 0.06420618591369671,
+              "rmse": 0.68061085786327,
+              "mae": 0.5681514454178925,
+              "bias": -0.1347999142467393,
+              "fac2": 0.6708357857563273,
+              "hit": 0.3115067686874632,
+              "dir_agree": 0.5971153846153846,
+              "wake_recall": 0.0,
+              "aux": {
+                "n": 6796,
+                "dead_band": 0.08,
+                "dir_agree_uncond": 0.17304296645085343,
+                "active_frac": 0.15303119482048264,
+                "cell_share": {
+                  "cfd": {
+                    "decel": 0.36021188934667453,
+                    "neutral": 0.1010888758092996,
+                    "accel": 0.5386992348440259
+                  },
+                  "diag": {
+                    "decel": 0.0,
+                    "neutral": 0.8275456150676869,
+                    "accel": 0.17245438493231313
+                  }
+                },
+                "decel_precision": null,
+                "decel_recall": 0.0,
+                "accel_precision": 0.5298634812286689,
+                "accel_recall": 0.1696257853045616,
+                "decel_f1": 0.0,
+                "majority_baseline": 0.5386992348440259,
+                "note": "dir_agree 는 act=(sa!=0)&(sb!=0) 조건부 점수다. active_frac 이 크고 양쪽 cell_share 가 같은 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율을 재는 것이다 — dir_agree_uncond·decel_precision 과 함께 읽어야 한다."
+              },
+              "reference_quality": {
+                "lambda_blockage": 0.1021270973708548,
+                "lambda_line_max": 0.27586206896551724,
+                "continuity_ideal": 1.1137433784579165,
+                "continuity_ratio_col": 1.0667082377898303,
+                "continuity_ratio_global": 1.0669521951494059,
+                "clip_frac": 0.11948204826368453,
+                "s_cfd_mean": 1.1883109424787894,
+                "s_cfd_std": 0.6572061401457647,
+                "s_cfd_p05": 0.14997049450147093,
+                "s_cfd_p50": 1.1442991299896925,
+                "s_cfd_p95": 2.2,
+                "accel_area_frac": 0.5386992348440259,
+                "decel_area_frac": 0.36021188934667453,
+                "valid": false,
+                "mass_conserved": true,
+                "unsaturated": false,
+                "grade": "부분유효(상한포화, 질량은 보존)",
+                "verdict": "부분유효(상한포화, 질량은 보존)",
+                "criteria": "유효 = clip_frac < 0.10 그리고 continuity_ratio_col > 0.90. 질량 미보존(연속성 ≤ 0.90)이면 무효, 포화만이면 부분유효."
+              }
+            }
+          },
+          "lambda_p_raster": 0.28960232527414453,
+          "area_inflation_vs_truth": 0.9872689305572389
+        }
+      },
+      "delta_bbox_to_poly": {
+        "2": {
+          "pearson": {
+            "bbox": 0.22811544848827692,
+            "poly": 0.1297747380456517,
+            "delta": -0.09834071044262521
+          },
+          "spearman": {
+            "bbox": 0.16225453132346504,
+            "poly": 0.12240549496338225,
+            "delta": -0.03984903636008279
+          },
+          "rmse": {
+            "bbox": 0.7825736612644227,
+            "poly": 0.6923903237880827,
+            "delta": -0.09018333747634
+          },
+          "mae": {
+            "bbox": 0.7000717475185984,
+            "poly": 0.5926456842660671,
+            "delta": -0.10742606325253123
+          },
+          "bias": {
+            "bbox": -0.5669553482449542,
+            "poly": -0.1691051541160755,
+            "delta": 0.3978501941288787
+          },
+          "fac2": {
+            "bbox": 0.7909346451159522,
+            "poly": 0.7409336061000558,
+            "delta": -0.050001039015896476
+          },
+          "hit": {
+            "bbox": 0.1661981728742094,
+            "poly": 0.2562767342384229,
+            "delta": 0.0900785613642135
+          },
+          "dir_agree": {
+            "bbox": 0.9545014520813165,
+            "poly": 0.7057451151939341,
+            "delta": -0.2487563368873824
+          },
+          "wake_recall": {
+            "bbox": 0.009009009009009009,
+            "poly": 0.0006501950585175553,
+            "delta": -0.008358813950491454
+          },
+          "lambda_p_mean": {
+            "bbox": 0.6115639233241035,
+            "poly": 0.28124461414045,
+            "delta": -0.3303193091836535
+          },
+          "lambda_f_mean": {
+            "bbox": 0.14400174869478385,
+            "poly": 0.15524481593636885,
+            "delta": 0.011243067241584997
+          },
+          "lambda_blockage": {
+            "bbox": 0.6239926014004492,
+            "poly": 0.28960232527414453,
+            "delta": -0.3343902761263047
+          },
+          "continuity_ratio_col": {
+            "bbox": 0.7625007749058751,
+            "poly": 1.001243849915374,
+            "delta": 0.23874307500949887
+          },
+          "clip_frac": {
+            "bbox": 0.6187631763879129,
+            "poly": 0.26724939557374,
+            "delta": -0.3515137808141729
+          },
+          "s_cfd_mean": {
+            "bbox": 1.8681290927735463,
+            "poly": 1.4044819115120035,
+            "delta": -0.4636471812615428
+          },
+          "accel_area_frac": {
+            "bbox": 0.8791286015460296,
+            "poly": 0.6317649246791891,
+            "delta": -0.24736367686684047
+          },
+          "decel_area_frac": {
+            "bbox": 0.07800421644413212,
+            "poly": 0.2860331039613167,
+            "delta": 0.20802888751718457
+          }
+        },
+        "10": {
+          "pearson": {
+            "bbox": 0.05750416151007576,
+            "poly": 0.014284125741031285,
+            "delta": -0.04322003576904447
+          },
+          "spearman": {
+            "bbox": 0.08554670747734239,
+            "poly": 0.06420618591369671,
+            "delta": -0.021340521563645673
+          },
+          "rmse": {
+            "bbox": 0.8086561061770293,
+            "poly": 0.68061085786327,
+            "delta": -0.1280452483137593
+          },
+          "mae": {
+            "bbox": 0.7173664497893311,
+            "poly": 0.5681514454178925,
+            "delta": -0.14921500437143853
+          },
+          "bias": {
+            "bbox": -0.30547478839245124,
+            "poly": -0.1347999142467393,
+            "delta": 0.17067487414571195
+          },
+          "fac2": {
+            "bbox": 0.6120547945205479,
+            "poly": 0.6708357857563273,
+            "delta": 0.0587809912357794
+          },
+          "hit": {
+            "bbox": 0.1884931506849315,
+            "poly": 0.3115067686874632,
+            "delta": 0.12301361800253169
+          },
+          "dir_agree": {
+            "bbox": 0.7305835892935498,
+            "poly": 0.5971153846153846,
+            "delta": -0.13346820467816523
+          },
+          "wake_recall": {
+            "bbox": 0.0,
+            "poly": 0.0,
+            "delta": 0.0
+          },
+          "lambda_p_mean": {
+            "bbox": 0.6115639233241035,
+            "poly": 0.28124461414045,
+            "delta": -0.3303193091836535
+          },
+          "lambda_f_mean": {
+            "bbox": 0.14400174869478385,
+            "poly": 0.15524481593636885,
+            "delta": 0.011243067241584997
+          },
+          "lambda_blockage": {
+            "bbox": 0.27665477606024574,
+            "poly": 0.1021270973708548,
+            "delta": -0.17452767868939095
+          },
+          "continuity_ratio_col": {
+            "bbox": 1.0622663724089423,
+            "poly": 1.0667082377898303,
+            "delta": 0.004441865380887977
+          },
+          "clip_frac": {
+            "bbox": 0.3128767123287671,
+            "poly": 0.11948204826368453,
+            "delta": -0.1933946640650826
+          },
+          "s_cfd_mean": {
+            "bbox": 1.4545488246831288,
+            "poly": 1.1883109424787894,
+            "delta": -0.2662378822043394
+          },
+          "accel_area_frac": {
+            "bbox": 0.6681278538812785,
+            "poly": 0.5386992348440259,
+            "delta": -0.12942861903725256
+          },
+          "decel_area_frac": {
+            "bbox": 0.2730593607305936,
+            "poly": 0.36021188934667453,
+            "delta": 0.08715252861608092
+          }
+        }
+      }
+    }
+  },
+  "blockage_law": {
+    "config": {
+      "dx_m": 4.0,
+      "slice_h_m": 2.0,
+      "wind_dir_deg": 270.0,
+      "domain_m": [
+        480.0,
+        360.0
+      ],
+      "pitch_m": 48.0,
+      "height_m": 40.0,
+      "note": "합성 5형상과 무관한 별도 파라메트릭 배열(results.json 에 영향 없음)"
+    },
+    "points": [
+      {
+        "building_width_m": 4.0,
+        "cfd_steps": 3201,
+        "lambda_blockage": 0.007407407407407408,
+        "continuity_ideal": 1.007462686567164,
+        "continuity_ratio_col": 1.0014812063715233,
+        "continuity_ratio_global": 1.0013894081243646,
+        "clip_frac": 0.0,
+        "s_cfd_mean": 1.0088624634088748,
+        "s_cfd_p95": 1.323501686784533,
+        "accel_area_frac": 0.5346082089552239,
+        "decel_area_frac": 0.2682835820895522,
+        "valid": true
+      },
+      {
+        "building_width_m": 8.0,
+        "cfd_steps": 8000,
+        "lambda_blockage": 0.02962962962962963,
+        "continuity_ideal": 1.0305343511450382,
+        "continuity_ratio_col": 1.027746052880899,
+        "continuity_ratio_global": 1.0275566675564864,
+        "clip_frac": 0.0,
+        "s_cfd_mean": 1.0589324436650815,
+        "s_cfd_p95": 1.5999365932666716,
+        "accel_area_frac": 0.5962786259541984,
+        "decel_area_frac": 0.31259541984732825,
+        "valid": true
+      },
+      {
+        "building_width_m": 12.0,
+        "cfd_steps": 8000,
+        "lambda_blockage": 0.06666666666666667,
+        "continuity_ideal": 1.0714285714285714,
+        "continuity_ratio_col": 1.0441267191585375,
+        "continuity_ratio_global": 1.043736880555733,
+        "clip_frac": 0.0,
+        "s_cfd_mean": 1.1182895148811425,
+        "s_cfd_p95": 1.8746750052822359,
+        "accel_area_frac": 0.5785714285714286,
+        "decel_area_frac": 0.3482142857142857,
+        "valid": true
+      },
+      {
+        "building_width_m": 16.0,
+        "cfd_steps": 8000,
+        "lambda_blockage": 0.11851851851851852,
+        "continuity_ideal": 1.134453781512605,
+        "continuity_ratio_col": 1.0688571924102697,
+        "continuity_ratio_global": 1.068026110242424,
+        "clip_frac": 0.05745798319327731,
+        "s_cfd_mean": 1.2116262595187162,
+        "s_cfd_p95": 2.2,
+        "accel_area_frac": 0.577626050420168,
+        "decel_area_frac": 0.3582983193277311,
+        "valid": true
+      },
+      {
+        "building_width_m": 20.0,
+        "cfd_steps": 2651,
+        "lambda_blockage": 0.18518518518518517,
+        "continuity_ideal": 1.227272727272727,
+        "continuity_ratio_col": 1.0295502151801197,
+        "continuity_ratio_global": 1.0287539656377302,
+        "clip_frac": 0.2907954545454545,
+        "s_cfd_mean": 1.2625616851008508,
+        "s_cfd_p95": 2.2,
+        "accel_area_frac": 0.5953409090909091,
+        "decel_area_frac": 0.3386363636363636,
+        "valid": false
+      },
+      {
+        "building_width_m": 24.0,
+        "cfd_steps": 1701,
+        "lambda_blockage": 0.26666666666666666,
+        "continuity_ideal": 1.3636363636363635,
+        "continuity_ratio_col": 0.9504515043730495,
+        "continuity_ratio_global": 0.9504515043730493,
+        "clip_frac": 0.3984848484848485,
+        "s_cfd_mean": 1.2960702332359761,
+        "s_cfd_p95": 2.2,
+        "accel_area_frac": 0.6207070707070707,
+        "decel_area_frac": 0.35315656565656567,
+        "valid": false
+      },
+      {
+        "building_width_m": 28.0,
+        "cfd_steps": 1301,
+        "lambda_blockage": 0.3539814814814815,
+        "continuity_ideal": 1.5479432420811237,
+        "continuity_ratio_col": 0.8698271169500461,
+        "continuity_ratio_global": 0.8666105584221458,
+        "clip_frac": 0.3993120252257417,
+        "s_cfd_mean": 1.3414639574257095,
+        "s_cfd_p95": 2.2,
+        "accel_area_frac": 0.5995413501504945,
+        "decel_area_frac": 0.3791027662319048,
+        "valid": false
+      },
+      {
+        "building_width_m": 32.0,
+        "cfd_steps": 351,
+        "lambda_blockage": 0.4537037037037037,
+        "continuity_ideal": 1.8305084745762712,
+        "continuity_ratio_col": 0.7611503550687919,
+        "continuity_ratio_global": 0.7483208473287999,
+        "clip_frac": 0.550677966101695,
+        "s_cfd_mean": 1.3698076527374643,
+        "s_cfd_p95": 2.2,
+        "accel_area_frac": 0.5745762711864407,
+        "decel_area_frac": 0.39864406779661016,
+        "valid": false
+      },
+      {
+        "building_width_m": 36.0,
+        "cfd_steps": 251,
+        "lambda_blockage": 0.5658333333333333,
+        "continuity_ideal": 2.3032629558541267,
+        "continuity_ratio_col": 0.7214076710783356,
+        "continuity_ratio_global": 0.6599731355342784,
+        "clip_frac": 0.526764768607379,
+        "s_cfd_mean": 1.520091674934998,
+        "s_cfd_p95": 2.2,
+        "accel_area_frac": 0.6316911921518448,
+        "decel_area_frac": 0.3124333546598422,
+        "valid": false
+      },
+      {
+        "building_width_m": 40.0,
+        "cfd_steps": 251,
+        "lambda_blockage": 0.6903703703703704,
+        "continuity_ideal": 3.2296650717703352,
+        "continuity_ratio_col": 0.6741877454659887,
+        "continuity_ratio_global": 0.5204208611017582,
+        "clip_frac": 0.5284090909090909,
+        "s_cfd_mean": 1.6807850777209898,
+        "s_cfd_p95": 2.2,
+        "accel_area_frac": 0.666566985645933,
+        "decel_area_frac": 0.16357655502392343,
+        "valid": false
+      }
+    ],
+    "fit": {
+      "model": "s_cfd_mean·(1−λ) = c0 + c1·λ  (이상: c0=1, c1=0)",
+      "c0": 1.1004826113198243,
+      "c1": -0.763190080577339,
+      "r2": 0.9167247097417771,
+      "interpretation": "c1 이 크게 음수면 λ 가 커질수록 2D 장이 연속방정식을 점점 더 위반한다는 뜻 — 기준장이 물리를 잃는다"
+    },
+    "thresholds": {
+      "lambda_caution": 0.130673164908343,
+      "lambda_invalid": 0.32130477186366535,
+      "lambda_saturation": 0.130673164908343,
+      "lambda_continuity": 0.32130477186366535,
+      "lambda_theory_smax": 0.5454545454545454,
+      "lambda_critical": 0.32130477186366535,
+      "rule": "λ ≲ lambda_caution: 기준장 유효. lambda_caution < λ ≲ lambda_invalid: 부분유효 — 값의 윗부분은 잘리지만 질량은 보존되므로 감속·후류 구조는 해석 가능. λ > lambda_invalid: 무효 — 이 구간의 낮은 진단모델 점수는 '모델 실패'의 증거가 될 수 없다."
+    }
+  },
+  "skipped": []
+}

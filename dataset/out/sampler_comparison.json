@@ -1,0 +1,66 @@
+{
+ "seoul_gangnam": {
+  "ko": "서울 강남역",
+  "n_cols": 179,
+  "n_changed": 130,
+  "n_identical": 49,
+  "changed_nonwind": [],
+  "buildings_identical": true,
+  "v2": {
+   "s2_median": 1.0893075,
+   "frac_below1": 0.28994082840236685,
+   "vent_mean": 1.1149325369822485,
+   "vent_min": 0.628939,
+   "corr_all": 0.6861048323769325,
+   "corr_bldg": 0.6663791251253609
+  },
+  "v3n": {
+   "s2_median": 1.031080125,
+   "frac_below1": 0.4319526627218935,
+   "vent_mean": 1.0559545118343194,
+   "vent_min": 0.401224,
+   "corr_all": 0.5768660566071039,
+   "corr_bldg": 0.5748699715387042
+  },
+  "v3": {
+   "s2_median": 1.0507973124999999,
+   "frac_below1": 0.39644970414201186,
+   "vent_mean": 1.0828513594674556,
+   "vent_min": 0.308033,
+   "corr_all": 0.5984659254029195,
+   "corr_bldg": 0.5905230259076596
+  }
+ },
+ "nyc_bronx": {
+  "ko": "뉴욕 브롱크스",
+  "n_cols": 179,
+  "n_changed": 98,
+  "n_identical": 81,
+  "changed_nonwind": [],
+  "buildings_identical": true,
+  "v2": {
+   "s2_median": 1.243655,
+   "frac_below1": 0.038461538461538464,
+   "vent_mean": 1.218524297337278,
+   "vent_min": 0.98162,
+   "corr_all": 0.8659697142694428,
+   "corr_bldg": 0.8170066839698839
+  },
+  "v3n": {
+   "s2_median": 1.236404375,
+   "frac_below1": 0.04585798816568047,
+   "vent_mean": 1.2269837529585799,
+   "vent_min": 0.950239,
+   "corr_all": 0.8060983800506203,
+   "corr_bldg": 0.7334986227783785
+  },
+  "v3": {
+   "s2_median": 1.290645625,
+   "frac_below1": 0.047337278106508875,
+   "vent_mean": 1.280106800295858,
+   "vent_min": 0.945412,
+   "corr_all": 0.776953122232643,
+   "corr_bldg": 0.6903235756213757
+  }
+ }
+}

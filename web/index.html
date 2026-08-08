@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D 도시 디지털트윈 · 대기환경 시각화</title>
+  <!-- 인라인 favicon: 오프라인/도커에서도 404 없이 동작 -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e1014'/%3E%3Cg fill='%232563eb'%3E%3Crect x='5' y='14' width='6' height='13'/%3E%3Crect x='13' y='7' width='6' height='20'/%3E%3Crect x='21' y='17' width='6' height='10'/%3E%3C/g%3E%3C/svg%3E" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden;
+      background: #0e1014; font-family: -apple-system, "Apple SD Gothic Neo", sans-serif; }
+    #app { width: 100vw; height: 100vh; display: block; }
+
+    .panel {
+      position: fixed; z-index: 10; color: #e8eaed;
+      background: rgba(16,18,22,.78); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.09); border-radius: 12px;
+    }
+    /* 상단 바: 사이트 전환 + 모드 토글 + 지점 이동 */
+    #topbar { position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      z-index: 10; display: flex; gap: 8px; align-items: center;
+      flex-wrap: wrap; justify-content: center; max-width: 96vw; }
+    #topbar > .panel { position: static; display: flex; gap: 4px; padding: 4px; }
+    #topbar button {
+      border: 0; background: transparent; color: #9aa0a6; cursor: pointer;
+      padding: 8px 16px; border-radius: 9px; font-size: 13px; font-weight: 600;
+      white-space: nowrap; transition: .15s; }
+    #topbar button.active { background: #2563eb; color: #fff; }
+    #topbar button:not(.active):hover { color: #e8eaed; background: rgba(255,255,255,.06); }
+    #sitebar button.active { background: #0f766e; }
+    #landmarkSel { background: #1a1d22; color: #e8eaed; border: 1px solid rgba(255,255,255,.12);
+      border-radius: 9px; padding: 7px 9px; font-size: 12.5px; max-width: 200px; cursor: pointer; }
+
+    /* 좌상단 정보 */
+    #info { top: 14px; left: 16px; padding: 13px 16px; max-width: 290px; }
+    #info h1 { font-size: 15px; margin-bottom: 5px; font-weight: 600; }
+    #info .stat { color: #9aa0a6; font-size: 12px; line-height: 1.55; }
+    #info .hint { color: #6b7280; font-size: 11px; margin-top: 9px; }
+    /* 실측 풍향(사이트에 wind 데이터가 있을 때만) */
+    #windBox { margin-top: 9px; padding-top: 9px; border-top: 1px solid rgba(255,255,255,.08);
+      display: flex; align-items: center; gap: 8px; }
+    #windBox .wt { font-size: 11.5px; color: #9fe3ff; line-height: 1.4; flex: 1; }
+    #windBox button { border: 0; cursor: pointer; white-space: nowrap;
+      background: #1d4ed8; color: #fff; border-radius: 7px; padding: 5px 9px;
+      font-size: 11px; font-weight: 600; }
+    #windBox button:hover { background: #2563eb; }
+
+    /* 컨트롤(시간대/레이어) */
+    /* 스크롤바가 폭을 먹어 .val 값(14:00 / 225° SW)이 잘리므로 여유를 둔다 */
+    #controls { bottom: 16px; left: 16px; padding: 13px 18px 13px 16px; width: 292px;
+      max-height: calc(100vh - 110px); overflow-y: auto; scrollbar-gutter: stable; }
+    #controls .row { display: flex; align-items: center; gap: 10px; margin-top: 9px; }
+    #controls .row:first-child { margin-top: 0; }
+    #controls label { font-size: 12px; color: #cbd2d9; min-width: 52px; }
+    #controls input[type=range] { flex: 1; accent-color: #2563eb; }
+    #controls .val { font-size: 12px; color: #9aa0a6; min-width: 56px; text-align: right;
+      font-variant-numeric: tabular-nums; }
+    #controls .toggle { font-size: 12px; color: #cbd2d9; cursor: pointer;
+      display: flex; align-items: center; gap: 7px; }
+    .sectitle { font-size: 11px; color: #6b7280; text-transform: uppercase;
+      letter-spacing: .5px; margin: 13px 0 2px; }
+
+    /* 클릭 상세 카드 */
+    #detail { top: 70px; right: 16px; padding: 15px 17px; width: 230px; display: none; }
+    #detail h2 { font-size: 16px; margin-bottom: 3px; }
+    #detail .sub { font-size: 11px; color: #9aa0a6; margin-bottom: 10px; }
+    #detail .kv { display: flex; justify-content: space-between; font-size: 12px;
+      padding: 4px 0; border-top: 1px solid rgba(255,255,255,.07); }
+    #detail .kv span:first-child { color: #9aa0a6; }
+    #detail .kv span:last-child { font-variant-numeric: tabular-nums; }
+    #detail .badge { display: inline-block; padding: 2px 9px; border-radius: 6px;
+      font-size: 12px; font-weight: 700; color: #0e1014; margin-bottom: 10px; }
+    #detail .close { position: absolute; top: 10px; right: 12px; cursor: pointer;
+      color: #6b7280; font-size: 16px; }
+
+    /* 범례 */
+    #legend { bottom: 16px; right: 16px; padding: 12px 15px; display: none; }
+    #legend .t { font-size: 11px; color: #9aa0a6; margin-bottom: 8px; }
+    #legend .bar { height: 10px; width: 200px; border-radius: 5px;
+      background: linear-gradient(90deg,#2196f3,#00c853,#ffeb3b,#ff9800,#f44336); }
+    #legend .ticks { display: flex; justify-content: space-between;
+      font-size: 10px; color: #6b7280; margin-top: 4px; }
+    #legend .grades { display: flex; gap: 10px; margin-top: 9px; font-size: 11px; }
+    #legend .grades div { color: #cbd2d9; }
+    #legend .grades i { display: inline-block; width: 9px; height: 9px;
+      border-radius: 2px; margin-right: 4px; }
+
+    #loading { position: fixed; inset: 0; z-index: 30; display: flex;
+      align-items: center; justify-content: center; color: #cbd2d9;
+      background: #0e1014; font-size: 14px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="loading">데이터 불러오는 중…</div>
+  <canvas id="app"></canvas>
+
+  <div id="topbar" class="hidden">
+    <!-- 사이트 전환(2개 이상일 때만 표시) -->
+    <div id="sitebar" class="panel hidden"></div>
+    <div id="modebar" class="panel">
+      <button id="btnBuild" class="active">🏙 건물 3D</button>
+      <button id="btnAir">🌫 대기환경</button>
+    </div>
+    <!-- 지점 이동(랜드마크) -->
+    <div id="navbar" class="panel">
+      <select id="landmarkSel" title="지점 이동 (숫자키 1~9)"><option value="">📍 지점 이동…</option></select>
+    </div>
+  </div>
+
+  <div id="info" class="panel hidden">
+    <h1 id="infoTitle">3D 지형도</h1>
+    <div class="stat" id="infoStat">—</div>
+    <div class="hint" id="infoHint">드래그=회전 · 휠=줌 · 우클릭드래그=이동</div>
+    <div id="windBox" class="hidden">
+      <div class="wt" id="windText">—</div>
+      <button id="btnApplyWind">실측 풍향 적용</button>
+    </div>
+  </div>
+
+  <div id="controls" class="panel hidden">
+    <div id="ctlBuild">
+      <div class="row">
+        <label>시간대</label>
+        <input id="timeSlider" type="range" min="5" max="20" step="0.25" value="14" />
+        <span class="val" id="timeVal">14:00</span>
+      </div>
+      <div class="sectitle">레이어</div>
+      <div class="row"><label class="toggle"><input type="checkbox" id="tgSat" checked /> 위성 텍스처</label></div>
+      <div class="row"><label class="toggle"><input type="checkbox" id="tgShadow" checked /> 그림자</label></div>
+      <div class="row"><label class="toggle"><input type="checkbox" id="tgBld" checked /> 건물</label></div>
+
+      <div class="sectitle">대기질 색안개</div>
+      <div class="row"><label class="toggle"><input type="checkbox" id="tgHaze" /> 색안개 오버레이</label>
+        <span class="val" id="hazeGrade"></span></div>
+      <div class="row">
+        <select id="hazeMetric" style="flex:1;background:#1a1d22;color:#e8eaed;border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:5px;font-size:12px">
+          <option value="cai">CAI</option><option value="pm10">PM10</option>
+          <option value="pm25">PM2.5</option><option value="o3">O₃</option><option value="no2">NO₂</option>
+        </select>
+      </div>
+
+      <div class="sectitle">공기흐름 시뮬레이션</div>
+      <div class="row"><label class="toggle"><input type="checkbox" id="tgFlow" /> 공기흐름 표시</label></div>
+      <div class="row"><label>풍향</label>
+        <input id="windDir" type="range" min="0" max="360" step="5" value="225" />
+        <span class="val" id="windDirVal">225° SW</span></div>
+      <div class="row"><label>풍속</label>
+        <input id="windSpeed" type="range" min="20" max="300" step="10" value="120" />
+        <span class="val" id="windSpeedVal">120</span></div>
+      <div class="row"><label>밀도</label>
+        <input id="flowDensity" type="range" min="0.1" max="1" step="0.05" value="0.7" />
+        <span class="val" id="flowDensityVal">70%</span></div>
+      <div class="row"><label class="toggle"><input type="checkbox" id="tgWindMap" /> 풍속 변화 맵</label></div>
+      <div class="row"><label>높이</label>
+        <select id="windSlice" style="flex:1;background:#1a1d22;color:#e8eaed;border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:5px;font-size:12px">
+          <option value="2">보행자 2m</option>
+          <option value="40">중층 40m</option>
+          <option value="90">옥상 90m</option>
+        </select></div>
+    </div>
+    <div id="ctlAir" class="hidden">
+      <div class="sectitle">표시 지표</div>
+      <div class="row">
+        <select id="airMetric" style="flex:1;background:#1a1d22;color:#e8eaed;border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:6px;font-size:12px">
+          <option value="cai">통합대기환경지수 (CAI)</option>
+          <option value="pm10">미세먼지 PM10</option>
+          <option value="pm25">초미세먼지 PM2.5</option>
+          <option value="o3">오존 O₃</option>
+          <option value="no2">이산화질소 NO₂</option>
+        </select>
+      </div>
+      <div class="row"><label class="toggle"><input type="checkbox" id="tgLabels" checked /> <span id="tgLabelsText">자치구 라벨</span></label></div>
+    </div>
+  </div>
+
+  <div id="detail" class="panel">
+    <span class="close" id="detailClose">✕</span>
+    <div id="detailBody"></div>
+  </div>
+
+  <div id="windLegend" class="panel" style="bottom:16px; right:16px; padding:12px 15px; display:none">
+    <div class="t" id="windLegendTitle" style="font-size:11px;color:#9aa0a6;margin-bottom:8px">지오메트리에 의한 풍속 변화 · 보행자 2m</div>
+    <div style="position:relative;width:210px">
+      <div style="height:10px;border-radius:5px;background:linear-gradient(90deg,#2196f3 0%,#00c853 30%,#ffeb3b 55%,#ff9800 78%,#f44336 100%)"></div>
+      <div style="position:absolute;left:30%;top:-2px;width:1px;height:14px;background:#e8eaed"></div>
+    </div>
+    <div style="position:relative;height:14px;margin-top:3px;font-size:10px;color:#6b7280">
+      <span style="position:absolute;left:0">약화·후류</span>
+      <span style="position:absolute;left:30%;transform:translateX(-50%);color:#9aa0a6">자유류 1.0×</span>
+      <span style="position:absolute;right:0">가속·협착</span>
+    </div>
+  </div>
+
+  <div id="legend" class="panel">
+    <div class="t" id="legendTitle">통합대기환경지수 (CAI)</div>
+    <div class="bar"></div>
+    <div class="ticks"><span>0 좋음</span><span>50</span><span>100 보통</span><span>250 나쁨</span></div>
+    <div id="legendNote" style="font-size:10px;color:#6b7280;margin-top:5px;display:none"></div>
+    <!-- 등급 칩은 main.js 가 지표 스케일(절대/상대)에 맞춰 다시 그린다 -->
+    <div class="grades" id="legendGrades">
+      <div><i style="background:#2196f3"></i>좋음</div>
+      <div><i style="background:#00c853"></i>보통</div>
+      <div><i style="background:#ff9800"></i>나쁨</div>
+      <div><i style="background:#f44336"></i>매우나쁨</div>
+    </div>
+  </div>
+
+  <!-- three.js 는 로컬 vendor 폴더에서 로드 → 인터넷 없이도 동작(오프라인/도커) -->
+  <script type="importmap">
+  { "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/addons/"
+  } }
+  </script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

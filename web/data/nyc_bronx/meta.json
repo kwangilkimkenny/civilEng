@@ -1,0 +1,47 @@
+{
+  "site": {
+    "id": "nyc_bronx",
+    "label": "뉴욕 브롱크스",
+    "labelEn": "The Bronx, NYC",
+    "flag": "US"
+  },
+  "building": {
+    "center": {
+      "lat": 40.8447819,
+      "lon": -73.8648268
+    },
+    "radius_m": 1300.0,
+    "bbox": {
+      "south": 40.833021451293654,
+      "west": -73.88026406434072,
+      "north": 40.85654234870635,
+      "east": -73.84938953565928
+    },
+    "satBounds": {
+      "west": -73.88031005859375,
+      "east": -73.84735107421875,
+      "south": 40.83251504043272,
+      "north": 40.857447913031194
+    },
+    "buildingCount": 9239
+  },
+  "air": {
+    "center": {
+      "lat": 40.8447819,
+      "lon": -73.8648268
+    },
+    "unitCount": 12,
+    "districtCount": 12,
+    "measuredAt": "2024",
+    "source": "NYC DOHMH NYCCAS (Environment & Health Data Portal)",
+    "measure": "annual_mean"
+  },
+  "wind": {
+    "dirDeg": 0.0,
+    "speedMs": 0.0,
+    "tempC": 28,
+    "station": "KLGA",
+    "time": "2026-08-07T11:45:00+00:00",
+    "source": "NWS"
+  }
+}

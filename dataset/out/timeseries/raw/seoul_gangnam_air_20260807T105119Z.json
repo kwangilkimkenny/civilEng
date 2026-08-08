@@ -1,0 +1,81 @@
+{
+ "ListAirQualityByDistrictService": {
+  "list_total_count": 25,
+  "RESULT": {
+   "CODE": "INFO-000",
+   "MESSAGE": "정상 처리되었습니다"
+  },
+  "row": [
+   {
+    "MSRMT_YMD": "202608071900",
+    "MSRSTN_PBADMS_CD": "111123",
+    "MSRSTN_NM": "종로구",
+    "CAI": "72",
+    "CAI_GRD": "보통",
+    "CRST_SBSTN": "O3",
+    "NTDX": "0.008",
+    "OZON": "0.057",
+    "CBMX": "0.4",
+    "SPDX": "0.002",
+    "PM": "29",
+    "FPM": "23"
+   },
+   {
+    "MSRMT_YMD": "202608071900",
+    "MSRSTN_PBADMS_CD": "111121",
+    "MSRSTN_NM": "중구",
+    "CAI": "76",
+    "CAI_GRD": "보통",
+    "CRST_SBSTN": "O3",
+    "NTDX": "0.007",
+    "OZON": "0.061",
+    "CBMX": "0.3",
+    "SPDX": "0.003",
+    "PM": "28",
+    "FPM": "20"
+   },
+   {
+    "MSRMT_YMD": "202608071900",
+    "MSRSTN_PBADMS_CD": "111131",
+    "MSRSTN_NM": "용산구",
+    "CAI": "75",
+    "CAI_GRD": "보통",
+    "CRST_SBSTN": "O3",
+    "NTDX": "0.009",
+    "OZON": "0.061",
+    "CBMX": "0.3",
+    "SPDX": "0.002",
+    "PM": "점검중",
+    "FPM": "26"
+   },
+   {
+    "MSRMT_YMD": "202608071900",
+    "MSRSTN_PBADMS_CD": "111142",
+    "MSRSTN_NM": "성동구",
+    "CAI": "73",
+    "CAI_GRD": "보통",
+    "CRST_SBSTN": "O3",
+    "NTDX": "0.017",
+    "OZON": "0.058",
+    "CBMX": "0.3",
+    "SPDX": "0.003",
+    "PM": "31",
+    "FPM": "26"
+   },
+   {
+    "MSRMT_YMD": "202608071900",
+    "MSRSTN_PBADMS_CD": "111141",
+    "MSRSTN_NM": "광진구",
+    "CAI": "81",
+    "CAI_GRD": "보통",
+    "CRST_SBSTN": "O3",
+    "NTDX": "0.008",
+    "OZON": "0.067",
+    "CBMX": "0.3",
+    "SPDX": "0.002",
+    "PM": "34",
+    "FPM": "25"
+   }
+  ]
+ }
+}

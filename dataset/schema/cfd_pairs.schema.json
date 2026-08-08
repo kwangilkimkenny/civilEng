@@ -1,0 +1,1234 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://github.com/city3DMap/dataset/schema/cfd_pairs.schema.json",
+ "title": "진단모델-CFD 쌍 데이터셋 (cfd_pairs)",
+ "description": "dataset/export_cfd_pairs.py 산출물 스키마. 루트 스키마는 cfd_pairs.csv 의 한 행(=한 격자 셀)을 객체로 표현한 것이며, CSV 헤더는 properties 의 키와 1:1 대응한다. 부속 산출물(cfd_pairs_metrics.json, city_morphology_comparison.json)은 $defs 에 정의한다.",
+ "type": "object",
+ "x-outputs": {
+  "dataset/out/cfd_pairs.csv": "루트 스키마(pairRow)의 배열. 헤더 1행 + 셀 1개당 1행.",
+  "dataset/out/cfd_pairs_fields.npz": "라스터 원본. 키 형식 '<case_id>|h<slice>|d<wind>|<H|S_cfd|S_diag>', float32 [ny,nx].",
+  "dataset/out/cfd_pairs_metrics.json": "$defs/metricsFile",
+  "dataset/out/city_morphology_comparison.json": "$defs/morphologyFile"
+ },
+ "x-conventions": {
+  "units": "길이 m, 높이 m, 각도 deg, 풍속비 S=U/U0 무차원",
+  "grid": "격자 +x=동. 합성형상은 +y=북, 실도시 라스터는 +y=남(research/validation/geometries.py 관례). 셀 중심 좌표 = ((i+0.5)*dx, (j+0.5)*dx).",
+  "wind_dir_deg": "기상 관례(바람이 불어오는 방향). 270=서풍(유동 +x). CFD 는 사방위만 지원.",
+  "nan": "CSV 에서 결측/건물내부는 빈 문자열."
+ },
+ "required": [
+  "case_id",
+  "case_label",
+  "site",
+  "slice_h_m",
+  "wind_dir_deg",
+  "cell_x_m",
+  "cell_y_m",
+  "dx_m",
+  "h_local_m",
+  "is_inside_building"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "case_id": {
+   "type": "string",
+   "enum": [
+    "single",
+    "aligned",
+    "staggered",
+    "canyon",
+    "gangnam",
+    "bronx"
+   ],
+   "description": "형상 식별자. single/aligned/staggered/canyon=합성형상(geometries.py), gangnam/bronx=실도시 블록."
+  },
+  "case_label": {
+   "type": "string",
+   "description": "한국어 형상 이름(예: '강남 실제블록(208동)')"
+  },
+  "site": {
+   "type": "string",
+   "enum": [
+    "synthetic",
+    "seoul_gangnam",
+    "nyc_bronx"
+   ],
+   "description": "출처 사이트. 합성형상은 'synthetic'."
+  },
+  "slice_h_m": {
+   "type": "number",
+   "minimum": 0,
+   "description": "수평 슬라이스 높이(보행자면=2)"
+  },
+  "wind_dir_deg": {
+   "type": "number",
+   "minimum": 0,
+   "exclusiveMaximum": 360
+  },
+  "cell_x_m": {
+   "type": "number",
+   "description": "격자 원점 기준 셀 중심 x (동쪽 +)"
+  },
+  "cell_y_m": {
+   "type": "number",
+   "description": "격자 원점 기준 셀 중심 y"
+  },
+  "dx_m": {
+   "type": "number",
+   "exclusiveMinimum": 0,
+   "description": "격자 간격"
+  },
+  "s_cfd": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "minimum": 0,
+   "maximum": 2.2,
+   "description": "2D CFD 기준 풍속비 U/U0. 건물내부 및 --skip-cfd 시 null."
+  },
+  "s_diag": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "minimum": 0.05,
+   "maximum": 2.2,
+   "description": "진단모델 풍속비 U/U0 (diagnostic_model.speedup_field). 건물내부 null."
+  },
+  "h_local_m": {
+   "type": "number",
+   "minimum": 0,
+   "description": "해당 셀의 건물 옥상고(없으면 0)"
+  },
+  "h_upwind_max_m": {
+   "type": "number",
+   "minimum": 0,
+   "description": "풍상 L_up(=진단모델 P['L_up'], 기본 320 m) 이내 레이 상의 최대 옥상고"
+  },
+  "dist_to_upwind_bldg_m": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "minimum": 0,
+   "description": "풍상 방향 첫 차폐건물(옥상고 > slice_h+4 m)까지 거리. 없으면 null."
+  },
+  "lambda_p_local": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 1,
+   "description": "국지 평면적률 = 창(기본 100 m) 내 건물 점유 셀 비율"
+  },
+  "lambda_f_local": {
+   "type": "number",
+   "minimum": 0,
+   "description": "국지 전면적률 = 창 내 풍향 직각 노출벽면적 / 창 면적. 상류 한 셀 대비 옥상고 증가분으로 근사."
+  },
+  "is_inside_building": {
+   "type": "integer",
+   "enum": [
+    0,
+    1
+   ],
+   "description": "1이면 h_local_m > slice_h_m (CFD solid 셀, s_cfd/s_diag = null). --drop-solid 시 행 자체가 제외됨."
+  }
+ },
+ "$defs": {
+  "metricSet": {
+   "type": "object",
+   "description": "research/validation/run_validation.py metrics() 와 동일 정의.",
+   "properties": {
+    "n": {
+     "type": "integer",
+     "description": "유효 비교 셀 수(양쪽 non-NaN)"
+    },
+    "pearson": {
+     "type": "number"
+    },
+    "spearman": {
+     "type": "number"
+    },
+    "rmse": {
+     "type": "number",
+     "minimum": 0
+    },
+    "mae": {
+     "type": "number",
+     "minimum": 0
+    },
+    "bias": {
+     "type": "number",
+     "description": "mean(diag - cfd)"
+    },
+    "fac2": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "description": "0.5<=diag/cfd<=2 비율"
+    },
+    "hit": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "description": "|diag-cfd|<=0.3 비율"
+    },
+    "dir_agree": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "가감속 부호 일치율(데드밴드 ±0.08)"
+    },
+    "wake_recall": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "CFD 감속셀 중 진단도 감속으로 본 비율"
+    }
+   }
+  },
+  "auxMetricSet": {
+   "type": "object",
+   "description": "export_cfd_pairs.aux_metrics(). **기존 metricSet 을 대체하지 않고 병기**하는 보조지표. 존재 이유: metricSet.dir_agree 는 act=(sa!=0)&(sb!=0), 즉 CFD·진단 양쪽이 모두 자유류를 벗어난 셀에서만 계산되는 조건부 점수라 한쪽으로 쏠린 예측기라도 기저확률만큼 점수가 오른다. 아래 지표를 함께 읽어야 점수의 의미가 확정된다.",
+   "properties": {
+    "n": {
+     "type": "integer",
+     "description": "유효 비교 셀 수(metricSet.n 과 동일해야 함)"
+    },
+    "dead_band": {
+     "type": "number",
+     "description": "부호 분류 데드밴드(기본 0.08). metricSet 과 동일 값."
+    },
+    "dir_agree_uncond": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "description": "act 조건 **없이** 전 개방셀에서의 부호 일치율. metricSet.dir_agree 와의 격차가 크면 원래 점수가 좁은 부분집합의 결과라는 뜻."
+    },
+    "active_frac": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "description": "dir_agree 가 실제로 평가한 셀의 비율(=act 비율). 1 에 가까우면서 cell_share 가 한 범주로 쏠려 있으면 dir_agree 는 변별력이 아니라 기저율이다."
+    },
+    "cell_share": {
+     "type": "object",
+     "description": "CFD/진단 각각의 부호 셀 분포. 예측기의 편향 자체를 노출한다.",
+     "properties": {
+      "cfd": {
+       "type": "object",
+       "properties": {
+        "decel": {
+         "type": "number"
+        },
+        "neutral": {
+         "type": "number"
+        },
+        "accel": {
+         "type": "number"
+        }
+       }
+      },
+      "diag": {
+       "type": "object",
+       "properties": {
+        "decel": {
+         "type": "number"
+        },
+        "neutral": {
+         "type": "number"
+        },
+        "accel": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    },
+    "decel_precision": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "진단이 감속이라 한 셀 중 CFD 도 감속인 비율. metricSet.wake_recall(재현율)의 짝. 재현율이 낮은 이유가 '감속을 거의 예측 안 해서'인지 '엉뚱한 데를 감속이라 해서'인지 구별해 준다."
+    },
+    "decel_recall": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "= metricSet.wake_recall (짝 확인용 재계산)"
+    },
+    "decel_f1": {
+     "type": "number",
+     "description": "감속 식별 F1 = 2PR/(P+R)"
+    },
+    "accel_precision": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "accel_recall": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "majority_baseline": {
+     "type": "number",
+     "description": "CFD 최빈 부호범주의 비율. dir_agree 가 이 값 근처면 모델은 사실상 다수범주를 찍고 있는 것이다."
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "referenceValidity": {
+   "type": "object",
+   "description": "export_cfd_pairs.reference_validity(). **기준장(2D CFD) 자체가 물리적으로 유효한가**를 재는 진단값. 2D 수평슬라이스에는 건물 위로 넘어가는 흐름(skimming flow)이 없어, 비압축 연속방정식상 개방셀 평균 풍속비가 1/(1−λ) 로 강제된다. 솔버의 속도클램프(umax=3.5)와 출력 클립(S_max=2.2) 때문에 λ 가 크면 이를 만족할 수 없고, 질량이 보존되지 않는 가짜 장이 만들어진다. 이 구간의 낮은 진단모델 점수는 '모델 실패'의 증거가 될 수 없다.",
+   "properties": {
+    "lambda_blockage": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "description": "슬라이스면 막힘률 = mean(H > slice_h). 실효 λp."
+    },
+    "lambda_line_max": {
+     "type": "number",
+     "description": "유동방향 단면(y 열)별 막힘률의 최대값"
+    },
+    "continuity_ideal": {
+     "type": "number",
+     "description": "이론 평균 풍속비 1/(1−lambda_blockage)"
+    },
+    "continuity_ratio_col": {
+     "type": "number",
+     "description": "**주 판정값.** 열별 (개방셀 평균 S)·(1−λ_line) 을 개방셀 수로 가중평균. 이상값 1.0. 0.90 이하면 질량 미보존 → 기준장 무효."
+    },
+    "continuity_ratio_global": {
+     "type": "number",
+     "description": "도메인 전체판 (개방셀 평균 S)·(1−λ). 막힌 구간이 도메인 일부만 차지하는 형상(예: canyon)에서는 과소평가되므로 _col 을 우선한다."
+    },
+    "clip_frac": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "description": "상한(S_max=2.2) 포화 셀 비율. 0.10 이상이면 기준장 값의 윗부분이 잘려 변별력을 잃는다."
+    },
+    "s_cfd_mean": {
+     "type": "number"
+    },
+    "s_cfd_std": {
+     "type": "number"
+    },
+    "s_cfd_p05": {
+     "type": "number"
+    },
+    "s_cfd_p50": {
+     "type": "number"
+    },
+    "s_cfd_p95": {
+     "type": "number"
+    },
+    "accel_area_frac": {
+     "type": "number",
+     "description": "CFD 가속셀(S > 1.08) 비율. 실도시 고밀 블록에서 0.8 을 넘으면 2D 과가속 퇴화의 징후."
+    },
+    "decel_area_frac": {
+     "type": "number",
+     "description": "CFD 감속셀(S < 0.92) 비율. 이 값이 살아 있어야 wake_recall 을 해석할 수 있다."
+    },
+    "valid": {
+     "type": "boolean",
+     "description": "clip_frac < 0.10 그리고 continuity_ratio_col > 0.90"
+    },
+    "mass_conserved": {
+     "type": "boolean",
+     "description": "continuity_ratio_col > 0.90. false 면 무효(어떤 비교도 불가)."
+    },
+    "unsaturated": {
+     "type": "boolean",
+     "description": "clip_frac < 0.10"
+    },
+    "grade": {
+     "type": "string",
+     "enum": [
+      "유효",
+      "부분유효(상한포화, 질량은 보존)",
+      "무효(질량 미보존)"
+     ],
+     "description": "두 결함은 심각도가 다르다. 질량 미보존은 기준장이 물리를 잃은 것이라 무효. 상한포화만이면 값의 윗부분이 잘렸을 뿐 감속·후류 구조는 살아 있어 wake_recall / decel_precision 은 여전히 해석 가능(부분유효)."
+    },
+    "verdict": {
+     "type": "string",
+     "description": "= grade (사람이 읽는 별칭)"
+    },
+    "criteria": {
+     "type": "string"
+    }
+   }
+  },
+  "rasterSensitivity": {
+   "type": "object",
+   "description": "실도시 한 형상을 raster='bbox' / 'poly' 로 각각 풀어 λp 와 전 지표를 대조한 결과. 배경: research/validation/geometries.py:gangnam_block() 이 건물 폴리곤이 아니라 축정렬 바운딩박스를 채우므로 점유면적이 체계적으로 부풀려진다(λp 가 참값의 약 2배). export_cfd_pairs.py 는 results.json 재현을 위해 bbox 를 기본값으로 유지하므로, 이것은 '버그 수정'이 아니라 민감도 보고다.",
+   "properties": {
+    "case_id": {
+     "type": "string"
+    },
+    "site": {
+     "type": "string"
+    },
+    "span_m": {
+     "type": "number"
+    },
+    "lambda_p_truth": {
+     "$ref": "#/$defs/lambdaPTruth"
+    },
+    "by_raster": {
+     "type": "object",
+     "description": "키 = 'bbox' | 'poly'",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "dx_m": {
+        "type": "number"
+       },
+       "n_buildings": {
+        "type": "integer"
+       },
+       "raster_occupied_frac": {
+        "type": "number",
+        "description": "라스터 점유 셀 비율 = 그 래스터가 주장하는 λp"
+       },
+       "raster_area_m2": {
+        "type": "number"
+       },
+       "lambda_p_raster": {
+        "type": "number",
+        "description": "= raster_occupied_frac (이름 명시용 별칭)"
+       },
+       "area_inflation_vs_truth": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "라스터 면적 / shoelace 참값 면적. bbox 는 약 2.0 전후, poly 는 1.0 전후여야 한다."
+       },
+       "mean_roof_height_m": {
+        "type": "number"
+       },
+       "slices": {
+        "type": "object",
+        "description": "키 = 슬라이스 높이 문자열(예 '2', '10')",
+        "additionalProperties": {
+         "allOf": [
+          {
+           "$ref": "#/$defs/metricSet"
+          }
+         ],
+         "type": "object",
+         "properties": {
+          "lambda_p_mean": {
+           "type": "number"
+          },
+          "lambda_f_mean": {
+           "type": "number"
+          },
+          "cfd_steps": {
+           "type": "integer"
+          },
+          "aux": {
+           "$ref": "#/$defs/auxMetricSet"
+          },
+          "reference_quality": {
+           "$ref": "#/$defs/referenceValidity"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "delta_bbox_to_poly": {
+     "type": "object",
+     "description": "키 = 슬라이스 높이 문자열. 각 지표에 {bbox, poly, delta(=poly−bbox)}. metricSet 지표 + λp/λf + referenceValidity 의 lambda_blockage / continuity_ratio_col / clip_frac / s_cfd_mean / accel_area_frac / decel_area_frac.",
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "object",
+       "properties": {
+        "bbox": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "poly": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "delta": {
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "lambdaPTruth": {
+   "type": "object",
+   "description": "footprint 다각형 면적을 shoelace 로 직접 적분한 λp 참값. **래스터 설정과 무관한 정답**이며, 논문에 λp 를 인용할 때는 반드시 이 값을 쓴다.",
+   "properties": {
+    "site": {
+     "type": "string"
+    },
+    "span_m": {
+     "type": "number"
+    },
+    "n_buildings": {
+     "type": "integer",
+     "description": "중심 span×span 블록 안에 중심점이 들어오는 건물 수"
+    },
+    "footprint_area_m2": {
+     "type": "number"
+    },
+    "block_area_m2": {
+     "type": "number"
+    },
+    "lambda_p_true": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "description": "footprint_area_m2 / block_area_m2"
+    },
+    "method": {
+     "type": "string"
+    }
+   }
+  },
+  "blockageLaw": {
+   "type": "object",
+   "description": "2D 기준장의 유효범위를 확정하는 막힘률 λ 스윕. 합성 5형상과 무관한 **별도 파라메트릭 엇갈림배열**(피치 고정·건물폭 가변)에서 λ 를 훑으며 실측 평균 풍속비를 이론선 1/(1−λ) 와 대조한다. results.json 에는 영향이 없다.",
+   "properties": {
+    "config": {
+     "type": "object",
+     "description": "dx_m / slice_h_m / wind_dir_deg / domain_m / pitch_m / height_m"
+    },
+    "points": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "building_width_m": {
+        "type": "number"
+       },
+       "cfd_steps": {
+        "type": "integer"
+       },
+       "lambda_blockage": {
+        "type": "number"
+       },
+       "continuity_ideal": {
+        "type": "number"
+       },
+       "continuity_ratio_col": {
+        "type": "number"
+       },
+       "continuity_ratio_global": {
+        "type": "number"
+       },
+       "clip_frac": {
+        "type": "number"
+       },
+       "s_cfd_mean": {
+        "type": "number"
+       },
+       "s_cfd_p95": {
+        "type": "number"
+       },
+       "accel_area_frac": {
+        "type": "number"
+       },
+       "decel_area_frac": {
+        "type": "number"
+       },
+       "valid": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "fit": {
+     "type": "object",
+     "description": "s_cfd_mean·(1−λ) = c0 + c1·λ 최소제곱. 이상적으로 c0=1, c1=0. c1 이 크게 음수면 λ 가 커질수록 2D 장이 연속방정식을 점점 더 위반한다는 뜻.",
+     "properties": {
+      "model": {
+       "type": "string"
+      },
+      "c0": {
+       "type": "number"
+      },
+      "c1": {
+       "type": "number"
+      },
+      "r2": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "interpretation": {
+       "type": "string"
+      }
+     }
+    },
+    "thresholds": {
+     "type": "object",
+     "description": "2D 기준장 유효범위. λ ≲ lambda_caution 완전유효, lambda_caution ~ lambda_invalid 부분유효(감속 구조는 해석 가능), > lambda_invalid 무효.",
+     "properties": {
+      "lambda_caution": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "상한포화율이 0.10 에 도달하는 λ (선형보간). 이 위로는 부분유효."
+      },
+      "lambda_invalid": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "continuity_ratio_col 이 0.90 아래로 떨어지는 λ. 이 위로는 무효."
+      },
+      "lambda_saturation": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "lambda_caution 의 하위호환 별칭"
+      },
+      "lambda_continuity": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "lambda_invalid 의 하위호환 별칭"
+      },
+      "lambda_theory_smax": {
+       "type": "number",
+       "description": "1 − 1/S_max. 이론선 1/(1−λ) 가 출력 상한에 닿는 λ (원리적 한계)."
+      },
+      "lambda_critical": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "채택 임계 = lambda_invalid"
+      },
+      "rule": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "categoricalSet": {
+   "type": "object",
+   "description": "run_validation.py cat_metrics() 와 동일. 4등급 경계 [0.7, 1.1, 1.5].",
+   "properties": {
+    "accuracy": {
+     "type": "number"
+    },
+    "kappa": {
+     "type": "number"
+    },
+    "windy_f1": {
+     "type": "number",
+     "description": "S>1.3 강풍역 식별 F1"
+    },
+    "calm_f1": {
+     "type": "number",
+     "description": "S<0.7 정온역 식별 F1"
+    }
+   }
+  },
+  "metricsFile": {
+   "type": "object",
+   "description": "dataset/out/cfd_pairs_metrics.json",
+   "required": [
+    "generated_at",
+    "config",
+    "cases"
+   ],
+   "properties": {
+    "generated_at": {
+     "type": "string"
+    },
+    "metric_definition_source": {
+     "type": "string",
+     "enum": [
+      "run_validation",
+      "local-copy"
+     ]
+    },
+    "config": {
+     "type": "object",
+     "description": "실행 인자 + CFD 설정(nu, n_steps, clip) + 진단모델 파라미터 DM.P 스냅샷"
+    },
+    "csv": {
+     "type": "object",
+     "properties": {
+      "path": {
+       "type": "string"
+      },
+      "rows": {
+       "type": "integer"
+      },
+      "columns": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "npz": {
+     "type": "string"
+    },
+    "cases": {
+     "type": "object",
+     "description": "키 = '<case_id>|h<slice>|d<wind>'",
+     "additionalProperties": {
+      "allOf": [
+       {
+        "$ref": "#/$defs/metricSet"
+       }
+      ],
+      "type": "object",
+      "properties": {
+       "case_id": {
+        "type": "string"
+       },
+       "case_label": {
+        "type": "string"
+       },
+       "site": {
+        "type": "string"
+       },
+       "slice_h_m": {
+        "type": "number"
+       },
+       "wind_dir_deg": {
+        "type": "number"
+       },
+       "dx_m": {
+        "type": "number"
+       },
+       "grid": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        },
+        "minItems": 2,
+        "maxItems": 2
+       },
+       "rows": {
+        "type": "integer"
+       },
+       "cfd_steps": {
+        "type": "integer"
+       },
+       "n_buildings": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "span_m": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "raster": {
+        "type": "string",
+        "enum": [
+         "bbox",
+         "poly",
+         "analytic"
+        ]
+       },
+       "src": {
+        "type": "string"
+       },
+       "lambda_p_mean": {
+        "type": "number"
+       },
+       "lambda_f_mean": {
+        "type": "number"
+       },
+       "open_cell_fraction": {
+        "type": "number"
+       },
+       "t_diag_s": {
+        "type": "number"
+       },
+       "t_cfd_s": {
+        "type": "number"
+       },
+       "categorical": {
+        "$ref": "#/$defs/categoricalSet"
+       },
+       "zone": {
+        "type": "object",
+        "description": "구역평균(block_m) 후 metricSet"
+       },
+       "diag_only": {
+        "type": "object",
+        "description": "--skip-cfd 시 진단모델 분포 요약"
+       },
+       "mean_roof_height_m": {
+        "type": "number",
+        "description": "블록 내 건물셀(H>0.5 m) 평균 옥상고. 저층/고층 도시 구분 지표."
+       },
+       "max_roof_height_m": {
+        "type": "number",
+        "description": "격자 최대 옥상고 m"
+       },
+       "solid_cells": {
+        "type": "integer",
+        "description": "슬라이스보다 높은(=불투과) 셀 수. 0 이면 퇴화 조합."
+       },
+       "degenerate": {
+        "type": "boolean",
+        "description": "true = 슬라이스 위로 건물이 없어 CFD 풍속장이 균일(σ≈0). 상관계수 정의 불가이므로 pooled/재현대조/H1 근거에서 제외된다."
+       },
+       "degenerate_reason": {
+        "type": "string"
+       },
+       "term_budget": {
+        "type": "object",
+        "description": "진단모델 S = 1 + a_ch·Conf − a_wk·Shel − a_st·Stag + a_rf·Roof 의 개방셀 평균 항별 기여(부호 포함, 풍속비 단위). 형상별 성패 원인 분해용.",
+        "properties": {
+         "channel": {
+          "type": "number",
+          "description": "협착 가속 기여 +a_ch·mean(Conf)"
+         },
+         "shelter": {
+          "type": "number",
+          "description": "후류 감속 기여 −a_wk·mean(Shel)"
+         },
+         "stagnation": {
+          "type": "number",
+          "description": "풍상 정체 감속 기여 −a_st·mean(Stag)"
+         },
+         "roof": {
+          "type": "number",
+          "description": "옥상 가속 기여 +a_rf·mean(Roof)"
+         },
+         "shelter_raw_mean": {
+          "type": "number",
+          "description": "정규화 전 Shelter 평균(0~1). min(1,Δh/h0) 때문에 저층도시에서 0 에 수렴한다."
+         },
+         "shelter_active_frac": {
+          "type": "number",
+          "description": "Shelter>0.01 인 셀 비율. 발동은 하지만 크기가 작은 상황을 식별한다."
+         },
+         "conf_raw_mean": {
+          "type": "number",
+          "description": "정규화 전 Conf 평균(0~2)"
+         }
+        }
+       },
+       "aux": {
+        "$ref": "#/$defs/auxMetricSet"
+       },
+       "reference_validity": {
+        "$ref": "#/$defs/referenceValidity"
+       },
+       "reference_quality": {
+        "type": "object",
+        "description": "(구) 기준값 신뢰도 요약. 신규 reference_validity 가 상위호환이며 연속방정식 판정을 포함한다. 하위호환을 위해 유지. 2D 수평슬라이스는 연직 탈출로가 없어 밀집 평면에서 유량이 좁은 틈으로 몰려 상한 S_max 에 포화한다. cfd_clip_frac 이 크면 기준값 자체의 변별력이 없으므로 상관계수 저하를 진단모델 탓으로만 돌릴 수 없다.",
+        "properties": {
+         "cfd_clip_frac": {
+          "type": "number",
+          "description": "CFD 풍속비가 상한(2.2)에 포화한 개방셀 비율"
+         },
+         "cfd_mean": {
+          "type": "number",
+          "description": "CFD 개방셀 평균 풍속비"
+         },
+         "cfd_p95": {
+          "type": "number",
+          "description": "CFD 95 백분위 풍속비"
+         },
+         "cfd_decel_frac": {
+          "type": "number",
+          "description": "CFD 감속셀(<0.92) 비율"
+         },
+         "diag_mean": {
+          "type": "number",
+          "description": "진단모델 개방셀 평균 풍속비"
+         },
+         "diag_decel_frac": {
+          "type": "number",
+          "description": "진단모델 감속셀(<0.92) 비율. cfd_decel_frac 대비 극히 작으면 모델이 한쪽(가속) 편향 예측기라는 뜻이며, 이때 dir_agree 는 기저율 때문에 부풀려진다."
+         },
+         "note": {
+          "type": "string"
+         }
+        }
+       },
+       "h0_sensitivity": {
+        "type": "array",
+        "description": "후류 정규화높이 h0 민감도(실도시 케이스, slice 2 m·270° 한정). Shelter ∝ min(1,Δh/h0) 이므로 기본 h0=110 m 는 저층도시에서 후류항을 소멸시킨다. h0 를 낮춰 wake_recall 이 회복되는지로 인과를 확인한다. diagnostic_model.py 는 수정하지 않고 파라미터 사본만 사용.",
+        "items": {
+         "type": "object",
+         "properties": {
+          "h0": {
+           "type": "number",
+           "description": "후류 정규화높이 m"
+          },
+          "pearson": {
+           "type": "number",
+           "description": ""
+          },
+          "rmse": {
+           "type": "number",
+           "description": ""
+          },
+          "mae": {
+           "type": "number",
+           "description": ""
+          },
+          "bias": {
+           "type": "number",
+           "description": ""
+          },
+          "hit": {
+           "type": "number",
+           "description": ""
+          },
+          "fac2": {
+           "type": "number",
+           "description": ""
+          },
+          "dir_agree": {
+           "type": "number",
+           "description": ""
+          },
+          "wake_recall": {
+           "type": "number",
+           "description": "h0 를 낮출 때 이 값이 회복되면 후류항 소멸 가설이 입증된다."
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "pooled": {
+     "type": "object",
+     "description": "슬라이스별 및 전체(all) 통합 지표",
+     "additionalProperties": {
+      "$ref": "#/$defs/metricSet"
+     },
+     "properties": {
+      "_excluded_degenerate": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "pooled 집계에서 제외된 퇴화 조합 태그 목록"
+      },
+      "paper_baseline_5cases": {
+       "type": "object",
+       "description": "논문 표1 대조용 pooled: 기존 5형상(single/aligned/staggered/canyon/gangnam), slice 2 m, 270° 만. research/validation/results.json 의 pooled_baseline 과 동일 구성이어야 한다."
+      }
+     }
+    },
+    "reference_check": {
+     "type": "object",
+     "description": "research/validation/results.json 의 baseline 과 대조. 각 지표에 this_run/results_json/delta. _comparable=false 면 실행조건(quick/raster/span)이 달라 수치 일치를 기대할 수 없음.",
+     "properties": {
+      "_comparable": {
+       "type": "boolean"
+      },
+      "_note": {
+       "type": "string"
+      }
+     }
+    },
+    "raster_sensitivity": {
+     "type": "object",
+     "description": "이상신호 ② 규명. 키 = case_id (gangnam / bronx). --no-raster-sweep 또는 --skip-cfd 시 빈 객체.",
+     "additionalProperties": {
+      "$ref": "#/$defs/rasterSensitivity"
+     }
+    },
+    "blockage_law": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/blockageLaw"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "2D 기준장 유효범위(막힘률 λ 임계). --no-blockage-sweep 또는 --skip-cfd 시 null."
+    },
+    "skipped": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "case_id": {
+        "type": "string"
+       },
+       "site": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string"
+       },
+       "expected": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "cityStats": {
+   "type": "object",
+   "description": "도시 1곳의 형태 통계. 건물 통계는 buildings.json 전체, 형태계수/진단특성은 중심 블록 라스터 기준.",
+   "properties": {
+    "site": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    },
+    "src": {
+     "type": "string"
+    },
+    "building_count": {
+     "type": "integer"
+    },
+    "height_m": {
+     "type": "object",
+     "description": "mean/std/max/area_weighted_mean/p5..p99 (m)"
+    },
+    "footprint_area_m2": {
+     "type": "object",
+     "description": "mean/median/total (m²), shoelace"
+    },
+    "tall_share": {
+     "type": "object",
+     "description": "20/50/100 m 초과 건물 비율"
+    },
+    "year_built": {
+     "type": "object",
+     "description": "NYC 등 yearBuilt 필드가 있을 때만"
+    },
+    "block": {
+     "type": "object",
+     "description": "분석 블록 정보(span_m, dx_m, n_buildings, raster)"
+    },
+    "lambda_p": {
+     "type": "object",
+     "description": "국지 평면적률 분포(mean/p10..p90)"
+    },
+    "lambda_f": {
+     "type": "object",
+     "description": "국지 전면적률 분포(mean/p10..p90)"
+    },
+    "plan_area_density": {
+     "type": "number",
+     "description": "블록 전체 건물점유 셀 비율. **래스터 의존값** — raster='bbox' 에서는 참값의 약 2배로 부풀려진다. 반드시 lambda_p_truth 와 나란히 읽을 것."
+    },
+    "lambda_p_truth": {
+     "$ref": "#/$defs/lambdaPTruth"
+    },
+    "lambda_p_raster_inflation": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "plan_area_density / lambda_p_truth.lambda_p_true. bbox 에서 약 1.8~2.1, poly 에서 약 1.0."
+    },
+    "mean_roof_height_m": {
+     "type": "number"
+    },
+    "diagnostic": {
+     "type": "object",
+     "description": "진단모델(2 m 슬라이스, 사방위)의 도시별 반응. accel(S>1.1)/decel(S<0.9)/calm(S<0.7)/windy(S>1.3) 면적비 + 풍향별 상세(per_wind).",
+     "properties": {
+      "per_wind": {
+       "type": "array",
+       "items": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "morphology_index": {
+     "type": "object",
+     "description": "유동체계 분류. regime 은 **래스터 독립 참값 lambda_p_true** 로 판정한다(bbox 라스터의 λp 는 과대추정 탓에 무엇이든 skimming 으로 찍어버린다). regime_from_raster 는 참고용.",
+     "properties": {
+      "lambda_p_mean": {
+       "type": "number"
+      },
+      "lambda_f_mean": {
+       "type": "number"
+      },
+      "lambda_p_true": {
+       "type": "number"
+      },
+      "regime_basis": {
+       "type": "string"
+      },
+      "aspect_hw": {
+       "type": "number"
+      },
+      "regime": {
+       "type": "string",
+       "enum": [
+        "isolated-roughness(성김)",
+        "wake-interference(중간)",
+        "skimming(밀집·와류지배)"
+       ]
+      },
+      "regime_from_raster": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "morphologyFile": {
+   "type": "object",
+   "description": "dataset/out/city_morphology_comparison.json — 강남 vs 브롱크스 형태 대비 및 가설 H1 근거표",
+   "properties": {
+    "generated_at": {
+     "type": "string"
+    },
+    "config": {
+     "type": "object"
+    },
+    "cities": {
+     "type": "object",
+     "description": "키 = site_id (seoul_gangnam / nyc_bronx)",
+     "additionalProperties": {
+      "$ref": "#/$defs/cityStats"
+     }
+    },
+    "contrast": {
+     "type": "object",
+     "description": "두 도시가 모두 있을 때만. 키 = 점표기 경로, 값 = {seoul_gangnam, nyc_bronx, ratio(=뉴욕/서울)}"
+    },
+    "h1_evidence": {
+     "type": "object",
+     "description": "가설 H1(협곡·고립형은 셀단위 정확, 밀집형은 셀단위 정확도 낮으나 방향은 유지) 근거표",
+     "properties": {
+      "rows": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "case_id": {
+          "type": "string"
+         },
+         "label": {
+          "type": "string"
+         },
+         "morphology_type": {
+          "type": "string"
+         },
+         "lambda_p_mean": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "lambda_f_mean": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "pearson": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "hit": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "fac2": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "dir_agree": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "wake_recall": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "source": {
+          "type": "string",
+          "enum": [
+           "this_run",
+           "results.json"
+          ]
+         }
+        }
+       }
+      },
+      "verdict": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "description": "협곡·고립형 평균 r vs 밀집형 평균 r 비교와 supported 판정"
+      },
+      "cities": {
+       "type": "object",
+       "description": "도시별 요약(λp, regime, 정온/가속 면적비)"
+      }
+     }
+    },
+    "skipped": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,205 @@
+# LICENSE-DATA — city3DMap 데이터 산출물 라이선스
+
+**적용 대상** 이 저장소가 재배포하는 **데이터 파일**(`web/data/**`, `dataset/out/**`).
+소스 코드(`*.py`, `web/*.js`)의 라이선스는 별도이며 이 문서의 대상이 아니다.
+
+**작성일** 2026-08-08 (원문 조건 확인일). 재배포 시점에 조건이 바뀌었을 수 있으므로
+아래 §5 의 URL 을 다시 확인할 것.
+
+---
+
+## 0. 3줄 요약
+
+1. **서울 강남 관련 산출물은 OpenStreetMap 파생 데이터베이스(Derivative Database)이므로
+   ODbL 1.0 으로만 배포할 수 있다.** CC BY 4.0 으로 재라이선스할 수 없다.
+2. 뉴욕 브롱크스 전용 산출물과 대기질·기상 시계열에는 OSM 콘텐츠가 없다 →
+   **CC BY 4.0** 으로 배포하며, 원천별 출처표시 의무가 상위에 적용된다.
+3. **`web/data/*/satellite.jpg` 는 어떤 라이선스로도 재배포할 수 없다.**
+   공개 패키지에서 물리적으로 제외한다(`make_appendix.sh` 가 자동 제외한다).
+
+---
+
+## 1. 파일별 적용 라이선스 (정본 표)
+
+| 파일 | OSM 콘텐츠 포함? | **배포 라이선스** | 필수 표기 |
+|---|---|---|---|
+| `web/data/seoul_gangnam/buildings.json` | ✅ 전부 | **ODbL 1.0** | OSM + ODbL |
+| `web/data/buildings.json` (레거시 루트 = 강남 사본) | ✅ 전부 | **ODbL 1.0** | OSM + ODbL |
+| `dataset/out/seoul_gangnam_buildings.csv` | ✅ 전부 | **ODbL 1.0** | OSM + ODbL + USGS |
+| `dataset/out/seoul_gangnam_morphology.csv` | ✅ 전부 | **ODbL 1.0** | OSM + ODbL + USGS + 서울열린데이터광장 |
+| `dataset/out/seoul_gangnam_morphology.columns.json` | 파생 통계 | **ODbL 1.0** | 위와 동일 |
+| `dataset/out/cfd_pairs.csv` | ✅ 일부(`case_id='gangnam'` 22,707행) | **ODbL 1.0** (파일 전체) | OSM + ODbL + NYC |
+| `dataset/out/cfd_pairs_fields.npz` | ✅ 일부(gangnam 라스터) | **ODbL 1.0** (파일 전체) | 위와 동일 |
+| `dataset/out/city_morphology_comparison.json` | ✅ 일부 | **ODbL 1.0** (파일 전체) | 위와 동일 |
+| `web/data/seoul_gangnam/districts.json` | ❌ | **CC BY 4.0** | 서울열린데이터광장 + seoul-maps(Apache 2.0) |
+| `web/data/nyc_bronx/buildings.json` | ❌ | **CC BY 4.0** | NYC Open Data + USGS |
+| `dataset/out/nyc_bronx_buildings.csv` | ❌ | **CC BY 4.0** | NYC Open Data + USGS |
+| `dataset/out/nyc_bronx_morphology.csv` | ❌ | **CC BY 4.0** | NYC Open Data + USGS + NYCCAS |
+| `dataset/out/nyc_bronx_morphology.columns.json` | ❌ | **CC BY 4.0** | 위와 동일 |
+| `web/data/nyc_bronx/districts.json` | ❌ | **CC BY 4.0** | NYC Open Data (NYCCAS) |
+| `dataset/out/timeseries/seoul_gangnam.csv` | ❌ | **CC BY 4.0** | 서울열린데이터광장 |
+| `dataset/out/timeseries/nyc_bronx.csv` | ❌ | **CC BY 4.0** | NYCCAS + NOAA/NWS |
+| `dataset/out/timeseries/raw/*.json` | ❌ | 각 원천 조건 그대로 (원본 응답 무가공 보존) | 파일명의 태그가 원천을 가리킨다 |
+| `web/data/*/terrain.json` | ❌ | **CC BY 4.0** | USGS (§5.5 문구 필수) |
+| `dataset/out/summary_*.md`, `dataset/schema/*.json` | 서술·스키마 | **CC BY 4.0** | — |
+| **`web/data/satellite.jpg`**, **`web/data/*/satellite.jpg`** (3개) | — | **❌ 재배포 불가 (§4)** | 배포물에 넣지 말 것 |
+
+> **혼합 파일 규칙** — `cfd_pairs.csv` 처럼 강남·브롱크스가 한 파일에 섞인 산출물은
+> **파일 전체가 ODbL 1.0** 이 된다. ODbL 은 파생 DB 단위로 share-alike 를 요구하므로
+> "이 행만 CC BY" 같은 분할은 성립하지 않는다. 브롱크스분만 CC BY 로 배포하고 싶다면
+> `case_id`/`site` 로 **분리한 파일**을 따로 만들어야 한다.
+> 실제로 `nyc_bronx_*.csv` 는 처음부터 사이트별로 분리 생성되므로 CC BY 4.0 이 가능하다.
+
+---
+
+## 2. 서울 산출물이 ODbL 인 이유 (가장 중요)
+
+`seoul_gangnam_buildings.csv` 와 `seoul_gangnam_morphology.csv` 는
+OpenStreetMap 의 건물 footprint·높이·용도 태그를 **추출해 새로운 데이터베이스 구조로
+재구성**한 것이다. ODbL 1.0 의 정의상 이는 **Produced Work 가 아니라 Derivative Database** 다.
+(ODbL 은 "이미지·텍스트·영상 등 DB 가 아닌 별도의 창작 결과물"만 Produced Work 로 본다.
+CSV 테이블은 DB 다.)
+
+따라서 이 파일들을 공개하는 순간 다음 세 의무가 발생한다.
+
+1. **Share-Alike** — "Any Derivative Database that You Publicly Use must be only under the terms
+   of: This License; a later version of this License similar in spirit; or a compatible license."
+   → **CC BY 4.0 은 ODbL 호환 라이선스가 아니다.** 서울 산출물에 CC BY 4.0 을 붙이는 것은 위반이다.
+2. **Attribution** — 라이선스 사본을 함께 제공하고 저작권·데이터베이스권 고지를 유지한다.
+3. **Keep-Open** — 수령자에게 **완전한 파생 DB 전체** 또는 **변경 내역 전부를 담은 파일**을
+   무상(또는 합리적 비용)으로 접근 가능하게 제공한다.
+   → 본 저장소는 파생 DB 전체(`dataset/out/seoul_gangnam_*.csv`)와 변환 코드
+   (`fetch_data.py`, `dataset/build_morphology.py`)를 함께 배포함으로써 이 조건을 만족시킨다.
+
+**필수 표기 (ODbL 권장 문구 형식)**
+
+```
+Contains information from OpenStreetMap, which is made available here under the
+Open Database License (ODbL).
+  OpenStreetMap: https://www.openstreetmap.org/copyright
+  ODbL 1.0:      https://opendatacommons.org/licenses/odbl/1-0/
+```
+
+한국어 병기 예: `© OpenStreetMap contributors, ODbL 1.0`
+
+**논문 그림·표는 다르다.** 데이터로 그린 그림(figure)이나 본문 서술은 Produced Work 이므로
+share-alike 가 적용되지 않고, 출처표시만 하면 된다. **CSV/JSON 파일 자체를 배포할 때만**
+ODbL 이 걸린다. 즉 `paper/논문.md` 는 ODbL 대상이 아니고 `dataset/out/*.csv` 는 대상이다.
+
+---
+
+## 3. 원천별 조건 (2026-08-08 확인)
+
+| # | 원천 | 사용 데이터 | 조건 | 재배포 |
+|---|---|---|---|---|
+| 3.1 | **OpenStreetMap** (Overpass API) | 강남 건물 footprint·`height`·`building:levels`·용도 태그 | **ODbL 1.0** — 출처표시 + **share-alike** + keep-open | ✅ ODbL 로만 |
+| 3.2 | **NYC Open Data** (`data.cityofnewyork.us`) | Building Footprints `5zhs-2jue`, Community Districts `5crt-au7u`, NYCCAS `c3uy-2p5r` | 별도 라이선스·이용료 없음. 단 시(DoITT)는 재게시자에게 **"the source, version, and modifications made to a public data set"** 을 명시할 것을 요구할 수 있다. **"AS IS"** 무보증 | ✅ 출처·리소스ID·수집일·수정내역 명시 |
+| 3.3 | **서울 열린데이터광장** OA-1200 (실시간 자치구별 대기환경 현황) | 25개 자치구 대기질 | **공공누리 제1유형(출처표시)** — 상업적 이용 **가능**, 변형·2차저작물 작성 **가능**. 온라인 이용 시 **출처 웹사이트 하이퍼링크 제공 의무**. 공공기관의 후원·특수관계로 오인시키는 표시 금지 | ✅ |
+| 3.4 | **southkorea/seoul-maps** (GitHub) | 서울 25개 자치구 경계 폴리곤 | **Apache License 2.0** — 재배포 시 라이선스 사본·고지 유지, 변경 파일 표시. (⚠ 기존 문서가 "OSM 과 동일 계열"이라 적었던 것은 **오기**다) | ✅ |
+| 3.5 | **AWS Terrain Tiles** (`elevation-tiles-prod`, Terrarium) | 지형 DEM → `terrain.json`, 건물 `base_elev_m` | 원천 USGS **3DEP/SRTM/GMTED2010 = 퍼블릭 도메인**이나, Tilezen 문서상 **재배포·재판매·발표·출판 시 attribution 필수** | ✅ 출처표시 조건 |
+| 3.6 | **NOAA / NWS** (`api.weather.gov`) | KLGA 실황 기상 | **퍼블릭 도메인** — "may be used without charge for any lawful purpose". 단 ⓐ 소유권 주장 금지 ⓑ NWS 승인 암시 금지 ⓒ 변형본을 공식 자료로 제시 금지. 17 U.S.C. §403 에 따라 NWS 자료가 저작권 대상이 아님을 고지 | ✅ 제약 사실상 없음 |
+| 3.7 | **Esri World Imagery** (`server.arcgisonline.com`) | 위성 텍스처 `satellite.jpg` | Esri Web Site and Service Terms of Use: 서비스는 **"solely for your own internal purposes, or for your own noncommercial external purposes"** 다운로드·열람·복사·인쇄만 허용되며, **"may not be reproduced or transmitted for commercial purposes"**. 오프라인 내보내기는 별도 **World Imagery (for Export)** 레이어의 용도이고, 내보낸 타일도 ArcGIS 생태계 내 사용을 전제한다 | ❌ **불가** (§4) |
+| 3.8 | **AirNow** (선택 경로, 키 필요) | 실시간 AQI | US EPA. 출처표기 및 데이터 변조 금지 | ⚠ 약관 확인 후 |
+| 3.9 | **OpenAQ v3** (선택 경로, 키 필요) | 실시간 관측 | 집계는 CC BY 계열이나 **관측소별 원 출처 라이선스를 따른다** | ⚠ 관측소별 확인 |
+
+> 3.8 · 3.9 는 **기본 실행 경로에 포함되지 않는다**(API 키가 있을 때만 작동).
+> 키 없이 생성한 본 저장소의 산출물에는 두 출처의 데이터가 들어 있지 않다.
+
+---
+
+## 4. Esri 위성 타일 — 재배포 금지 (실행 규칙)
+
+Esri World Imagery 타일을 합성한 아래 **3개 파일**은 **어떤 공개 패키지에도 포함하지 않는다.**
+
+| 경로 | 크기 |
+|---|---:|
+| `web/data/seoul_gangnam/satellite.jpg` | 1,750,206 B |
+| `web/data/nyc_bronx/satellite.jpg` | 1,733,855 B |
+| `web/data/satellite.jpg` (레거시 루트 사본 — 놓치기 쉽다) | 1,750,206 B |
+
+- ⚠ **이 저장소는 git 저장소가 아니다.** 따라서 `.gitignore` 로는 아무것도 막을 수 없다.
+  배포 패키지를 만드는 **스크립트 단계에서 물리적으로 제외**하는 것이 유일한 통제 수단이다.
+- 부록 패키지는 반드시 저장소 최상위의 **`./make_appendix.sh`** 로 생성한다.
+  이 스크립트는 `satellite.jpg` 를 제외하고 zip 을 만든 뒤,
+  **결과 zip 안에 `satellite.jpg` 가 없음을 스스로 검증**하고 있으면 종료코드 1 로 실패한다.
+- 이용자는 `fetch_data.py` 를 각자 실행해 타일을 직접 내려받는다.
+  위성 텍스처가 없어도 앱은 동작하며(지형 메쉬가 단색으로 표시된다),
+  건물 재수집을 건너뛰려면 `--skip-buildings` 를 함께 준다.
+- 논문·발표자료에 **스크린샷**으로 넣는 것은 Produced Work 에 해당하며,
+  `Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community` 를
+  명기하는 조건에서 비상업적 학술 이용 범위로 본다. **타일 파일 자체의 배포와는 다른 문제다.**
+
+---
+
+## 5. 배포물에 반드시 포함할 출처표시 블록
+
+배포 패키지 최상위(`ATTRIBUTION.txt` 또는 README 하단)에 아래를 그대로 넣는다.
+
+```
+city3DMap dataset — attribution
+
+[Seoul / Gangnam buildings]
+Contains information from OpenStreetMap, which is made available here under the
+Open Database License (ODbL) 1.0.  https://opendatacommons.org/licenses/odbl/1-0/
+© OpenStreetMap contributors.
+
+[Seoul / air quality]
+출처: 서울열린데이터광장 (https://data.seoul.go.kr) — 실시간 자치구별 대기환경 현황(OA-1200),
+공공누리 제1유형(출처표시).
+
+[Seoul / district boundaries]
+southkorea/seoul-maps (https://github.com/southkorea/seoul-maps), Apache License 2.0.
+
+[New York City]
+Source: NYC Open Data (https://data.cityofnewyork.us).
+  Building Footprints (5zhs-2jue), Community Districts (5crt-au7u),
+  NYCCAS Air Quality (c3uy-2p5r). Accessed 2026-08-07.
+  Modifications: 반경 1.3 km 공간 필터, 피트→미터(×0.3048) 변환, 로컬 평면좌표 투영,
+  외곽링만 추출, height_roof ≤ 0.5 m 인 29동에 9.9 m 대체값 적용.
+  Provided "AS IS"; the City makes no warranty as to completeness or accuracy.
+
+[Terrain]
+United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data
+courtesy of the U.S. Geological Survey.
+
+[Weather]
+Data: NOAA / National Weather Service (api.weather.gov, station KLGA).
+NWS material is not subject to copyright protection (17 U.S.C. §403).
+
+[Satellite imagery]
+NOT INCLUDED in this package. Esri World Imagery tiles are not redistributable.
+Run fetch_data.py to obtain them locally.
+Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community.
+```
+
+---
+
+## 6. 확인한 원문 URL
+
+| 항목 | URL |
+|---|---|
+| ODbL 1.0 전문 | https://opendatacommons.org/licenses/odbl/1-0/ |
+| OSM 저작권 안내 | https://www.openstreetmap.org/copyright |
+| NYC Open Data 개요·이용조건 | https://opendata.cityofnewyork.us/overview/ |
+| NYC Open Data 기술표준(재게시 요건·무보증) | https://cityofnewyork.github.io/opendatatsm/publicpolicies.html |
+| 서울 열린데이터광장 OA-1200 | https://data.seoul.go.kr/dataList/OA-1200/S/1/datasetView.do |
+| 공공누리 이용조건 | https://www.kogl.or.kr/info/license.do |
+| southkorea/seoul-maps | https://github.com/southkorea/seoul-maps |
+| AWS Terrain Tiles 레지스트리 | https://registry.opendata.aws/terrain-tiles/ |
+| Terrain Tiles attribution 문구 | https://github.com/tilezen/joerd/blob/master/docs/attribution.md |
+| NWS 면책·저작권 고지 | https://www.weather.gov/disclaimer |
+| Esri Web Site and Service Terms of Use | https://www.esri.com/en-us/legal/terms/web-site-service |
+| CC BY 4.0 전문 | https://creativecommons.org/licenses/by/4.0/legalcode |
+
+---
+
+## 7. 이 데이터셋의 품질 고지 (라이선스와 별개의 필수 고지)
+
+라이선스 준수와 별개로, 재배포자는 아래 사실을 함께 전달해야 한다.
+상세는 `dataset/README.md` §8 및 `<site>_morphology.columns.json` 의 `caveats` 참조.
+
+- **`seoul_gangnam_buildings.csv` 의 height_m 73.51%(3,361/4,572행)는 실측이 아니라
+  9.90 m 상수 대체값이다.** 반면 `nyc_bronx_buildings.csv` 는 99.69%(9,210/9,239행)가
+  NYC `height_roof` 기반 **사진측량 실측**이다(LiDAR 아님).
+- 진단모델 파생 지표(`ventilation_index` 등)는 `h0=110 m` 정규화로 **저층 도시에 편향**돼 있다.
+- 이 고지를 제거하고 재배포하지 말 것.

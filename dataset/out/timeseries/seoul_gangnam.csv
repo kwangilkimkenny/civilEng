@@ -1,0 +1,11 @@
+ts_utc,ts_local,site,unit_id,unit_name,measure,source,pm25,pm10,o3,no2,so2,co,aqi,grade_order,wind_dir_deg,wind_speed_ms,temp_c,humidity_pct,pressure_hpa
+2026-08-07T10:00:00Z,2026-08-07T19:00:00+0900,seoul_gangnam,111123,종로구,realtime,seoul_openapi_sample,23.0,29.0,57.0,8.0,2.0,0.4,77,1,,,,,
+2026-08-07T10:00:00Z,2026-08-07T19:00:00+0900,seoul_gangnam,111121,중구,realtime,seoul_openapi_sample,20.0,28.0,61.0,7.0,3.0,0.3,71,1,,,,,
+2026-08-07T10:00:00Z,2026-08-07T19:00:00+0900,seoul_gangnam,111131,용산구,realtime,seoul_openapi_sample,26.0,,61.0,9.0,2.0,0.3,82,1,,,,,
+2026-08-07T10:00:00Z,2026-08-07T19:00:00+0900,seoul_gangnam,111142,성동구,realtime,seoul_openapi_sample,26.0,31.0,58.0,17.0,3.0,0.3,82,1,,,,,
+2026-08-07T10:00:00Z,2026-08-07T19:00:00+0900,seoul_gangnam,111141,광진구,realtime,seoul_openapi_sample,25.0,34.0,67.0,8.0,2.0,0.3,90,1,,,,,
+2026-08-07T11:00:00Z,2026-08-07T20:00:00+0900,seoul_gangnam,111123,종로구,realtime,seoul_openapi_sample,27.0,27.0,51.0,8.0,2.0,0.4,84,1,,,,,
+2026-08-07T11:00:00Z,2026-08-07T20:00:00+0900,seoul_gangnam,111121,중구,realtime,seoul_openapi_sample,27.0,32.0,53.0,8.0,2.0,0.3,84,1,,,,,
+2026-08-07T11:00:00Z,2026-08-07T20:00:00+0900,seoul_gangnam,111131,용산구,realtime,seoul_openapi_sample,30.0,31.0,55.0,8.0,2.0,0.3,90,1,,,,,
+2026-08-07T11:00:00Z,2026-08-07T20:00:00+0900,seoul_gangnam,111142,성동구,realtime,seoul_openapi_sample,17.0,32.0,55.0,8.0,3.0,0.3,66,1,,,,,
+2026-08-07T11:00:00Z,2026-08-07T20:00:00+0900,seoul_gangnam,111141,광진구,realtime,seoul_openapi_sample,29.0,36.0,55.0,7.0,2.0,0.3,88,1,,,,,

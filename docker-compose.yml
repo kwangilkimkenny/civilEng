@@ -1,0 +1,26 @@
+# 서울 3D 지도 — 도커 실행 정의
+#
+#   웹앱 실행(가장 흔함):   docker compose up --build
+#     → 브라우저에서 http://localhost:8050 접속
+#
+#   데이터 새로 받기(선택): docker compose run --rm fetch
+#     → web/data/ 를 재생성(인터넷 필요, Overpass 미러 자동 재시도)
+services:
+  web:
+    build: .
+    image: city3dmap:latest
+    ports:
+      - "8050:8050"
+    environment:
+      - PORT=8050
+    restart: unless-stopped
+
+  # 데이터 재생성 전용(평소엔 실행 안 함). 결과는 호스트 web/data/ 로 저장.
+  fetch:
+    build: .
+    image: city3dmap:latest
+    command: ["python", "fetch_data.py"]
+    volumes:
+      - ./web/data:/app/web/data
+    profiles:
+      - tools

@@ -1,0 +1,124 @@
+[
+  {
+    "id": "seoul_gangnam",
+    "label": "서울 강남역",
+    "labelEn": "Gangnam, Seoul",
+    "flag": "KR",
+    "center": {
+      "lat": 37.4979,
+      "lon": 127.0276
+    },
+    "radius_m": 1300,
+    "airLabel": "서울 25개 자치구",
+    "airUnitName": "자치구",
+    "airMeasure": "realtime",
+    "buildingTitle": "강남역 3D 지형도",
+    "landmarks": [
+      {
+        "name": "강남역",
+        "nameEn": "Gangnam Stn.",
+        "lat": 37.4979,
+        "lon": 127.0276,
+        "distM": 0
+      },
+      {
+        "name": "강남파이낸스센터",
+        "nameEn": "Gangnam Finance Center",
+        "lat": 37.5005,
+        "lon": 127.0269,
+        "distM": 294
+      },
+      {
+        "name": "삼성타운",
+        "nameEn": "Samsung Town",
+        "lat": 37.4954,
+        "lon": 127.0332,
+        "distM": 567
+      },
+      {
+        "name": "역삼역",
+        "nameEn": "Yeoksam Stn.",
+        "lat": 37.5006,
+        "lon": 127.0365,
+        "distM": 841
+      },
+      {
+        "name": "신논현역",
+        "nameEn": "Sinnonhyeon Stn.",
+        "lat": 37.5045,
+        "lon": 127.025,
+        "distM": 765
+      },
+      {
+        "name": "교보타워사거리",
+        "nameEn": "Kyobo Tower Jct.",
+        "lat": 37.5041,
+        "lon": 127.0243,
+        "distM": 745
+      }
+    ],
+    "windSource": null
+  },
+  {
+    "id": "nyc_bronx",
+    "label": "뉴욕 브롱크스",
+    "labelEn": "The Bronx, NYC",
+    "flag": "US",
+    "center": {
+      "lat": 40.8447819,
+      "lon": -73.8648268
+    },
+    "radius_m": 1300,
+    "airLabel": "브롱크스 12개 커뮤니티 디스트릭트",
+    "airUnitName": "커뮤니티 디스트릭트",
+    "airMeasure": "annual_mean",
+    "buildingTitle": "브롱크스 3D 지형도",
+    "landmarks": [
+      {
+        "name": "밴 네스트",
+        "nameEn": "Van Nest",
+        "lat": 40.843,
+        "lon": -73.867,
+        "distM": 269
+      },
+      {
+        "name": "브롱크스파크이스트역",
+        "nameEn": "Bronx Park East Stn.",
+        "lat": 40.8484,
+        "lon": -73.8686,
+        "distM": 511
+      },
+      {
+        "name": "브롱크스강",
+        "nameEn": "Bronx River",
+        "lat": 40.845,
+        "lon": -73.873,
+        "distM": 689
+      },
+      {
+        "name": "브롱크스 동물원",
+        "nameEn": "Bronx Zoo",
+        "lat": 40.8506,
+        "lon": -73.877,
+        "distM": 1210
+      },
+      {
+        "name": "웨스트팜스 스퀘어",
+        "nameEn": "West Farms Square",
+        "lat": 40.8402,
+        "lon": -73.88,
+        "distM": 1374,
+        "outside": true
+      },
+      {
+        "name": "양키 스타디움",
+        "nameEn": "Yankee Stadium",
+        "lat": 40.8296,
+        "lon": -73.9262,
+        "distM": 5434,
+        "outside": true
+      }
+    ],
+    "windSource": "nws:KLGA"
+  }
+]

@@ -1,0 +1,15 @@
+ts_utc,ts_local,site,unit_id,unit_name,measure,source,pm25,pm10,o3,no2,so2,co,aqi,grade_order,wind_dir_deg,wind_speed_ms,temp_c,humidity_pct,pressure_hpa
+2026-08-07T10:35:00Z,2026-08-07T06:35:00-0400,nyc_bronx,STATION:KLGA,LaGuardia Airport (KLGA),realtime,nws,,,,,,,,,300.0,1.54,27.0,78.78,1019.3
+2024-01-01T00:00:00Z,2024-01-01T00:00:00,nyc_bronx,CD:201,Mott Haven and Melrose (CD1),annual_mean,nyccas,6.7954,,33.1241,16.102,,,37,0,,,,,
+2024-01-01T00:00:00Z,2024-01-01T00:00:00,nyc_bronx,CD:202,Hunts Point and Longwood (CD2),annual_mean,nyccas,7.22,,34.5159,15.2308,,,40,0,,,,,
+2024-01-01T00:00:00Z,2024-01-01T00:00:00,nyc_bronx,CD:203,Morrisania and Crotona (CD3),annual_mean,nyccas,6.7652,,33.0563,15.4679,,,37,0,,,,,
+2024-01-01T00:00:00Z,2024-01-01T00:00:00,nyc_bronx,CD:204,Highbridge and Concourse (CD4),annual_mean,nyccas,6.5071,,32.4461,16.3899,,,36,0,,,,,
+2024-01-01T00:00:00Z,2024-01-01T00:00:00,nyc_bronx,CD:205,Fordham and University Heights (CD5),annual_mean,nyccas,6.4647,,32.6566,16.0736,,,36,0,,,,,
+2024-01-01T00:00:00Z,2024-01-01T00:00:00,nyc_bronx,CD:206,Belmont and East Tremont (CD6),annual_mean,nyccas,6.6259,,33.1983,15.3467,,,37,0,,,,,
+2024-01-01T00:00:00Z,2024-01-01T00:00:00,nyc_bronx,CD:207,Kingsbridge Heights and Bedford (CD7),annual_mean,nyccas,6.4508,,33.3111,14.6209,,,36,0,,,,,
+2024-01-01T00:00:00Z,2024-01-01T00:00:00,nyc_bronx,CD:208,Riverdale and Fieldston (CD8),annual_mean,nyccas,6.3331,,32.5312,13.4676,,,35,0,,,,,
+2024-01-01T00:00:00Z,2024-01-01T00:00:00,nyc_bronx,CD:209,Parkchester and Soundview (CD9),annual_mean,nyccas,6.4499,,33.7284,14.9111,,,36,0,,,,,
+2024-01-01T00:00:00Z,2024-01-01T00:00:00,nyc_bronx,CD:210,Throgs Neck and Co-op City (CD10),annual_mean,nyccas,6.0361,,34.5414,14.2318,,,33,0,,,,,
+2024-01-01T00:00:00Z,2024-01-01T00:00:00,nyc_bronx,CD:211,Morris Park and Bronxdale (CD11),annual_mean,nyccas,6.309,,34.278,13.9501,,,35,0,,,,,
+2024-01-01T00:00:00Z,2024-01-01T00:00:00,nyc_bronx,CD:212,Williamsbridge and Baychester (CD12),annual_mean,nyccas,6.1652,,33.7804,13.8316,,,34,0,,,,,
+2026-08-07T12:00:00Z,2026-08-07T08:00:00-0400,nyc_bronx,STATION:KLGA,LaGuardia Airport (KLGA),realtime,nws,,,,,,,,,0.0,0.0,28.0,74.3,1019.98

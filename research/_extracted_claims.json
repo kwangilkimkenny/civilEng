@@ -1,0 +1,1155 @@
+{
+ "source_claims": [
+  {
+   "claims": [
+    {
+     "claim": "The paper integrates 3D city models with CFD simulation to analyze air-pollutant dispersion in urban street canyons, aiming to build an urban digital twin for air quality management.",
+     "quote": "this study explores the synergy of 3D city models and Computational Fluid Dynamics (CFD) simulation to analyse air pollutant dispersion in complex urban settings... The integration of 3D city models with CFD simulations and geo-visualisation techniques aims to develop an urban digital twin.",
+     "importance": "central"
+    },
+    {
+     "claim": "The work uses next-generation OGC (Open Geospatial Consortium) APIs as the data-delivery and geo-visualisation layer for dispersion results on 3D city models.",
+     "quote": "To enhance geo-visualisation, the research employs the next generation of Open Geospatial Consortium (OGC) APIs for data delivery.",
+     "importance": "supporting"
+    },
+    {
+     "claim": "The authors frame traditional air-quality monitoring as inadequate due to limited spatial coverage and poor visualisation, motivating a 3D/digital-twin approach focused on street canyons where traffic emissions concentrate.",
+     "quote": "The limitations of traditional monitoring methods, marked by a narrow scope and poor visualisation, hinder our understanding of pollutant dispersion dynamics, impeding effective air quality management... particularly in complex urban areas like street canyons, where traffic emissions intensify the issue.",
+     "importance": "supporting"
+    },
+    {
+     "claim": "This is an early-stage concept-and-first-results paper (ISPRS Archives vol. XLVIII-4/W11-2024, pp. 89-95, DOI 10.5194/isprs-archives-XLVIII-4-W11-2024-89-2024) and does not report quantitative validation metrics, CFD solver names, pollutant species, or CityGML LoD levels.",
+     "quote": "Geo-visualisation of Air-Pollutant Dispersion in Complex Urban Environments using 3D City Models: Insights from High-Resolution Street Canyon Simulation - Concept and First Results",
+     "importance": "tangential"
+    }
+   ],
+   "publishDate": "2024-06-27",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "The study builds an urban digital twin for AQI forecasting using a 3D city model created in Blender, hosted as an urban DT in Microsoft Azure, with InfluxDB for time-series storage and a Grafana dashboard for visualization — directly relevant to combining 3D city models with air-quality data on the web/cloud.",
+     "quote": "The 3D model of the smart city is developed in the Blender, and its urban DT is developed in Microsoft Azure. The InfluxDB database is used for storage and retrieval of time-series data... DT Grafana dashboard displays the graphical values of AQI and different pollutants along with their trends.",
+     "importance": "central"
+    },
+    {
+     "claim": "Among six deep learning algorithms tested on Delhi historic air-quality data, a CNN-1D 2-layer model achieved the best AQI forecasting accuracy with R2 of 0.99951, MAPE of 0.01231, MSLE of 0.00036, and ~97.95% model accuracy — providing a concrete ML surrogate benchmark and quantitative metrics for AQI prediction.",
+     "quote": "the CNN-1D-2 layer model outperforms all other algorithms with MAPE of 0.01231, MSLE of 0.00036, R2 score reaching 0.99951, and model accuracy of 97.950647",
+     "importance": "central"
+    },
+    {
+     "claim": "The 3D urban digital twin visualizes pollution by coloring polluted areas according to AQI thresholds, demonstrating a threshold-based color-coded concentration visualization approach on a 3D city model.",
+     "quote": "The 3D urban DT model highlights the polluted areas with different colors based on AQI thresholds",
+     "importance": "supporting"
+    },
+    {
+     "claim": "The work validates its approach using historic real-world data from Delhi city, indicating the dataset/validation basis for the AQI forecasting model.",
+     "quote": "The historic data of Delhi city is collected, and six different deep learning algorithms are implemented to forecast AQI.",
+     "importance": "supporting"
+    },
+    {
+     "claim": "The digital twin couples air-quality data and 3D city geometry but does not incorporate wind-field or pedestrian wind-environment estimation, evidencing a research gap for systems that combine 3D city visualization, air quality, AND building-geometry-based wind estimation.",
+     "quote": "a digital twin (DT) based innovative strategy is presented for accurately forecasting Air Quality Index (AQI) in smart city environment",
+     "importance": "central"
+    }
+   ],
+   "publishDate": "2025-06-04 (issue dated August 2025); DOI 10.1016/j.envsoft.2025.106559",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "A U-net deep learning architecture can predict pedestrian-level (1.5 m) time-mean wind speed patterns directly from 3D urban morphology and prevailing wind direction, serving as a fast surrogate for CFD.",
+     "quote": "a U-net architecture ... was originally designed for biomedical image segmentation and optimised for small datasets ... The model takes two primary inputs: 'three-dimensional urban morphology' and 'prevailing wind directions.' ... The model predicts 'time mean wind speed patterns' at the pedestrian level (1.5 m height)",
+     "importance": "central"
+    },
+    {
+     "claim": "On idealised urban configurations (180 training cases) the ML surrogate achieved test R2 of 0.94 with normalized mean absolute error mostly below 10%, comparable to anemometer measurement error.",
+     "quote": "R² scores: '0.99' (training), '0.94' (test) ... NMAE: 'mostly below 10%' ... The authors note this is 'lower than typical wind speed measurements from modern anemometers'",
+     "importance": "central"
+    },
+    {
+     "claim": "On the full, more realistic dataset (410 training cases) generalization dropped substantially, with test R2 of 0.65, indicating limited accuracy on complex/real urban geometries.",
+     "quote": "Full dataset (410 training cases): R² scores: '0.95' (training), '0.65' (test) ... Wind statistics MAE: '0.023 m s⁻¹' for mean, '0.016 m s⁻¹' for std dev",
+     "importance": "central"
+    },
+    {
+     "claim": "The ML surrogate reproduces about 90% of CFD's mean and spatial wind patterns while running in seconds on a personal laptop, versus computationally intensive CFD.",
+     "quote": "the approach achieves '90% performance in capturing the mean and maintaining spatial wind patterns captured by CFD' while being significantly faster—enabling predictions in 'seconds on a personal laptop' versus computationally intensive CFD simulations",
+     "importance": "central"
+    },
+    {
+     "claim": "The model was trained and validated on a dataset of 512 CFD simulations of urban neighbourhoods (UrbanTALES), using an approximately 80/20 train/test split.",
+     "quote": "Training used 'a comprehensive dataset of 512 numerical simulations of urban neighbourhoods' from UrbanTALES, split approximately 80/20 for training/testing.",
+     "importance": "supporting"
+    }
+   ],
+   "publishDate": "2025-04-04",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "A conditional generative adversarial network (cGAN) can be used as a surrogate model to estimate pedestrian-level wind comfort / wind fields in complex urban environments, serving as an alternative to direct CFD simulation.",
+     "quote": "A conditional generative adversarial network (cGAN) architecture [is] employed to estimate wind comfort in urban settings while reducing computational demands.",
+     "importance": "central"
+    },
+    {
+     "claim": "The cGAN surrogate reduces wind field computation time from days (typical of CFD) to seconds while producing high-quality approximations, demonstrating a major speedup that enables interactive/real-time use.",
+     "quote": "high quality wind field approximations while reducing computation time from days to seconds",
+     "importance": "central"
+    },
+    {
+     "claim": "The approach is explicitly designed to retain interpretability and to represent urban geometric complexity for pedestrian comfort assessment, indicating geometry-conditioned ML wind estimation.",
+     "quote": "designed to maintain interpretability and adequately represent urban complexity suitable for pedestrian comfort assessment",
+     "importance": "supporting"
+    },
+    {
+     "claim": "The work is peer-reviewed academic research published at the Asian Conference on Machine Learning (ACML) 2021 by authors affiliated with MIT (Mokhtar, Beveridge, Cao, Drori), submitted October 6, 2021.",
+     "quote": "Authors: Sarah Mokhtar, Matthew Beveridge, Yumeng Cao, Iddo Drori ... Venue: Asian Conference on Machine Learning (ACML), 2021 ... Submission Date: October 6, 2021",
+     "importance": "supporting"
+    }
+   ],
+   "publishDate": "2021-10-06",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "NASA-TLX is a validated, cross-culturally robust subjective cognitive load measure, with a large-scale Chinese validation study (n=1268) reporting split-half reliability and Cronbach's alpha both exceeding 0.80.",
+     "quote": "NASA-TLX has demonstrated strong validity and reliability and cross-cultural robustness, for example, a large-scale Chinese validation study with 1268 mental workers reported both split-half reliability and Cronbach's α values exceeding 0.80",
+     "importance": "supporting"
+    },
+    {
+     "claim": "EEG frequency band changes (alpha, beta, theta activity) systematically correspond with differences in task difficulty, supporting EEG as an objective cognitive load measure.",
+     "quote": "variations in EEG frequency bands, particularly changes in alpha, beta, and theta activity, systematically corresponded with differences in task difficulty",
+     "importance": "tangential"
+    },
+    {
+     "claim": "Eye-tracking fixation duration is a usable proxy for cognitive load, with increased fixation duration on an interface element indicating greater difficulty understanding that element.",
+     "quote": "Increasing the fixation duration on an interface element can show that users needed more attention as the understanding of the interface was difficult",
+     "importance": "supporting"
+    },
+    {
+     "claim": "Performance-based usability measures are confounded by factors unrelated to cognitive load (prior experience, motivation, fatigue, task familiarity), limiting their validity as standalone cognitive load indicators.",
+     "quote": "performance can be affected by factors unrelated to cognitive load, such as prior experience, motivation, fatigue, or task familiarity",
+     "importance": "supporting"
+    },
+    {
+     "claim": "A review of 87 experimental studies (2001-2025) found the most frequently employed usability cognitive-load methods were performance measures (19%), NASA-TLX (12%), and eye fixations (11%).",
+     "quote": "Most frequently employed: performance measures (19%), NASA-TLX (12%), and eye fixations (11%).",
+     "importance": "central"
+    }
+   ],
+   "publishDate": "2026-03-18",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "A U-Net-based configurable CNN can predict pedestrian-level wind velocities in urban environments in real time on standard consumer hardware, serving as a fast surrogate for traditional CFD.",
+     "quote": "Testing on standard consumer hardware shows that our model can efficiently predict wind velocities in urban settings in real time.",
+     "importance": "central"
+    },
+    {
+     "claim": "The method reformulates 3D CFD pedestrian wind simulation into a 2D image-to-image translation task using projected building heights as input, which is the key dimensionality-reduction enabling fast inference.",
+     "quote": "a 3D CFD simulation into a 2D image-to-image translation task, using the projected building heights as input",
+     "importance": "central"
+    },
+    {
+     "claim": "The proposed CNN replaces prior state-of-the-art GAN-based surrogates (e.g., pix2pix) that suffer training instability, offering a more stable alternative for urban wind prediction.",
+     "quote": "GAN-based models, such as pix2pix, which have exhibited training instability issues",
+     "importance": "supporting"
+    },
+    {
+     "claim": "The model is configurable, with a Pareto front analysis used to characterize the trade-off between prediction accuracy and computational efficiency.",
+     "quote": "Further tests on different configurations of the model, combined with a Pareto front analysis, helped identify the trade-off between accuracy and computational efficiency.",
+     "importance": "supporting"
+    }
+   ],
+   "publishDate": "2023-11-14",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "The study is a peer-reviewed primary research article that used a mobile eye-tracking system with 32 10th-grade students to measure visual attention during AR-based learning of the science concept 'molecular shapes', combining pre/post-tests with correlation, t-test, regression, and lag sequential analysis (LSA).",
+     "quote": "An Augmented Reality (AR) learning system incorporated with different 3D visualizations was developed to assist conceptual learning in the topic of 'molecular shapes.' Learners' visual attention during the AR learning was recorded using a mobile eye tracking system. ... Participants were 32 10th grade students. Pre- and post-tests were used to assess students' learning achievements.",
+     "importance": "central"
+    },
+    {
+     "claim": "The study analyzed associations between learners' visual attention and learning achievement, grouping learners into low and high achievers by posttest results and comparing their visual transition patterns, demonstrating a usability/learning-effectiveness evaluation methodology applicable to interactive 3D science visualization.",
+     "quote": "To analyze the associations between learners' visual attentions and learning achievements, correlation, t-test, correlation, and regression analyses were applied. Additionally, they conducted lag sequential analysis (LSA) to compare the visual transitions of different groups of achievers.",
+     "importance": "supporting"
+    },
+    {
+     "claim": "The research investigates how different augmented 3D visualizations affect learning of complex science concepts, providing evidence that 3D visualization design choices influence conceptual science learning outcomes.",
+     "quote": "The main purpose of the study was to explore how different augmented 3D visualizations may affect the learning of complex science concepts using the eye tracking method.",
+     "importance": "supporting"
+    }
+   ],
+   "publishDate": "2022-10 (Computers & Education, Vol. 191, Article 104659)",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "QUIC-URB is a fast-response (diagnostic, non-CFD) urban wind modeling tool intended as a rapid alternative to computationally expensive CFD for urban flow estimation.",
+     "quote": "the QUIC-URB fast response urban wind modeling tool and evaluates it against wind tunnel data",
+     "importance": "central"
+    },
+    {
+     "claim": "QUIC-URB was validated against wind tunnel data for a 7×11 cubical building array and a wide building street canyon, demonstrating an empirical/wind-tunnel-based validation approach for fast urban wind models.",
+     "quote": "evaluates it against wind tunnel data for a 7×11 cubical building array and wide building street canyon",
+     "importance": "central"
+    },
+    {
+     "claim": "The model represents key urban flow features including upwind cavities, building wakes, street canyon flow, and isolated building configurations.",
+     "quote": "Upwind cavity formations - Building wake zones - Street canyon environments - Isolated building configurations",
+     "importance": "supporting"
+    },
+    {
+     "claim": "The work is peer-reviewed primary research published in Environmental Fluid Mechanics (Springer, 2008) and is well-cited (~136 citations), establishing it as an authoritative reference for fast-response urban wind modeling.",
+     "quote": "Journal: Environmental Fluid Mechanics (Springer) ... Citation Count: 136 citations",
+     "importance": "supporting"
+    }
+   ],
+   "publishDate": "2008",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "A configurable U-Net CNN trained on RANS CFD data predicts pedestrian-level urban wind velocity fields in real time, with inference under 1 ms on standard consumer hardware versus ~4 hours per CFD case (~14,400x speedup).",
+     "quote": "All the models are below 1 ms in run-time ... The total simulation time for a single case was around 4 h, running on a single CPU",
+     "importance": "central"
+    },
+    {
+     "claim": "Training data was generated with OpenFOAM (v2206) using a RANS realizable k-epsilon turbulence model solved via SIMPLE, on ~10 million cell meshes with 1.5m resolution near buildings.",
+     "quote": "The realizable version of the standard k-ε model is used ... Software: OpenFOAM v2206. Mesh: ~10 million cells with 1.5m resolution near buildings.",
+     "importance": "central"
+    },
+    {
+     "claim": "The dataset comprised 163 architect-designed urban scenes simulated across 8 wind directions, yielding 1304 discrete data sets, with building heights from 6m to 100m over an 1100m domain.",
+     "quote": "163 urban scenes created in collaboration with architects ... 1304 discrete sets of data in the dataset (163 scenes × 8 wind directions each)",
+     "importance": "supporting"
+    },
+    {
+     "claim": "The CNN surrogate accuracy is reported via Huber loss (best 0.0090, Pareto range 0.0090-0.0165) rather than conventional R2/RMSE/MAE metrics, and a Pareto front analysis trades accuracy against inference speed.",
+     "quote": "Best configuration: 0.0090 Huber loss ... Range across Pareto front: 0.0090–0.0165 ... No R², RMSE, or MAE values provided",
+     "importance": "supporting"
+    },
+    {
+     "claim": "The authors adopt a U-Net architecture instead of GAN-based approaches, claiming greater stability and a more streamlined solution for urban wind prediction.",
+     "quote": "The approach uses a U-Net architecture ... offers a more stable and streamlined solution compared to GAN-based approaches",
+     "importance": "supporting"
+    }
+   ],
+   "publishDate": "2023-11-14",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "A quasi-experimental study (n=96 grade-10 students) found via MANOVA that students using a 3D visualization program achieved significantly better critical thinking skills and scientific attitudes than those using traditional methods.",
+     "quote": "Based on the MANOVA test, it was found that students who used 3D visualization had better results in critical thinking skills and scientific attitudes.",
+     "importance": "supporting"
+    },
+    {
+     "claim": "The 3D visualization learning intervention was developed using the ADDIE R&D model and evaluated with a quasi-experimental posttest design comparing wet laboratory, virtual reality/hybrid, and combined approaches.",
+     "quote": "The study employed the ADDIE R&D model to develop a 3D visualization program aimed at enhancing high school students' critical thinking abilities and scientific attitudes. Data collection involved questionnaires for attitudes and chemical bonding tests for critical thinking assessment using a quasi-experimental posttest design.",
+     "importance": "tangential"
+    },
+    {
+     "claim": "The study population was 96 grade-10 senior high school students, demonstrating a feasible sample scale and evaluation design for measuring educational effects of 3D science visualization at the high school level.",
+     "quote": "A total of 96 grade 10th students were cluster randomly selected from senior high school in Gunungkidul Regency, Yogyakarta, Indonesia.",
+     "importance": "supporting"
+    }
+   ],
+   "publishDate": "2020-01 (International Journal of Instruction, Vol. 13, Issue 1, pp. 151-164)",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "The study compares a machine-learning-based pedestrian wind comfort tool (Autodesk Forma) against OpenFOAM CFD using an image-similarity assessment with SSIM, MSE, and PSNR metrics, demonstrating ML achieves high accuracy comparable to CFD for rapid PWC evaluation.",
+     "quote": "The study compares CFD results (OpenFOAM) with ML outputs using a novel image-based assessment method, demonstrating that \"ML maintains a high degree of accuracy and precision\" for rapid pedestrian wind comfort evaluation.",
+     "importance": "central"
+    },
+    {
+     "claim": "ML can serve as a faster supplementary/surrogate tool for pedestrian wind comfort (PWC) assessment that approximates traditional CFD accuracy while enabling much faster evaluation.",
+     "quote": "The research concludes ML serves as an effective supplementary tool for PWC assessment, achieving accuracy comparable to traditional CFD while enabling faster assessments.",
+     "importance": "central"
+    },
+    {
+     "claim": "The methodology integrates climate data analysis, OpenFOAM CFD, and Autodesk Forma ML, providing a concrete pipeline template a high-school project could partially replicate (OpenFOAM small-scale validation vs an ML/fast estimator).",
+     "quote": "The methodology encompasses \"climate data analysis, CFD analysis with OpenFOAM, ML analysis using Autodesk Forma\" and visual output comparison.",
+     "importance": "supporting"
+    },
+    {
+     "claim": "The paper validates fast wind estimators by image-based comparison (SSIM/MSE/PSNR of wind field images) rather than point-wise velocity error metrics, indicating a methodological gap in quantitative pointwise validation (correlation/RMSE).",
+     "quote": "Image similarity assessment using SSIM, MSE, and PSNR metrics",
+     "importance": "supporting"
+    }
+   ],
+   "publishDate": "2024 (Buildings, Vol 14, Issue 6, Article 1845)",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "The study builds a 3D digital twin of a smart area in South Korea using Cesium for Unreal and DataSmith to integrate 3D geospatial data into Unreal Engine — a game-engine/desktop rendering pipeline rather than a browser/WebGL (three.js/CesiumJS-web) stack.",
+     "quote": "The study utilized Cesium for Unreal Engine and DataSmith tools to integrate 3D geospatial data, providing \"a roadmap for smart city application development.\"",
+     "importance": "central"
+    },
+    {
+     "claim": "The digital twin couples 3D city visualization with a Mixture-of-Experts (MoE) deep learning model that analyzes personal thermal comfort to optimize building and household energy consumption.",
+     "quote": "the system visualizes a smart area in South Korea and applies machine learning for analyzing personal thermal comfort—enabling optimization of building and household energy consumption",
+     "importance": "central"
+    },
+    {
+     "claim": "The digital twin is designed to stay synchronized with real-time data across the object's life cycle.",
+     "quote": "Digital twins span the object's life cycle and keep updated with real-time data.",
+     "importance": "supporting"
+    },
+    {
+     "claim": "The paper was published in Sensors (MDPI), Volume 25, Issue 3, Article 705, on 24 January 2025, by authors at Dong-A University, South Korea (Hoang-Khanh Lam, Phuoc-Dat Lam, Soo-Yol Ok, Suk-Hwan Lee).",
+     "quote": "Publication Date: January 24, 2025 ... Journal: Sensors (Basel), Volume 25, Issue 3, Article 705 ... Authors: Hoang-Khanh Lam, Phuoc-Dat Lam, Soo-Yol Ok, Suk-Hwan Lee (Dong-A University, South Korea)",
+     "importance": "supporting"
+    },
+    {
+     "claim": "The accessible abstract/figures do not report quantitative performance metrics (accuracy, RMSE, correlation) or dataset specifications for the MoE thermal-comfort model, and the environmental coupling is limited to thermal comfort (no wind field or air quality).",
+     "quote": "The provided abstract and figures do not include specific accuracy measurements, RMSE values, correlation coefficients, or dataset specifications.",
+     "importance": "tangential"
+    }
+   ],
+   "publishDate": "2025-01-24",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "3D interactive prompts significantly improved learning transfer scores over conventional prompts in a desktop virtual learning environment (84.26 vs 67.26, F(1,228)=944.070, p<0.001, η²=0.679), demonstrating large measurable educational benefit from interactive 3D visualization.",
+     "quote": "Transfer scores showed even larger effects: \"84.26\" versus \"67.26\" (F(1,228)=944.070, p<0.001, η²=0.679).",
+     "importance": "central"
+    },
+    {
+     "claim": "3D interactive prompts reduced perceived cognitive load compared to conventional prompts (1.74 vs 3.14 at intermediate difficulty, F(1,228)=327.085, p<0.001, η²=0.527), supporting the claim that interactive 3D representations ease learning rather than overload learners.",
+     "quote": "The lowest perceived cognitive load occurred with 3D prompts at intermediate difficulty, \"1.74\" on the scale, versus \"3.14\" for conventional prompts (F(1,228)=327.085, p<0.001, η²=0.527).",
+     "importance": "central"
+    },
+    {
+     "claim": "Eye-tracking can serve as an objective usability/attention metric for 3D learning environments: fixation count correlated strongly with learning transfer (r=0.79) and cognitive load correlated negatively with transfer (r=-0.71).",
+     "quote": "\"Fixation count also displayed a strong positive correlation with transfer scores (r = 0.79),\" and cognitive load showed \"the strongest associations\" with transfer scores \"(r = −0.71).\"",
+     "importance": "supporting"
+    },
+    {
+     "claim": "The study used a rigorous 2x2 quasi-experimental design with 232 university students combining eye-tracking, retention/transfer tests, and cognitive load ratings, providing a validated methodological template for evaluating educational effects of interactive 3D systems.",
+     "quote": "**Sample Size:** 232 first-year university students - **Design:** 2×2 quasi-experimental with random assignment to four groups ... **Methods:** Eye-tracking (Eye Logic One), retention/transfer tests, cognitive load ratings",
+     "importance": "supporting"
+    }
+   ],
+   "publishDate": "2026-02-05",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "Steady RANS CFD with k-epsilon turbulence models predicts the pedestrian-level wind amplification factor U/U0 with an accuracy of 10-15% in regions where U/U0 > 1, but systematically underestimates wind speed where U/U0 < 1, by a factor of 5 or more at some locations — meaning RANS is reliable for the high-wind regions that dominate wind comfort assessment.",
+     "quote": "the amplification factor U/U0 ... is generally predicted with a high accuracy of 10-15% in the regions where U/U0 > 1, while the predicted wind speed is generally significantly underestimated by CFD where U/U0 < 1, at some locations by a factor 5 and more. Because the areas with high amplification factor are those that are most important in wind comfort studies, steady RANS could be considered a suitable method for such studies.",
+     "importance": "central"
+    },
+    {
+     "claim": "In the Eindhoven campus case study, on-site validation showed that for the majority of wind directions the difference between simulated (RANS realizable k-epsilon) and measured wind speed ratios was below 20%, and for high wind speed ratios (>0.6) most simulated values differed less than 10% from measurements; the five outliers (>20% deviation) were attributed to high wind-speed gradients near the measurement points.",
+     "quote": "the difference between the simulated and measured wind speed ratios is smaller than 20% and for high wind speed ratios (> 0.6) most simulated values differ less than 10% from the measured wind speed ratios. The five outliers (deviation larger than 20%) are attributed to the high wind speed gradients at these positions",
+     "importance": "central"
+    },
+    {
+     "claim": "Different established wind comfort criteria (Isyumov & Davenport 1975, Lawson 1978, Melbourne 1978, and Dutch standard NEN 8100/2006) applied to the same whole-flow-field CFD data produce very different assessment results — predictions can shift by up to two activity classes, with Lawson and Melbourne most restrictive and NEN 8100 the most lenient (Isyumov & Davenport agreeing best with NEN 8100).",
+     "quote": "The criteria by Lawson [8] and by Melbourne [1] were shown to be most restrictive, while the criteria by Isyumov and Davenport [7] showed the best agreement with those of NEN 8100. The latter criterion is considered to be the most lenient ... The resulting wind comfort predictions sometimes shift two classes",
+     "importance": "central"
+    },
+    {
+     "claim": "The Dutch NEN 8100 wind nuisance standard defines a comfort criterion using a threshold hourly mean wind speed of UTHR = 5 m/s for all activities, with the exceedance probability P of this threshold determining a quality class A-E, plus a separate wind-danger/safety criterion at UTHR = 15 m/s with a maximum allowed exceedance probability of 0.3%.",
+     "quote": "The comfort criterion in the standard is based on a threshold value for the hourly mean wind speed of UTHR = 5 m/s for all types of activities ... The safety criterion has a threshold UTHR = 15 m/s and a maximum allowed exceedance probability of 0.3%",
+     "importance": "supporting"
+    },
+    {
+     "claim": "LES is more accurate than steady RANS for pedestrian wind, especially in low-U/U0 separation regions, but is much more computationally expensive and time-consuming; because wind comfort assessment requires evaluating ~12 or 16 wind directions (repeated for remedial-measure configurations), Yoshie et al. considered LES still out of reach for practical engineering use, making 3D steady RANS the suitable approach.",
+     "quote": "LES has been shown – when applied correctly – to be more accurate, especially in regions with low U/U0 ... and much more time-consuming than steady RANS. Yoshie et al. [30] mentioned that LES is still considered out ... For all these reasons, the 3D steady RANS approach is considered to be a suitable approach",
+     "importance": "supporting"
+    }
+   ],
+   "publishDate": "2012-10-25 (accepted; published in Building and Environment 2013)",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "This is a peer-reviewed systematic literature review (using the PRISMA protocol) of large-scale spatial modelling of urban wind environments, distinct from prior reviews that focus on reduced-scale models and CFD simulations.",
+     "quote": "While prior reviews focus on reduced-scale models and computational fluid dynamics simulations, there is scant literature evaluating large-scale spatial modelling of urban wind environments. This paper aims to consolidate the understanding of spatial modelling approaches to wind characteristics in cities by conducting a systematic literature review with the PRISMA protocol",
+     "importance": "central"
+    },
+    {
+     "claim": "The review categorizes spatial urban-wind modelling into two approaches: wind morphometric methodology and other spatial modelling techniques, framed around sustainable development goals (an alternative framing to CFD).",
+     "quote": "The paper categorizes reviewed articles under two distinctive approaches related to wind morphometric methodology and other spatial modelling techniques for understanding urban wind environments in relation to sustainable development goals.",
+     "importance": "central"
+    },
+    {
+     "claim": "The morphometric method estimates aerodynamic roughness length and displacement height from urban physical characteristics, principally mean building height, plan area ratio, and frontal area index.",
+     "quote": "The morphometric method provides estimates of roughness length and displacement height by quantifying the physical characteristics of an urban area. The morphological characteristics mainly include mean building height, plan area ratio, and frontal area index.",
+     "importance": "central"
+    },
+    {
+     "claim": "A multiple linear regression model relating site-averaged velocity ratios to morphological parameters (building coverage ratio, frontal area index, building volume) can identify the relative importance of urban factors for pedestrian-level wind.",
+     "quote": "A multiple linear regression model between site-averaged velocity ratios and morphological parameters including building coverage ratio, frontal area index, and building volume has been established to identify the importance of different urban factors.",
+     "importance": "supporting"
+    },
+    {
+     "claim": "Urban-scale aerodynamic/morphological parameter evaluation enables correction of wind speed within the urban boundary layer, with implications for building energy use, air quality, and outdoor liveability.",
+     "quote": "Urban-scale evaluations of aerodynamic and morphological parameters allow correction of wind speed within the urban boundary layer, which has important implications in defining urban strategies for the reduction of buildings' energy consumption and the improvement of air quality and liveability of outdoor spaces.",
+     "importance": "supporting"
+    }
+   ],
+   "publishDate": "2024-03-08",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "The Architectural Institute of Japan (AIJ) provides a comprehensive, standardized experimental database of 13 benchmark cases (from simplified building geometries to complex urban configurations) specifically for validating CFD simulations of the urban wind environment, which a high-school project can use as a ground-truth validation reference.",
+     "quote": "The database includes 13 benchmark cases, ranging from simplified building geometries to complex urban configurations... These cases provide a standardized and versatile basis for evaluating CFD model performance, facilitating uncertainty assessment, inter-model comparison, and best-practice development.",
+     "importance": "central"
+    },
+    {
+     "claim": "The benchmark database contains measurements of wind velocity, turbulence, pollutant (tracer) concentration, and temperature, meaning it supports validation of both pedestrian wind fields and pollutant dispersion simultaneously.",
+     "quote": "with measurements of wind velocity, turbulence, pollutant (tracer) concentration, and temperature under various flow and thermal conditions.",
+     "importance": "central"
+    },
+    {
+     "claim": "The experimental validation data were compiled from both wind-tunnel and field measurements gathered through multi-institution collaboration, lending them credibility as reference datasets.",
+     "quote": "The experimental data were compiled from both existing and newly conducted wind-tunnel and field measurements, collected through collaborations among universities, research institutes, and industry.",
+     "importance": "supporting"
+    }
+   ],
+   "publishDate": "2026-03 (Japan Architectural Review, 2026)",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "The study uses 3D steady RANS with the realizable k-epsilon turbulence model, validated against on-site measurements, to compute whole-flow-field wind data for pedestrian comfort assessment around buildings on a university campus.",
+     "quote": "The researchers employed \"3D steady Reynolds-averaged Navier-Stokes (RANS) equations and the realizable k-e model\" for aerodynamic simulations, validated against on-site measurements.",
+     "importance": "central"
+    },
+    {
+     "claim": "Different established wind comfort criteria, when applied to the same CFD flow field, lead to substantially different conclusions about pedestrian wind comfort, implying that the choice of criterion materially affects assessment outcomes.",
+     "quote": "A critical discovery emerged from the analysis: \"the different criteria can lead to very different conclusions about the wind comfort.\"",
+     "importance": "central"
+    },
+    {
+     "claim": "The paper compares four named pedestrian wind comfort criteria: Isyumov and Davenport (1975), Lawson (1978), Melbourne (1978), and the Dutch standard NEN 8100 (2006).",
+     "quote": "The study compared four established comfort criteria-Isyumov and Davenport (1975), Lawson (1978), Melbourne (1978), and the Dutch standard NEN 8100 (2006).",
+     "importance": "supporting"
+    },
+    {
+     "claim": "The authors conclude there is a need for standardization of wind comfort assessment procedures, particularly regarding which comfort criterion should be applied.",
+     "quote": "The findings underscore the necessity for standardizing wind comfort assessment procedures, particularly regarding which comfort criterion should be applied in evaluations.",
+     "importance": "supporting"
+    },
+    {
+     "claim": "The paper (Janssen, Blocken, van Hooff, Building and Environment) is a highly cited reference work in pedestrian wind comfort, with over 300 citations.",
+     "quote": "Journal: Building and Environment ... Year: 2013 ... Citations: 306",
+     "importance": "tangential"
+    }
+   ],
+   "publishDate": "2013",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "AIJ Case D is a standardized pedestrian wind comfort benchmark consisting of a single 100 m high-rise building surrounded by simplified surrounding blocks, validated against 1/400-scale wind tunnel experiments from the Architectural Institute of Japan (AIJ) 2008 guidebook at three wind directions (0, 22.5, 45 degrees).",
+     "quote": "AIJ Case D involves \"a single high-rise building of 100 m height, surrounded by blocks of simplified buildings.\" Wind tunnel experiments were conducted at 1/400 scale at Niigata Institute of Technology with inflow velocity of 6.61 m/s at the central building's height, testing three wind directions: 0°, 22.5°, and 45°.",
+     "importance": "central"
+    },
+    {
+     "claim": "The SimScale CFD validation against AIJ Case D wind tunnel data reports Pearson correlation coefficients of 0.82 (0 degrees), 0.72 (22.5 degrees), and 0.80 (45 degrees) for simulated vs. experimental wind speeds, providing concrete accuracy benchmarks for urban wind prediction.",
+     "quote": "Pearson correlation coefficients reported: - **0° wind direction**: 0.82 - **22.5° wind direction**: 0.72 - **45° wind direction**: 0.80",
+     "importance": "central"
+    },
+    {
+     "claim": "The validation uses a K-omega SST DDES (hybrid LES/RANS) Lattice-Boltzmann solver, representing the high-fidelity reference class of methods that fast/real-time surrogate approaches aim to approximate.",
+     "quote": "The simulation employed \"K-omega SST DDES (LES in the far-field with RANS K-omega SST wall modeling)\" using the LBM solver provided by Numeric Systems GmbH.",
+     "importance": "supporting"
+    },
+    {
+     "claim": "High-fidelity CFD for a single urban block (1.6 km x 1.0 km domain) required 48.2 million cells and roughly 6 GPU hours, illustrating the computational cost that motivates fast-approximation methods for browser-based real-time urban wind tools.",
+     "quote": "**Mesh size**: 48.2 million 3D cells ... **Computational cost**: ~90 minutes solve time, approximately 6 GPU hours - **Domain dimensions**: 1.6 km long × 1.0 km wide × 300 m tall",
+     "importance": "supporting"
+    },
+    {
+     "claim": "Two distinct anemometry measurement techniques (Split Fiber Probe and Thermistor Anemometer) provide the experimental ground-truth velocity and turbulent kinetic energy data for validation, defining the validation dataset structure.",
+     "quote": "**Exp_S**: Split Fiber Probe measurements (velocity, turbulent kinetic energy) at 0° wind direction - **Exp_T**: Thermintor Anemometer data across all three wind directions",
+     "importance": "tangential"
+    }
+   ],
+   "sourceQuality": "secondary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "The digital urban twin simulates pollution transport using the lattice Boltzmann method (HLBM) in the open-source OpenLB software running on GPUs, explicitly chosen so a planning tool delivers fast/quick results rather than using a machine-learning surrogate.",
+     "quote": "To use it as a planning tool, it is significant that the performance is good enough to give reasonable, quick results. For that reason, we use the open-source software OpenLB which allows the use of GPUs and is highly scaleable by using more GPUs.",
+     "importance": "central"
+    },
+    {
+     "claim": "The wind/dispersion model was validated against Gromke et al.'s street-canyon wind tunnel experiments (with and without a porous tree), and a Spalding wall function improved agreement with measured vertical velocity and pollutant concentration profiles along the canyon walls.",
+     "quote": "In order to validate the simulation part of the DT with the HLBM approach we use the work of Gromke et al. [39] where they validate the CFD results from the software FLUENT with measurements from a wind channel... Figure 10 (e) demonstrates particularly strong agreement with the experimental data, validating the effectiveness of the wall model in capturing the critical flow characteristics in urban environments.",
+     "importance": "central"
+    },
+    {
+     "claim": "The system couples real-time meteorological station data (wind speed/direction, PM and NO2) with OpenStreetMap XML geometry that distinguishes porous elements (trees) from solid buildings, and allows interactive geometry edits — positioned as novel versus existing structurally-focused digital twins.",
+     "quote": "Unlike existing DTs, which focus on structural... real-time meteorological data, OpenStreetMap-based geometry, and high-fidelity LBM simulations for urban wind and pollution modeling.",
+     "importance": "central"
+    },
+    {
+     "claim": "Computational performance was measured at roughly 2500-4600 mega lattice updates per second (MLUPs) on a node of 4x NVIDIA H100 GPUs, indicating it requires HPC-class hardware rather than a browser/consumer device.",
+     "quote": "The performance was investigated on a GPU node (4x NVIDIA H100 GPUs) on the Horeka cluster at KIT.",
+     "importance": "supporting"
+    },
+    {
+     "claim": "The work is explicitly a proof of concept run over only one week (Nov 7-13, 2024) of station data, with no real-time field-sensor validation of the urban-scale concentration field yet, leaving that as future work.",
+     "quote": "This work serves as a proof of concept, demonstrating the potential of DTs in urban air quality monitoring. However, to further enhance the accuracy and reliability of the model, future work will involve the deployment of manually placed measuring stations throughout a city.",
+     "importance": "supporting"
+    }
+   ],
+   "publishDate": "2025-02-19",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "Urban Digital Twins combine semantic 3D city models with IoT real-time sensor data to interactively visualize urban patterns and trends, supporting applications including air quality monitoring and mobility.",
+     "quote": "Urban Digital Twins (UDTs) ... offer a digital representation of the physical urban environment, which supports various city applications such as monitoring mobility, air quality, and modelling simulations.",
+     "importance": "central"
+    },
+    {
+     "claim": "To accurately represent reality, Urban Digital Twins must be continuously updated, and IoT enables the real-time data collection needed to capture changes in the urban environment, which when combined with 3D city models allows interactive visualization.",
+     "quote": "Combined with 3D city models, IoT allows the interactive visualisation of patterns and trends in UDTs.",
+     "importance": "supporting"
+    },
+    {
+     "claim": "The study specifically investigates the requirements for web-based visualization of semantic 3D city models enriched with time-dependent properties derived from IoT and simulation data.",
+     "quote": "The study investigates the requirements for the web visualisation of semantic 3D city models enriched with time-dependent properties from IoT and simulation data.",
+     "importance": "central"
+    },
+    {
+     "claim": "The authors developed and present a concrete workflow and a web viewer prototype for 4D (3D + time) visualization of integrated 3D city models and dynamic processes.",
+     "quote": "The paper presents a workflow and a web viewer prototype for the 4D visualisation of integrated 3D models and dynamic processes.",
+     "importance": "central"
+    }
+   ],
+   "publishDate": "2024 (3D GeoInfo 2023 conference proceedings; Lecture Notes in Geoinformation and Cartography)",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "A digital twin of urban air quality is defined as a virtual counterpart of a system that ingests near-real-time data from disparate sources to predict system responses to stressors and simulate intervention impacts, forming an end-to-end decision system.",
+     "quote": "a virtual counterpart of a given system ... ingest near to real-time data from a range of disparate sources, creating an end-to-end decision system capturing local dependencies difficult to achieve with traditional numerical models",
+     "importance": "central"
+    },
+    {
+     "claim": "Hybrid physics-informed machine learning models combined with hyper-local forecasting (using historical plus real-time and ancillary data) are proposed as opportunities for urban air quality digital twins.",
+     "quote": "Hybrid physics-informed machine learning models ... Hyper-local forecasting using historical and real-time data combined with ancillary sources",
+     "importance": "supporting"
+    },
+    {
+     "claim": "Key challenges for urban air quality digital twins include low-cost sensor calibration/bias correction and reliability, lack of labeled air quality datasets, and a digital skills shortage in the public sector.",
+     "quote": "Low-cost sensor calibration, bias correction, and reliability issues ... Lack of labeled datasets for air quality purposes ... Digital skills shortage across public sector",
+     "importance": "supporting"
+    },
+    {
+     "claim": "The paper enables scenario playback and simulation of intervention impacts by feeding sensor networks and mobility data through digital infrastructure, but does not detail specific 3D model visualization methods.",
+     "quote": "sensor networks and mobility data feed through digital infrastructure to enable scenario playback and simulation of intervention impacts—though specific 3D model visualization methods aren't detailed in this perspective piece",
+     "importance": "supporting"
+    },
+    {
+     "claim": "The work identifies required enabling infrastructure including meta-data standards (Semantic Sensor Network Ontology), labeled datasets, and 5G communications.",
+     "quote": "Meta-data standards (Semantic Sensor Network Ontology), labeled datasets, and 5G communications infrastructure",
+     "importance": "tangential"
+    }
+   ],
+   "publishDate": "2021-12-15",
+   "sourceQuality": "secondary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "The high computational cost of CFD is the central barrier preventing large-scale urban/built-environment scenario simulation and design optimization, which is precisely the gap a fast/real-time wind-field approximation aims to fill.",
+     "quote": "However, for built environment applications, the high computational cost of CFD hinders large-scale scenario simulation and efficient design optimization.",
+     "importance": "central"
+    },
+    {
+     "claim": "Machine-learning surrogate models combined with CFD can substantially increase flow-field simulation speed while keeping accuracy reasonable, validating ML surrogates as a credible alternative to full RANS/LES CFD for built-environment wind/airflow prediction.",
+     "quote": "combining machine learning (ML) with CFD to predict flow fields in built environments offers a promising way to increase simulation speed while maintaining reasonable accuracy",
+     "importance": "central"
+    },
+    {
+     "claim": "Traditional (low-dimensional) surrogate models are inadequate for built flow fields because they cannot represent the physical complexity, which is why neural-network architectures are needed for rapid prediction.",
+     "quote": "the low-dimensional nature of traditional surrogate models is unable to match the physical complexity and prediction needs of built flow fields",
+     "importance": "supporting"
+    },
+    {
+     "claim": "ML accelerates three distinct stages of the CFD pipeline — mesh preprocessing, numerical solving, and post-processing visualization — enabling efficient coupled CFD simulation, which is directly relevant to coupling fast wind prediction with 3D visualization.",
+     "quote": "ML accelerates the three core aspects of CFD, namely mesh preprocessing, numerical solving, and post-processing visualization, in order to achieve efficient coupled CFD simulation",
+     "importance": "supporting"
+    },
+    {
+     "claim": "ML surrogate models still face unresolved challenges of data availability, multi-physics field coupling, and generalization capability, marking concrete research gaps and limitations a high-school project should acknowledge.",
+     "quote": "ML surrogate models still face challenges such as data availability, multi-physics field coupling, and generalization capability",
+     "importance": "supporting"
+    }
+   ],
+   "publishDate": "2025-07-28",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "A graph neural network surrogate (SGMS-GNN) can predict city-scale urban wind velocity fields 1-2 orders of magnitude faster than the CFD model it was trained on, making it a viable fast/real-time alternative to direct CFD for urban wind estimation.",
+     "quote": "The SGMS-GNN model achieves computational speeds of 1-2 orders of magnitude faster than the base CFD model used for training.",
+     "importance": "central"
+    },
+    {
+     "claim": "The SGMS-GNN reduces GPU memory usage by up to 70% versus other GNN methods, enabling large-scale (city-scale) urban wind prediction on hardware where standard GNNs run out of memory.",
+     "quote": "The SGMS-GNN demonstrates a substantial reduction in GPU memory usage of up to 70% when applied to large-scale urban wind predictions compared to other GNN methods.",
+     "importance": "central"
+    },
+    {
+     "claim": "High GPU memory requirements are the key bottleneck preventing graph neural networks from being applied to large-scale urban wind prediction on unstructured CFD meshes.",
+     "quote": "their inability to handle large-scale urban wind prediction due to high GPU memory requirements poses a challenge, as GNNs rely on GPUs for fast training and inference",
+     "importance": "supporting"
+    },
+    {
+     "claim": "Traditional CFD solvers' high computational cost is the primary barrier to practical engineering use of urban building-wind / pedestrian wind comfort analysis, motivating ML surrogate models.",
+     "quote": "Traditional CFD solvers are limited by high computational costs, hindering practical engineering applications.",
+     "importance": "supporting"
+    }
+   ],
+   "publishDate": "2023",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "Urban morphology and aerodynamic roughness parameters (which underpin morphometric/parametric wind-speed estimation as a CFD alternative) can be derived directly from globally available digital elevation models (ASTER, SRTM, TanDEM-X), of which TanDEM-X yields the most accurate parameters with the smallest errors.",
+     "quote": "Urban morphology and aerodynamic roughness parameters are derived from three global digital elevation models (GDEM)... Parameter errors are least for the TanDEM-X data.",
+     "importance": "central"
+    },
+    {
+     "claim": "A moving-window method extracting ground heights from these global DEMs produces terrain models with root-mean-square accuracy of up to 3 m, defining the achievable accuracy floor for DEM-based urban morphology extraction.",
+     "quote": "A moving window is used to extract ground heights from the GDEMs, generating terrain models with root-mean-square accuracy of up to 3 m.",
+     "importance": "supporting"
+    },
+    {
+     "claim": "Global DEMs systematically bias morphometric parameters due to element-merging: height-based parameters and frontal areas are underestimated while plan areas are overestimated, requiring empirical corrections before use.",
+     "quote": "All three GDEMs showed element merging effects causing systematic underestimation... Height-based parameters were underestimated; plan areas overestimated; frontal areas underestimated",
+     "importance": "supporting"
+    },
+    {
+     "claim": "Empirically-derived corrections to TanDEM-X morphometric parameters, validated across five cities (Auckland, Greater London, New York, Sao Paulo, Tokyo), measurably improve urban wind-speed estimates.",
+     "quote": "The proposed corrections to TanDEM-X parameters lead to improved wind-speed estimates.",
+     "importance": "central"
+    }
+   ],
+   "publishDate": "2019 (Remote Sensing of Environment, vol. 221, pp. 316-339)",
+   "sourceQuality": "primary"
+  },
+  {
+   "claims": [
+    {
+     "claim": "The usability study evaluated only 9 participants (5 graduate and 4 undergraduate students) on a single VR application, and the authors explicitly state the sample is too small to draw conclusions about educational effectiveness.",
+     "quote": "Five graduate and four undergraduate students participated where three have virtual reality experience and one has educational virtual reality experience... However, the usability results are not sufficient enough to draw conclusions, since the number of participants was small.",
+     "importance": "central"
+    },
+    {
+     "claim": "The usability evaluation used a 1-10 self-report questionnaire across six dimensions (fun, immersion, satisfaction, interactivity, ease of use, educational effect) plus qualitative interviews, with educational effect scoring highest (9/10) while fun and interactivity were lowest (6/10 each).",
+     "quote": "After the virtual reality exposures, the participant was asked to answer questionnaires and qualitative interviews on usability (fun, immersion, satisfaction, interactivity, ease of use, and educational effect)... Each question was answered with a score from 1 (low) to 10 (high)... Overall the results were low, except for educational effect. Among them, in particular, those with less fun and interactivity seem to need to be improved.",
+     "importance": "central"
+    },
+    {
+     "claim": "Participants criticized the immersive VR simulation for lack of realism and low freedom of interaction, indicating known usability limitations of immersive VR for environmental science education.",
+     "quote": "However, many participants pointed out the lack of realism. Some also stated that the degree of freedom of interaction was low.",
+     "importance": "supporting"
+    },
+    {
+     "claim": "The application targets web/desktop-independent immersive VR (Melting Sea Ice app shows Antarctic/Arctic warming 1950-2020) rather than browser-based real-time 3D, and the proposed evaluation framework (causality, spatial-temporal data, data population/instrument, persistent world) is a virtual ecosystem model rubric scored 7-10.",
+     "quote": "all participants said that this application helped users become aware of environmental pollution and climate change in the Antarctic and Arctic from 1950 to 2020 due to global warming in a more intuitive manner... Table 4 shows the average of virtual ecosystem model feature evaluation results",
+     "importance": "tangential"
+    },
+    {
+     "claim": "The paper provides a methodological template for evaluating educational 3D environmental simulations: a short free-exploration session (under 5 minutes) followed by a mixed-methods questionnaire and qualitative interview, which is feasible for a high-school-scale usability study.",
+     "quote": "The participant was assigned to freely experience the Melting Sea Ice application within 5 min. After the virtual reality exposures, the participant was asked to answer questionnaires and qualitative interviews on usability",
+     "importance": "supporting"
+    }
+   ],
+   "publishDate": "2023-01-07",
+   "sourceQuality": "primary"
+  }
+ ],
+ "verifications": [
+  {
+   "refuted": false,
+   "evidence": "The claim is fully supported by the primary source (Lam et al., \"Digital Twin Smart City Visualization with MoE-Based Personal Thermal Comfort Analysis,\" Sensors 25(3):705, 2025, DOI 10.3390/s25030705), verified via the open-access PMC mirror (PMC11820799). Every element of the claim is directly confirmed by the paper's own abstract/title: (1) 3D city digital twin visualization — \"a digital twin application to visualize a smart area in South Korea\" built with Cesium for Unreal + DataSmith/Unreal Engine; (2) Mixture-of-Experts deep learning model — the title itself says \"MoE-Based,\" and the text specifies a \"Mixture-of-Expert (MoE) model architecture with two main backbones, namely Long Short-Term Memory (LSTM) and a Liquid Neural Network (LNN)\"; (3) personal thermal comfort — \"a deep learning model for personal thermal comfort analysis\"; (4) energy optimization — the model \"can be useful for managing and saving building and household energy consumption.\" Source quality is appropriate: a peer-reviewed journal primary source matching the claim, published 2025-01-24 (current, not outdated). No contradicting evidence found. The MoE term here means a model-architecture mixture-of-experts (LSTM+LNN), which matches the claim's wording.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "Verified against the primary source (MDPI Sensors 2025, 25(3):705, \"Digital Twin Smart City Visualization with MoE-Based Personal Thermal Comfort Analysis,\" Lam et al., Dong-A University) via PMC11820799. The paper explicitly states: \"We build thermal comfort using a Mixture-of-Expert (MoE) model architecture with two main backbones, namely Long Short-Term Memory (LSTM) and a Liquid Neural Network (LNN).\" The abstract confirms it \"utiliz[es] a deep learning model for personal thermal comfort analysis, which can be useful for managing and saving building and household energy consumption,\" and the 3D visualization is built with \"Cesium for Unreal\" plus Unreal Engine. The claim's core (DT + 3D city viz + MoE DL + personal thermal comfort) is accurately supported by a current (Jan 2025) primary journal source, matching claim strength. ONE QUALIFICATION: energy \"optimization\" is presented in the paper as a potential application / future work (\"Future work will focus on... energy management\"), NOT a demonstrated result; the claim's wording \"optimize\" slightly overstates this, though the supporting quote's \"enabling optimization\" is consistent with the paper's potential framing. SEPARATE CAVEAT for the research context: the system uses Cesium-for-Unreal-Engine (native desktop game engine), NOT browser-based three.js/WebGL — the claim does not assert web-browser, so this is not a refutation but is material for the KSEF research-gap (browser-based) angle.",
+   "confidence": "high",
+   "counterSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11820799/"
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is well-supported and independently corroborated. The primary source (Kikumoto et al., 2026, \"Comprehensive Experimental Database for Validating CFD Simulations in Urban Wind Environment: Benchmark Cases Curated by the Architectural Institute of Japan,\" Japan Architectural Review, DOI 10.1002/2475-8876.70083 — a peer-reviewed journal) contains the exact supporting quote: measurements of \"wind velocity, turbulence, pollutant (tracer) concentration, and temperature under various flow and thermal conditions\" across 13 benchmark cases. Independent corroboration: a second search of AIJ guidebook history confirms the AIJ \"expanded the scope... to include the use of large-eddy simulation (LES) and the application of CFD to pollutant and heat dispersion analyses,\" with the 2020 revision adding \"new cases that include pollutant and heat dispersions around buildings.\" A third source confirms the dataset enables \"assessment of the reproducibility and uncertainty of the tracer gas dispersion results.\" Thus the database supports validation of BOTH pedestrian wind environment and pollutant dispersion. Source quality matches claim strength (peer-reviewed AIJ journal, 2026, current, not marketing/forum). The word \"simultaneously\" in the claim refers to the database as a whole covering both domains (different cases provide different quantities), not a single case containing all four — this is a fair reading, not an overreach. No contradicting evidence found.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is fully supported and accurately characterizes the primary source. The paper (S0360132312002776) is \"Pedestrian wind comfort around buildings: Comparison of wind comfort criteria based on whole-flow field data for a complex case study\" by Janssen, Blocken & van Hooff, Building and Environment, 2013 (TU/e research portal and Semantic Scholar confirm authorship/title). Every element of the claim is independently corroborated: (1) \"3D steady Reynolds-averaged Navier-Stokes (RANS) equations and the realizable k-e model are used to provide part of the aerodynamic information\"; (2) \"validation is conducted with on-site measurements\" (with a reported ~25% deviation between measured and simulated mean wind speed at high-gradient locations); (3) \"the case study area is the campus of Eindhoven University of Technology\"; (4) the study computes whole-flow-field data for pedestrian wind comfort assessment around buildings, comparing Isyumov/Davenport, Lawson, Melbourne and NEN 8100 criteria. Source quality is high: peer-reviewed Building and Environment (Elsevier), from Blocken's group, a leading authority on urban CFD/pedestrian wind comfort. No contradicting evidence found. The claim's phrasing (\"whole-flow-field wind data\") mirrors the paper title exactly.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim faithfully reproduces the abstract of a real peer-reviewed paper: Liu, Zhang, Shao & Wu, \"Accurate and efficient urban wind prediction at city-scale with memory-scalable graph neural network,\" Sustainable Cities and Society, Vol. 99, Art. 104935, Sept 2023 (Elsevier; also SSRN preprint #4494459 and ADS 2023SusCS..9904935L). The abstract states SGMS-GNN demonstrates \"a substantial reduction in GPU memory usage of up to 70% when applied to large-scale urban wind predictions compared to other GNN methods,\" and that it \"maintains consistent GPU memory usage as the simulation domain increases,\" achieving \"high prediction accuracy even for large simulation domains and high mesh resolutions that were challenging for other GNN methods\" (scaling to ~2 million mesh points). This directly supports BOTH parts of the claim: (1) the up-to-70% memory reduction vs other GNNs, and (2) enabling city-scale prediction where standard GNNs hit memory limits. The claim preserves the \"up to\" qualifier and does not overstate. Source is a primary peer-reviewed journal, matching the claim's strength; topic is recent (2023). No contradicting source found; the memory-scalability problem is independently corroborated by X-MeshGraphNet (NVIDIA, arXiv 2411.17164, 2024). Minor caveat (does not refute): the 70% is the authors' self-reported best-case figure benchmarked against unspecified \"other GNN methods,\" not independently replicated — but the claim's \"up to\" wording correctly reflects this.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is well-supported and accurate. The source (DOI 10.1007/978-3-031-43699-4_43) is \"Requirements for Web-Based 4D Visualisation of Integrated 3D City Models and Sensor Data in Urban Digital Twins\" by Gitahi and Kolbe (2024), published in Springer's \"Recent Advances in 3D Geoinformation Science\" (3DGeoInfo 2023 conference proceedings). Two independent web searches returned the abstract language near-verbatim: \"The study investigates the requirements for the web visualisation of semantic 3D city models enriched with time-dependent properties from IoT and simulation data\" — matching the supporting quote exactly. The claim's phrase \"derived from IoT and simulation data\" is a faithful paraphrase of the abstract's \"from IoT and simulation data.\" Source quality matches claim strength: a peer-reviewed Springer conference chapter co-authored by Thomas Kolbe (TU Munich), a recognized authority on CityGML and semantic 3D city models. Date (2024) is current. No contradicting or qualifying evidence found. The claim is not an overreach, not outdated, and not marketing.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is a standard definitional statement that is well-supported. The primary source (Springer chapter, DOI 10.1007/978-3-031-43699-4_43) is titled \"Requirements for Web-Based 4D Visualisation of Integrated 3D City Models and Sensor Data in Urban Digital Twins\" — directly on-topic. The supporting quote (\"UDTs offer a digital representation of the physical urban environment, which supports various city applications such as monitoring mobility, air quality, and modelling simulations\") directly backs the \"air quality monitoring and mobility\" applications. Each component of the claim is independently corroborated by near-verbatim source text surfaced in search: \"Combined with 3D city models, IoT allows the interactive visualisation of patterns and trends in UDTs\" (covers IoT real-time + interactive visualization of patterns/trends); \"Sensors... continuously collect real-time data on... air quality, traffic flow\"; CityGML provides the semantic 3D city model layer. Multiple independent peer-reviewed sources (OGC docs.ogc.org/dp/24-025.html, Frontiers, MDPI Sustainability 16/19/8337) give the same definition. Searches for contradicting/critical literature returned only critiques of UDT practical maturity (data interoperability, scalability, theory-practice gap, limited real-world implementations) — these qualify how well UDTs perform in practice but do NOT dispute the definitional claim of what UDTs combine and aim to support. The claim is modest (not extraordinary), current (2023-2024), from a peer-reviewed academic source, and not marketing fluff. Source quality matches claim strength.",
+   "confidence": "high",
+   "counterSource": "Critiques exist (MDPI Sustainability 2024 16/19/8337; ScienceDirect S2666188826002595) but target UDT implementation maturity/interoperability/scalability, not the definition itself — so they do not refute the claim."
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is directly and accurately supported by the primary source: Kent, Grimmond, Gatey & Hirano (2019), \"Urban morphology parameters from global digital elevation models: implications for aerodynamic roughness for wind-speed estimation,\" Remote Sensing of Environment (the exact ScienceDirect article S0034425718304413; open-access mirror at centaur.reading.ac.uk/79656). The abstract confirms each component: (a) urban morphology and aerodynamic roughness parameters ARE derived from three global DEMs — ASTER, SRTM, and TanDEM-X; (b) these parameters underpin wind-speed estimation (the paper's title and stated purpose); (c) the abstract explicitly states \"Parameter errors are least for the TanDEM-X data,\" and that \"proposed corrections to TanDEM-X parameters lead to improved wind-speed estimates.\" Independent accuracy assessments corroborate TanDEM-X superiority over ASTER (e.g., MDPI Remote Sensing 2020 vertical-accuracy study: TanDEM-X 12m RMSE 2.3m/NMAD 0.8m vs ASTER GDEM v3 RMSE 8.9m/NMAD 7.1m). The source is a peer-reviewed journal (high-quality primary source), is recent enough (2019), and is not a press release or cherry-picked benchmark. No contradicting evidence found. One minor nuance: the paper notes all GDEMs underestimate height-based parameters due to roughness-element merging and that TanDEM-X needs empirical correction — but this qualifies rather than refutes the claim that TanDEM-X is the most accurate of the three.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "Both load-bearing numbers are verbatim-supported in the primary source (arXiv:2311.07985v1, Aramburu et al., \"Configurable convolutional neural networks for real-time pedestrian-level wind prediction in urban environments\"). (1) The U-Net CNN trained on RANS CFD for pedestrian-level urban wind is the paper's exact subject (abstract + Sec. methods: \"convolutional neural network (CNN) approach based on the U-Net architecture,\" CFD \"using ... Reynolds-averaged Navier-Stokes (RANS) equations\"). (2) Sub-1ms inference is stated directly: \"All the models are below 1 ms in run-time, making them suitable for real-time usage\" (Conclusions). (3) CFD cost is stated directly: \"the building time for a single case was around 4 h, running on a single CPU.\" So \"under 1 ms vs ~4 h per CFD case\" is fully supported.\n\nCAVEATS (qualify but do not refute): (a) The \"~14,400x speedup\" figure is NOT in the paper; it is a reader-derived number and it is arithmetically wrong — 4 h = 14,400 seconds, so vs ~1 ms (0.001 s) the true ratio is ~14,400,000x, not 14,400x. The author appears to have confused \"14,400 seconds\" with the speedup factor. The error UNDERSTATES the real gap, so it doesn't inflate the claim. (b) The comparison mixes hardware: the ~4 h CFD ran on a single CPU, while the <1 ms inference was measured on a rig with \"4 NVIDIA RTX 3090 MSI graphics cards\" (a consumer GPU, so \"standard consumer hardware\" is defensible but not a single modest machine). These are apples-to-oranges but standard for surrogate-model speedup reporting.\n\nVerdict: core factual content (under-1ms real-time inference vs ~4h CFD via U-Net/RANS surrogate) is well-supported by a legitimate primary preprint and is current/active research. The mislabeled \"~14,400x\" is the only defect and it understates rather than exaggerates, so it is not grounds to kill the claim.",
+   "confidence": "high",
+   "counterSource": "https://arxiv.org/abs/2311.07985 (primary source itself; no contradicting source found). Note: the \"~14,400x\" derived factor is not in the source and is arithmetically off (true ratio ~14.4M x)."
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is well-supported, current, and matches the source's strength. (1) The primary source — MDPI Fluids 2025, \"Rapid CFD Prediction Based on Machine Learning Surrogate Model in Built Environment: A Review\" (https://www.mdpi.com/2311-5521/10/8/193) — is a peer-reviewed review whose abstract states verbatim: \"Combining machine learning (ML) with CFD to predict flow fields in built environments offers a promising way to increase simulation speed while maintaining reasonable accuracy.\" The claim faithfully mirrors this, including the hedge \"reasonable accuracy\" rather than asserting perfect accuracy, so it is NOT an overreach. (2) Independent peer-reviewed corroboration with quantitative metrics: GAN-based urban wind surrogate (Building and Environment, ScienceDirect S0360132323004110) reports ~98.2% correlation and 2.4% mean squared error vs. experiment; a hierarchical deep-learning pedestrian-wind model reports R²=0.97-0.98 with ~85.6% mean RMSE reduction; Local-FNO microclimate models report avg error 0.35 m/s velocity; and surrogate runtimes drop from hours to <1 second per prediction. (3) Adversarial searches for \"limitations/generalization failure\" returned only QUALIFICATIONS (data availability, generalization, accuracy degradation in complex wake regions, speed-accuracy trade-off) — not contradictions; these are consistent with the claim's \"reasonable\" (not perfect) framing. (4) Not outdated: source is 2025, corroborating studies 2023-2026. (5) Not marketing/cherry-picked: multiple independent academic journals, not a vendor or single benchmark. The claim's strength (\"credible alternative,\" \"reasonable accuracy\") is calibrated to mainstream field consensus.",
+   "confidence": "high",
+   "counterSource": "No credible refuting source found. Searches surfaced only qualifying caveats (generalization, data needs, wake-region accuracy, speed-accuracy trade-off) consistent with the claim's hedged framing, e.g. \"Machine learning as CFD surrogate models... A review\" (ScienceDirect S0360132325011382) and the review's own challenges section."
+  },
+  {
+   "refuted": false,
+   "evidence": "Verified against the open-access full text (PMC11820799, the PMC mirror of doi:10.3390/s25030705, \"Digital Twin Smart City Visualization with MoE-Based Personal Thermal Comfort Analysis,\" Lam et al., Sensors 2025, 25, 705). The paper explicitly states it used \"Cesium for Unreal, a powerful tool for integrating 3D geospatial data, and leveraging DataSmith to convert 3D data into Unreal Engine format,\" and describes \"the platform built using Unreal Engine\" / \"Unreal Engine 5 (UE5)\" running at ~40 fps as the rendering environment for a digital twin of \"a smart area in South Korea.\" The full text contains NO mention of CesiumJS-web, three.js, or WebGL — rendering occurs natively in Unreal Engine, a game-engine/desktop pipeline. Every element of the claim (Cesium for Unreal, DataSmith, Unreal Engine, South Korea smart area, game-engine/desktop NOT browser/WebGL) is directly supported by the primary source. Source is a peer-reviewed MDPI journal (Sensors), current (Jan 2025), matching the claim's strength. Quote-to-claim mapping is sound, not an overreach.",
+   "confidence": "high",
+   "counterSource": "No credible contradicting source found. Searches returned only the paper itself and its mirrors (ResearchGate, MDPI, PMC), all corroborating the Unreal Engine / Cesium for Unreal / DataSmith pipeline. No source disputes or qualifies the game-engine (non-browser) characterization."
+  },
+  {
+   "refuted": false,
+   "evidence": "The cited PII S0360132312002776 resolves to Janssen, Blocken & van Hooff (2013), \"Pedestrian wind comfort around buildings: Comparison of wind comfort criteria based on whole-flow field data for a complex case study,\" Building and Environment 59:547-562 (DOI 10.1016/j.buildenv.2012.10.012). The TU/e research portal abstract/details confirm every element of the claim: it employs \"3D steady Reynolds-averaged Navier-Stokes (RANS) equations with the realizable k-epsilon turbulence model,\" the case study is the Eindhoven University of Technology campus, the simulations were \"validated through on-site measurements,\" and it uses \"whole-flow-field data from CFD simulations\" for pedestrian wind comfort assessment around buildings. The paper title itself contains \"whole-flow field data.\" This is a primary peer-reviewed source (Elsevier, Building and Environment) from the Blocken group, a leading authority on urban CFD/pedestrian wind comfort; the methodology described (3D steady RANS realizable k-e, on-site validation) is standard and uncontroversial. One caveat checked and dismissed: search engines initially surface a sibling paper (the Eindhoven decision-framework paper, S1364815211002647 in Environmental Modelling & Software) that shares the same methods, but the specific cited PII correctly maps to the Building and Environment whole-flow-field paper, which independently satisfies all claim elements. No contradicting evidence found.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "All five components of the claim are verbatim confirmed in the primary source (arXiv 2311.07985, \"Configurable convolutional neural networks for real-time pedestrian-level wind prediction in urban environments\"), extracted from the downloaded PDF: (1) OpenFOAM v2206 — \"CFD simulations are performed using the open-source CFD simulation OpenFOAM, v2206.\" (2) RANS realizable k-epsilon — \"the flow is governed by the Reynolds-averaged Navier-Stokes (RANS) equations... In this work, the realizable version of the standard k-ϵ model is used.\" (3) SIMPLE solver — \"the SIMPLE algorithm was used for this purpose.\" (4) ~10 million cells — \"In total, the number of grid cells were around 10 million cells.\" (5) 1.5m near-building resolution — \"Two levels of 1:2 refinement were used near the buildings, giving a cell size near the buildings of 1.5 m.\" Mesh generated with snappyHexMesh; training data extracted below the 2m level (first cell 0.2m). Dataset = 163 urban scenes (the search summary's \"94 geometries\" appears to be from a related earlier paper, not this one), 8 wind directions. The claim describes the CFD training-data pipeline correctly with no overreach. Source is the primary peer-reviewed-track preprint (also published Wiley CACAIE, mice.13221, 2024); quality matches claim strength.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is strongly supported by the cited primary source and corroborated by independent sources. The cited paper (Kikumoto et al., 2026, Japan Architectural Review / Wiley, DOI 10.1002/2475-8876.70083) is literally titled \"Comprehensive Experimental Database for Validating CFD Simulations in Urban Wind Environment: Benchmark Cases Curated by the Architectural Institute of Japan.\" Multiple sources confirm the database comprises 13 benchmark cases ranging from simplified building geometries (e.g., single/array building blocks) to complex urban configurations (actual city districts). The AIJ originated this via a 1997 working group and a \"Guidebook for CFD Predictions of Urban Wind Environment\" (aij.or.jp/jpn/publish/cfdguide), with boundary conditions and wind-tunnel results provided as Excel/CAD files. Third parties (SimScale, SimFlow) already use named AIJ Cases (B, C, D, E, F, G) as standard CFD validation references, confirming \"ground-truth validation reference\" framing. Minor qualifier: historically some AIJ data was sold or in obsolete formats; the 2026 data paper's explicit purpose is to systematically compile and openly publish this data — which actually strengthens the high-school-accessibility part of the claim rather than refuting it. No credible source disputes the existence, the count of 13, or the simple-to-complex range. The claim is current (2026 source) and source quality (peer-reviewed journal data paper from a national professional institute) matches the claim strength.",
+   "confidence": "high",
+   "counterSource": "No credible contradicting source found. The only friction is historical data-access difficulty (obsolete formats / purchase-only) noted in AIJ materials, but the cited 2026 data paper resolves this by openly compiling the data, so it does not refute the claim."
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is well-supported by the primary source. The Springer chapter (DOI 10.1007/978-3-031-43699-4_43) is titled \"Requirements for Web-Based 4D Visualisation of Integrated 3D City Models and Sensor Data in Urban Digital Twins.\" Multiple independent retrievals reproduced the supporting quote near-verbatim (\"investigates the requirements for the web visualisation of semantic 3D city models enriched with time-dependent properties from IoT and simulation data\") and the corroborating abstract context confirms scope: semantic 3D city models per CityGML/OGC, time-dynamic CityGML ADEs (Energy ADE, Dynamizer ADE), CZML/Cesium for visualizing time-dependent properties, IoT enabling real-time data collection, and dynamic processes from simulations (e.g., traffic). The official title uses \"Sensor Data\" rather than \"IoT and simulation data,\" but the abstract explicitly grounds the work in both IoT real-time data and simulation-derived dynamic properties, so the paraphrase is faithful, not an overreach. No contradicting source found. Source is a 2024 peer-reviewed Springer book chapter — adequate quality and current for this non-extraordinary descriptive claim.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The exact supporting quote is confirmed verbatim in the primary source: MDPI Fluids 2025, 10(8):193, \"Rapid CFD Prediction Based on Machine Learning Surrogate Model in Built Environment: A Review\" — \"for built environment applications, the high computational cost of CFD hinders large-scale scenario simulation and efficient design optimization.\" The claim faithfully paraphrases this. The framing is field consensus, corroborated by independent sources: CFD described as \"computationally heavy, expensive, and time-consuming\" (SimScale; PMC9336517), and the entire surrogate/ML wind literature (FastFlow arXiv:2211.12035, GAN-based S0360132323004110, configurable CNN arXiv:2311.07985, U-net models reporting up to ~800x speedups, PINNs cutting cost 1-2 orders of magnitude) is explicitly motivated by replacing costly CFD for rapid, large-scale, design-stage prediction. The source is a current (2025) peer-reviewed review directly on-topic, adequate for the claim's strength. The one qualification: cost is not the ONLY barrier — turbulence-model/epistemic uncertainty, boundary conditions, geometry treatment, and validation-data scarcity are also major (58% of urban CFD studies don't validate against experiments), so the words \"central\"/\"precisely\" are slightly overstated and surrogate models inherit CFD's accuracy/training-data limits. But this qualifies rather than contradicts the core claim, which holds: high cost is the barrier to large-scale scenario simulation and optimization, and fast approximation targets exactly that gap.",
+   "confidence": "high",
+   "counterSource": "Validation-accuracy literature (PMC9336517 \"Recent advances in modeling turbulent wind flow at pedestrian-level\"; AIJ/COST validation guidelines) shows turbulence-model uncertainty, boundary conditions, and lack of validation data (58% of urban CFD studies unvalidated) are co-equal barriers, qualifying but not refuting the \"central barrier\" framing."
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is directly and accurately supported by the primary source (arXiv 2311.07985, \"Configurable convolutional neural networks for real-time pedestrian-level wind prediction in urban environments,\" Nov 2023). The paper explicitly states: (1) Architecture — \"our work introduces a convolutional neural network (CNN) approach based on the U-Net architecture\"; (2) Real-time on consumer hardware — abstract: \"Testing on standard consumer hardware shows that our model can efficiently predict wind velocities in urban settings in real time\" (matches supporting quote verbatim); (3) CFD surrogate — frames itself as accelerating over \"traditional Computational Fluid Dynamics (CFD) methods [with] limitations in computation, cost, and time.\" Independent literature corroborates the approach class (deep-learning urban-wind surrogates run ~1/900 of CFD time; e.g., MDPI Appl. Sci. 14(10):4087). No source contradicts the core claim. Minor caveat (not refuting): the model predicts a single 2D pedestrian-height plane using projected building heights as input, not full 3D/unsteady flow, and the paper reports a Pareto accuracy/efficiency trade-off rather than CFD-parity accuracy — but the claim only asserts a \"fast surrogate,\" which the paper supports. The claim does not overstate accuracy.",
+   "confidence": "high",
+   "counterSource": "No credible contradicting source found. The closest qualifier (2D-plane limitation, relative-comparison interpretation) appears in related surrogate-model literature but does not contradict this claim's scope."
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is directly and accurately supported by the primary source (arXiv 2311.07985, \"Configurable convolutional neural networks for real-time pedestrian-level wind prediction in urban environments\"). The abstract states verbatim: \"The process of generating a wind flow prediction at pedestrian level is reformulated from a 3D CFD simulation into a 2D image-to-image translation task, using the projected building heights as input.\" This matches the supporting quote exactly. The paper uses a U-Net CNN and confirms real-time inference: \"our model can efficiently predict wind velocities in urban settings in real time\" on consumer hardware. The claim's characterization of projecting building heights into a 2D image (instead of a full 3D field) as the dimensionality-reduction step enabling fast inference is a faithful, non-overreaching paraphrase of the method, not marketing fluff. Source is a primary peer-reviewable arXiv preprint (2023), current for this fast-moving field. No contradicting evidence found; the abstract itself is the authoritative description of the authors' own method.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The paper is \"Spatial Modelling of Urban Wind Characteristics: Review of Contributions to Sustainable Urban Development\" (Buildings 2024, 14(3), 737, MDPI). Web search of the source confirms it uses a PRISMA systematic review framed around contributions to sustainable urban development, and categorizes reviewed articles under \"two distinctive approaches: (a) studies adopting the wind morphometric approach... and (b) studies adopting other modeling approaches.\" This directly supports the claim's two-category structure (wind morphometric methodology vs. other spatial modelling techniques) and the sustainable-development-goals framing (per the paper title and PRISMA-to-sustainable-urban-development scope). One search snippet alternatively glossed approach (b) as the \"urban climate mapping approach,\" but this is still consistent with \"other spatial modelling techniques\" and does not contradict the claim. The \"alternative framing to CFD\" parenthetical is a fair characterization since the review centers on morphometric/spatial-modelling rather than CFD. MDPI itself blocks direct WebFetch (403), but the title, scope, and two-approach taxonomy are confirmed across multiple search results. Source is a peer-reviewed primary journal article — quality matches the descriptive (non-extraordinary) claim. No contradicting evidence found.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is well-supported and accurately matches the primary source. arXiv 2110.02443 is titled \"Pedestrian Wind Factor Estimation in Complex Urban Environments\" and explicitly develops a cGAN-based data-driven workflow to estimate pedestrian wind comfort, replacing CFD and reducing computation \"from days to seconds.\" The supporting quote is faithful, not an overreach. The claim is further corroborated by multiple independent peer-reviewed sources: Kastner & Dogan, \"A GAN-based surrogate model for instantaneous urban wind flow prediction,\" published in Building and Environment (ScienceDirect, S0360132323004110, 2023) — a reputable Elsevier journal; \"Conditional Generative Adversarial Networks for Pedestrian Wind Flow Approximation\"; and a 2025/2026 hierarchical predictor-refiner model (arXiv 2510.27101 / Building and Environment S0360132326001605) using a U-Net + cGAN, reporting SSIM of 75-97% and runtime reduction from >5 hours to <1 second. The approach is current (active 2021-2026), not outdated, and not a marketing/press claim — it appears across arXiv preprints and peer-reviewed journals. Source quality clearly matches the modest, non-extraordinary claim strength.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is well-supported by a peer-reviewed primary source. The paper is Liu, Zhang, Shao & Wu, \"Accurate and efficient urban wind prediction at city-scale with memory-scalable graph neural network,\" Sustainable Cities and Society (2023), DOI S2210670723005462 — a Q1 Elsevier journal. SGMS-GNN = Subgraph + Multi-Scale GNN. Multiple independent abstract sources (ScienceDirect, ADS 2023SusCS..9904935L, SSRN 4494459) corroborate: \"the model outperforms the CFD model on which it is trained by running 1-2 orders of magnitude faster,\" plus a 70% GPU-memory reduction enabling city-scale domains. The model is trained on a validated CFD dataset of wind velocity fields over randomly generated building layouts, then predicts urban wind velocity fields. The speedup figure (1-2 orders of magnitude) is consistent and conservative relative to comparable GNN-CFD surrogates (e.g., PIGNN-CFD). Source quality matches claim strength; the work is current (2023) for the field; not a marketing/press-release claim. Only minor caveat: the claimant's phrase \"real-time alternative\" is a slight extrapolation beyond the paper's literal \"1-2 orders of magnitude faster\" wording, but it is a reasonable inference and does not falsify the core quantitative claim. Citation is accurate. Not refuted.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is well-supported by the primary source and corroborated across multiple independent sources. The Springer paper (Environmental Fluid Mechanics, 2008, DOI 10.1007/s10652-008-9084-5) is literally titled \"Evaluation of the QUIC-URB FAST RESPONSE urban wind model for a cubical building array and wide building street canyon,\" confirming the \"fast-response\" descriptor verbatim. Search corroboration establishes the technical specifics: (1) Diagnostic/non-CFD: QUIC-URB is \"based on the Röckle diagnostic wind modeling strategy\"; \"Röckle-type models do not solve transport equations for momentum or energy; rather, they rely heavily on empirical parameterizations and mass conservation\" — confirming it is diagnostic, mass-consistent, and empirical rather than CFD (which solves Navier-Stokes/transport equations). (2) Rapid alternative to CFD: \"Urban wind flow and dispersion models are needed that can satisfactorily account for the effects of the 3D building geometries but which run much faster than Computational Fluid Dynamics (CFD) models. With sufficient speed, the models can be used for rapid response.\" The QUIC system explicitly \"attempts to fill an important gap between the fast, but non-building-aware Gaussian plume model and the building-aware but slow CFD model.\" No contradicting source was found; QUIC was developed at Los Alamos National Laboratory and is well-established in the literature (multiple peer-reviewed Springer/Env. Fluid Mech. papers). The 2008 date is not a concern because the claim is about the model's fundamental design philosophy (diagnostic vs. CFD), which has not changed.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is directly supported by the primary source: Kent, Grimmond, Gatey & Hirano (2019), \"Urban morphology parameters from global digital elevation models: implications for aerodynamic roughness and for wind-speed estimation,\" Remote Sensing of Environment 221:316-339, DOI 10.1016/j.rse.2018.09.024 (peer-reviewed, top-tier journal). The published abstract (verified via pdftotext extraction of the open-access CentAUR copy, centaur.reading.ac.uk/79656) states verbatim: \"Further comparison in five cities (Auckland, Greater London, New York, Sao Paulo, Tokyo) provides basis for empirical corrections to TanDEM-X-derived geometric parameters. These reduce the error in parameters across the cities and for a separate location... The proposed corrections to TanDEM-X parameters lead to improved wind-speed estimates.\" Paper highlights also confirm \"Empirical corrections to TanDEM-X parameters developed from five global cities\" and \"Corrections improve estimation of parameters.\" All five named cities match exactly. Source quality matches claim strength (RSE, IF ~13; Grimmond is a recognized urban-climatology authority). No contradicting source found. One minor imprecision: wind-speed estimates were validated against Doppler lidar at a single central-London site, while the five cities were used to DERIVE the parameter corrections — the claim slightly conflates the two, but its core assertion (\"corrections... measurably improve urban wind-speed estimates\") is explicitly stated in the abstract and is not an overreach.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is directly and verbatim supported by the primary source. The MDPI Fluids 2025 peer-reviewed review \"Rapid CFD Prediction Based on Machine Learning Surrogate Model in Built Environment: A Review\" (mdpi.com/2311-5521/10/8/193, indexed in DOAJ) states: \"the high computational cost of CFD hinders large-scale scenario simulation and efficient design optimization\" in built-environment applications. The claim's paraphrase introduces no overreach. Attempts to refute failed: a targeted search for \"CFD cost overstated / not the bottleneck\" returned zero contradicting sources and instead reinforced the consensus. Multiple independent peer-reviewed sources corroborate the quantitative basis: city-scale steady RANS takes \"hours to days\" and LES \"days to weeks\" of wall-clock time, rendering iterative urban-design workflows, scenario exploration, and operational/real-time digital twins infeasible (ScienceDirect \"Accurate and efficient urban wind prediction at city-scale with memory-scalable graph neural network\", Sustainable Cities and Society; arXiv 2501.05499 Fourier Neural Operator urban wind; arXiv 2505.14703 fast urban CFD; MDPI Applied Sciences 14/10/4087). This computational expense is the explicitly stated, field-wide motivation for ML surrogates/fast approximations (reported speedups of 800x–900x vs CFD). The source is current (2025), non-extraordinary, and matches a broad literature consensus; the claim strength is well-matched to source quality.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "Claim is well-supported and corroborated by multiple peer-reviewed sources. Primary source arXiv:2110.02443 (ACML 2021) explicitly states it uses a cGAN architecture as a CFD-alternative surrogate to estimate urban wind fields for pedestrian comfort, \"reducing computation from days to seconds.\" Quote matches paper content (not an overreach). Independent corroboration: Kastner & Dogan, \"A GAN-Based Surrogate Model for Instantaneous Urban Wind Flow Prediction,\" Building and Environment (ScienceDirect, 2023) reports SSIM 75-97% on 564 urban geometries, cutting >5h CFD to <1s. Further corroboration: hierarchical U-Net+cGAN predictor-refiner for pedestrian-level urban winds (arXiv:2510.27101, Building and Environment, 2025). Claim is appropriately hedged (\"can be used... as an alternative\"), does not overstate accuracy, is current (2021-2025), and rests on peer-reviewed journal/conference sources, not marketing. No credible source disputes general feasibility.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is accurately supported by the primary peer-reviewed source. The paper (Lam et al., \"Digital Twin Smart City Visualization with MoE-Based Personal Thermal Comfort Analysis,\" Sensors 2025, 25(3):705, doi:10.3390/s25030705; open-access full text at PMC11820799), published 2025-01-24, states verbatim: \"We build thermal comfort using a Mixture-of-Expert (MoE) model architecture with two main backbones, namely Long Short-Term Memory (LSTM) and a Liquid Neural Network (LNN).\" It describes \"a deep learning model for personal thermal comfort analysis\" that is \"useful for managing and saving building and household energy consumption,\" and builds \"a digital twin application...to visualize a smart area in South Korea\" using \"Cesium for Unreal...for integrating 3D geospatial data.\" All four claim elements (MoE deep learning, personal thermal comfort, building/household energy management, 3D city digital twin coupling) are explicitly present. Minor caveat: the paper frames energy as \"managing and saving\" rather than a fully closed-loop \"optimization\" loop, and the MoE directly analyzes comfort rather than directly controlling energy — but the claim's phrasing fairly tracks the stated purpose. No contradicting sources found. Source quality (peer-reviewed primary, current) matches the claim strength.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is well-supported by a primary peer-reviewed source: Liu, Zhang, Shao & Wu, \"Accurate and efficient urban wind prediction at city-scale with memory-scalable graph neural network,\" Sustainable Cities and Society (Elsevier, 2023; vol 99, art. 104935; DOI base S2210670723005462). Independent WebSearch retrieval of the abstract content directly confirms the model (SGMS-GNN) predicts wind velocity fields in urban environments at city-scale and \"outperforms the CFD model on which it is trained by running 1-2 orders of magnitude faster\" — matching the supporting quote nearly verbatim. The model is explicitly framed as an alternative to high-cost traditional CFD solvers for urban planning, supporting the \"viable fast alternative to direct CFD\" characterization. Source quality (peer-reviewed Elsevier journal) matches the claim's strength; the finding is corroborated by related GNN-CFD surrogate work (e.g., PIGNN-CFD, Building and Environment 2023). No contradicting source was found. The 1-2 order-of-magnitude speedup figure is accurate and not an overreach. Minor caveat: the paper supports \"fast\" but does not explicitly assert true \"real-time\"; however the claim hedges (\"fast/real-time\") and the load-bearing quantitative assertion holds. The 403 on direct ScienceDirect/SSRN fetch was a paywall, not absence of evidence.",
+   "confidence": "high",
+   "counterSource": "No credible contradicting source found. Only nuance: the paper does not explicitly use the term \"real-time,\" so the strict \"real-time\" portion of the claim is an inference beyond the cited text, though the \"fast alternative\" core is fully supported."
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is well-supported by the source. Web searches confirm the paper (Remote Sensing of Environment, S0034425718304413) derives urban morphology and aerodynamic roughness parameters morphometrically from three global DEMs — ASTER, SRTM, and TanDEM-X. Key confirming findings: (1) \"Urban morphology and aerodynamic roughness parameters are derived from three global digital elevation models (GDEM): ASTER, SRTM, and TanDEM-X.\" (2) \"Parameter errors are least for the TanDEM-X data\" — directly matches the supporting quote. (3) The paper validates against benchmark elevation in London (RMS terrain accuracy up to 3 m) and extends to five cities (Auckland, Greater London, New York, Sao Paulo, Tokyo), deriving empirical corrections for TanDEM-X-derived geometric parameters. (4) It documents the physical mechanism: merging of roughness elements causes height-based parameter underestimation; plan/frontal areas are over-/under-estimated, leading to underestimation of morphometric roughness parameters. The quote (\"Parameter errors are least for the TanDEM-X data\") is faithfully reproduced and not an overreach — the claim correctly frames TanDEM-X as most accurate among the three GDEMs studied, not as universally best. Source quality matches claim strength: Remote Sensing of Environment is a top-tier peer-reviewed Elsevier journal (one of the highest-impact in remote sensing). No contradicting evidence found; corroborating DEM-accuracy literature (e.g., MDPI Remote Sensing 12(21):3482) consistently ranks TanDEM-X among the most accurate freely/globally available DEMs, and notes urban areas have lower overall accuracy — consistent with, not contradicting, the claim. The claim is relevant to the research question's morphometric/parametric wind-estimation section (CFD alternative). Minor caveat: \"smallest errors\" is specifically relative to the three DEMs compared in this one study, and accuracy is degraded in urban areas generally — but the claim does not overstate beyond this.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "Claim verified against the primary source (MDPI Sensors 2025, 25(3):705, DOI 10.3390/s25030705, \"Digital Twin Smart City Visualization with MoE-Based Personal Thermal Comfort Analysis,\" Lam et al., Dong-A University, Busan, South Korea), via the open-access full text at PMC (PMC11820799). The paper explicitly: (1) builds a digital twin of \"a smart area in South Korea\" developed at Dong-A University, Busan; (2) uses \"Cesium for Unreal\" to integrate 3D geospatial data; (3) uses \"DataSmith\" to convert 3D architectural data (BIM/IFC -> CityGML LOD4) into Unreal Engine format; (4) renders in Unreal Engine with Blueprint programming, FastAPI client-server backend, running ~40 FPS on desktop NVIDIA RTX A4000 GPUs. The full text makes NO mention of web browser deployment, WebGL, three.js, or CesiumJS-web — confirming it is a game-engine/desktop pipeline, exactly as the claim characterizes it. Every component of the claim (location=South Korea, Cesium for Unreal, DataSmith, Unreal Engine, desktop/game-engine vs browser/WebGL) is directly corroborated. The supporting quote understates the claim slightly (omits the desktop-vs-browser distinction) but the full text fully substantiates the distinction. Source is peer-reviewed, current (2025), and is the primary source itself.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is a modest, definitional statement that is directly supported by the primary source and independently corroborated. The source is the peer-reviewed Springer chapter \"Requirements for Web-Based 4D Visualisation of Integrated 3D City Models and Sensor Data in Urban Digital Twins\" (Lecture Notes in Geoinformation and Cartography, doi:10.1007/978-3-031-43699-4_43, 2024). Its text states verbatim: \"Urban digital twins offer a digital representation of the physical urban environment, supporting various city applications such as monitoring mobility, air quality, and modelling simulations,\" and \"The Internet of Things (IoT) enables real-time data collection, and combined with 3D city models, IoT allows the interactive visualisation of patterns and trends in UDTs.\" The chapter uses CityGML (semantic 3D city model OGC standard) and the Cesium/CZML virtual globe stack, matching the \"semantic 3D city models\" element. Multiple independent sources corroborate (e.g., PMC11207653 \"Digital Twin Smart City: Integrating IFC and CityGML with Semantic Graph\"; OGC discussion paper docs.ogc.org/dp/24-025.html). No contradicting or qualifying source was found. Checklist: (1) fully supported by quote, no overreach — the claim is essentially a paraphrase; (2) no contradicting evidence; (3) source quality (peer-reviewed academic chapter) matches the low-strength definitional claim — it is not an extraordinary empirical/quantitative claim needing stronger proof; (4) current (2024), not outdated; (5) academic, not marketing. The claim is well-supported, current, and appropriately sourced.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is well-supported by the primary source and the broader literature. The cited Springer chapter (doi:10.1007/978-3-031-43699-4_43) is titled \"Requirements for Web-Based 4D Visualisation of Integrated 3D City Models and Sensor Data in Urban Digital Twins,\" which directly matches the claim's scope. Search-surfaced text from the source confirms: \"Urban Digital Twins ... offer a digital representation of the physical urban environment which supports various city applications such as monitoring mobility, air quality, and modelling simulations,\" and \"The Internet of Things (IoT) enables real-time data collection ... combined with 3D city models, IoT allows the interactive visualisation of patterns and trends in UDTs.\" The source explicitly addresses \"web visualisation of semantic 3D city models enriched with time-dependent properties from IoT and simulation data,\" integrating sensor data into the CityGML (semantic) model for real-time visualization of air quality, temperature, humidity. The claim's four assertions all map to the source: (1) semantic 3D city models = CityGML; (2) IoT real-time sensor data; (3) interactive visualization of patterns/trends; (4) applications incl. air quality + mobility. Multiple independent secondary sources (OGC discussion paper docs.ogc.org/dp/24-025.html, PMC11207653 on IFC/CityGML semantic-graph 3D visualization) corroborate the same characterization. No credible source contradicts or heavily qualifies this — it is a mainstream, definitional description of UDTs rather than an extraordinary or marketing claim. The claim is also a general capability/definition statement, not a quantitative benchmark, so it is not \"outdated\" in a fast-moving sense. The quote is faithfully represented, not an overreach. Only caveat: \"interactively visualize\" and \"real-time\" describe aspirational/architectural requirements in the source (it is a requirements paper) rather than a fully validated deployed system, but the claim's wording (\"supporting applications including\") is appropriately hedged and matches this framing. Source quality (peer-reviewed Springer chapter) is sufficient for this non-extraordinary definitional claim.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is directly and verbatim supported by the primary source. The abstract of Mokhtar et al., \"Pedestrian Wind Factor Estimation in Complex Urban Environments\" (ACML 2021, PMLR v157; arXiv:2110.02443) states: \"We demonstrate high quality wind field approximations while reducing computation time from days to seconds.\" It also explicitly describes \"a data-driven workflow for real-time pedestrian wind comfort estimation,\" using \"a conditional generative adversarial network (cGAN) architecture to reduce the computational [cost].\" So every element of the claim — cGAN surrogate, days-to-seconds speedup, high-quality approximation, real-time/interactive enablement — matches the paper's own wording. Source quality is adequate: peer-reviewed ML conference (ACML), primary source, not marketing. Recent enough (2021) and consistent with broader literature on ML/GAN CFD surrogates (e.g., ScienceDirect 2023 GAN urban wind surrogate, Springer 2025 deep-learning street-canyon acceleration). One caveat that prevents 'high' confidence: the \"days to seconds\" is the authors' self-characterization and the \"high quality\" claim is qualified in the body — the model underestimates the scale of impact and misses high wind-factor values in ~8% of test configurations. The claim faithfully restates the source's promotional framing but does not capture these accuracy limitations. Still, as stated, the claim is accurate to the source and not contradicted.",
+   "confidence": "medium",
+   "counterSource": "No contradicting source found. Minor qualifier: the paper's own body reports the cGAN fails to capture high wind-factor values in ~8% of configurations and underestimates impact scale, so \"high-quality\" is somewhat optimistic but is the authors' own term."
+  },
+  {
+   "refuted": false,
+   "evidence": "Verified every component verbatim against the primary source (arXiv 2311.07985, \"Configurable convolutional neural networks for real-time pedestrian-level wind prediction in urban environments,\" Clemente et al.; published 2024 in Computer-Aided Civil and Infrastructure Engineering, Wiley). I downloaded the PDF and extracted its text. Exact quotes: (1) \"CFD simulations are performed using the open-source CFD simulation OpenFOAM, v2206.\" (2) \"The flow is governed by the Reynolds-averaged Navier-Stokes (RANS) equations... In this work, the realizable version of the standard k-ϵ model is used.\" (3) \"As the RANS equations are non-linear and weakly coupled, they require an iterative procedure to solve. Here, the SIMPLE algorithm was used for this purpose.\" (4) \"Two levels of 1:2 refinement were used near the buildings, giving a cell size near the buildings of 1.5 m.\" (5) \"In total, the number of grid cells were around 10 million cells.\" Every element of the claim (v2206, RANS realizable k-ε, SIMPLE, ~10M cells, 1.5m near buildings) matches the source text exactly. No contradicting source found; the technical setup is internally consistent. The claim is well-supported by a credible primary source and is current.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is well-supported by the primary source (arxiv 2311.07985), whose title is literally \"Configurable convolutional neural networks for real-time pedestrian-level wind prediction in urban environments.\" It is also peer-reviewed as Clemente et al. 2024, \"Rapid pedestrian-level wind field prediction for early-stage design using Pareto-optimized convolutional neural networks,\" Computer-Aided Civil and Infrastructure Engineering (Wiley, mice.13221). The paper: (1) uses a U-Net-based CNN architecture; (2) reformulates 3D CFD into a 2D image-to-image translation using projected building heights; (3) explicitly states testing on standard consumer hardware shows real-time prediction (reported inference <1 ms); (4) frames the model as a fast, efficient alternative to traditional CFD for pedestrian wind comfort (PWC). Every element of the claim — U-Net CNN, pedestrian-level wind, real time, consumer hardware, CFD surrogate — maps directly to the paper. The supporting quote accurately reflects the paper rather than overreaching. Known caveats (2D-plane simplification omitting vertical/temporal coupling, reduced accuracy in complex wake regions, overly smoothed predictions) qualify ACCURACY but do not contradict the claim, which only asserts real-time fast-surrogate capability, not CFD-equivalent accuracy. Source is primary and recent (2023 arXiv / 2024 journal); no credible source disputes the core claim.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is well-supported by the primary source (Kikumoto et al., 2026, \"Comprehensive Experimental Database for Validating CFD Simulations in Urban Wind Environment: Benchmark Cases Curated by the Architectural Institute of Japan,\" Japan Architectural Review, Wiley, DOI 10.1002/2475-8876.70083). Multiple independent web searches confirm the database \"consisting of 13 benchmark cases with measurements of wind velocity, turbulence, pollutant (tracer) concentration, and temperature under various flow and thermal conditions,\" compiled from wind-tunnel and field measurements. Corroborating: the AIJ working group explicitly aimed to cover \"pedestrian-level wind problems or dispersion problems relating to concentration and temperature in cities.\" Since the database includes both wind velocity/turbulence (pedestrian wind validation) and tracer concentration (pollutant dispersion validation), the claim that it supports validation of both is sound. Source quality is high: peer-reviewed journal from the Architectural Institute of Japan, authored by recognized urban-wind CFD experts (Kikumoto, Okaze, Yoshie, Ishihara), published 2026 (current, not outdated), not marketing. Minor caveat: \"simultaneously\" is slightly loose — the database is a set of distinct benchmark cases (some wind-focused, some dispersion/thermal), not a single case measuring everything at once; but the database collectively supports both validation tasks, so the claim's substance holds.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is verbatim supported by the primary source (arXiv 2311.07985, \"Configurable convolutional neural networks for real-time pedestrian-level wind prediction in urban environments\"). The abstract states: \"The process of generating a wind flow prediction at pedestrian level is reformulated from a 3D CFD simulation into a 2D image-to-image translation task, using the projected building heights as input.\" This directly confirms (a) reformulation of 3D CFD into 2D image-to-image translation, (b) projected building heights as input, and (c) that this dimensionality reduction (using a U-Net CNN) enables real-time/efficient inference on consumer hardware. The paper is a primary source, current (2023), and the strength of the claim matches the source. The only mild interpretive element is the word \"key\" (the paper presents the 3D-to-2D reformulation as its core approach for real-time prediction, so this is consistent rather than an overreach). No contradicting evidence found; corroborating works (e.g., ScienceDirect surrogate-model and hierarchical-DL papers) use the same image-to-image surrogate paradigm.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is well-supported and accurate. The source is \"Spatial Modelling of Urban Wind Characteristics: Review of Contributions to Sustainable Urban Development,\" published in MDPI Buildings (ISSN 2075-5309), Vol. 14, Art. 737, on 8 March 2024 — a peer-reviewed journal with a documented review cycle (Submitted 22 Jan 2024 / Revised 25 Feb / Accepted 7 Mar / Published 8 Mar 2024). The abstract verbatim confirms every element of the claim: \"While prior reviews focus on reduced-scale models and computational fluid dynamics simulations, there is scant literature evaluating large-scale spatial modelling of urban wind environments. This paper aims to consolidate the understanding of spatial modelling approaches to wind characteristics in cities by conducting a systematic literature review with the PRISMA protocol.\" It is current (2024), is an academic review (not marketing/press release), and no credible source contradicts it. The review categorizes work into (a) wind morphometric approach and (b) urban climate mapping approach, consistent with the \"large-scale spatial modelling\" framing. Minor skeptical caveats: the \"distinct from prior reviews\" positioning is the authors' own self-assessment, not independently validated, and MDPI's peer-review rigor is occasionally questioned — but the claim only asserts what the paper is and what it claims, both of which are verified.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is well-supported by a primary peer-reviewed source: Liu, Zhang, Shao & Wu, \"Accurate and efficient urban wind prediction at city-scale with memory-scalable graph neural network,\" Sustainable Cities and Society (Elsevier), 2023 (ScienceDirect S2210670723005462; ADS 2023SusCS..9904935L; SSRN preprint 4494459). The supporting quote is verified verbatim across three independent sources: \"The SGMS-GNN model achieves computational speeds of 1-2 orders of magnitude faster than the base CFD model used for training\" and \"outperforms the CFD model on which it is trained by running 1-2 orders of magnitude faster.\" SGMS-GNN (Subgraph + Multi-Scale GNN) predicts urban wind velocity fields at city-scale on unstructured meshes, with a separately reported up-to-70% GPU memory reduction vs other GNNs. The training CFD was validated against wind-tunnel experiment data, supporting credibility. No contradicting source was found; sibling GNN-CFD surrogate papers (PIGNN-CFD, two-stage CFD-GNN) corroborate order-of-magnitude speedups as a field-wide pattern. Caveat (non-refuting): the speedup is GNN inference vs CFD runtime and excludes one-time training and CFD data-generation cost; the paper does not explicitly benchmark interactive 'real-time' use, so 'viable fast/real-time alternative' is a reasonable but slightly generous paraphrase. Source is current (2023), peer-reviewed, not marketing.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is accurately supported by the primary source. The paper \"Spatial Modelling of Urban Wind Characteristics: Review of Contributions to Sustainable Urban Development\" (Buildings 2024, 14(3), 737, published 2024-03-08, MDPI — an indexed peer-reviewed journal) is confirmed via multiple web searches to be (a) a systematic literature review explicitly \"conducting a systematic literature review with the PRISMA protocol,\" (b) focused on large-scale spatial modelling of urban wind environments (categorized into wind morphometric approach and urban climate mapping approach), and (c) self-positioned as distinct from prior reviews: the abstract states \"While prior reviews delve into the advancements in reduced-scale models and computational fluid dynamics simulations, there is scant literature evaluating large-scale spatial modelling of urban wind environments.\" The supporting quote matches the published abstract verbatim. No contradicting source was found. The \"distinct from prior reviews\" element is the paper's own self-positioning rather than an independently audited fact, but the claim only asserts what the paper states, which is accurate. (Direct WebFetch of the MDPI URL returned HTTP 403, so verification relied on search-engine excerpts of the abstract, which were consistent across multiple queries.)",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is directly confirmed by the primary source. The paper at DOI 10.1007/s10652-008-9084-5 is literally titled \"Evaluation of the QUIC-URB fast response urban wind model for a cubical building array and wide building street canyon\" (Environmental Fluid Mechanics, Springer Nature, 2008 — peer-reviewed primary source). Search-confirmed details: QUIC-URB is a Röckle-type diagnostic/mass-consistent fast urban wind model relying on empirical parameterizations; the test case was a 7x11 cubical building array (eleven rows streamwise, seven columns crosswind, blocks H=W=L=150mm) plus a wide building street canyon, compared against wind tunnel measurements. The paper tested standard Röckle (SR) vs. modified Röckle (MR) algorithms, with MR significantly improving results. This matches every element of the claim: 'QUIC-URB,' 'wind tunnel data,' '7x11 cubical building array,' 'wide building street canyon,' and 'empirical/wind-tunnel-based validation approach for fast urban wind models.' No overreach: the claim asserts only that such a validation approach was demonstrated, not perfect accuracy. The 2008 date does not make it outdated — the validation methodology remains standard and the paper is still cited (e.g., 2017 QUIC-URB evaluation, QES v2.2.0 documentation references).",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is directly supported by the primary source. The article title itself is \"Evaluation of the QUIC-URB fast response urban wind model for a cubical building array and wide building street canyon\" (Singh, B., Hansen, B., Brown, M.J., Pardyjak, E.R., Environmental Fluid Mechanics, 2008, Vol 8(4), pp. 281-312, doi:10.1007/s10652-008-9084-5). Multiple independent sources (Springer Nature Link, ResearchGate) confirm: (1) QUIC-URB is a Röckle-type fast-response diagnostic urban wind model relying on empirical parameterizations and mass conservation, NOT solving momentum/energy transport equations; (2) it is evaluated against WIND TUNNEL data; (3) the two test cases are a 7×11 cubical building array and a wide building street canyon. The paper tests standard Röckle (SR) vs modified Röckle (MR) parameterizations. Every specific element of the claim (model name, validation method = wind tunnel, the two geometries, fast/empirical characterization) matches the source. Source quality (peer-reviewed Springer journal) matches the claim strength. The 2008 date does not refute it because the claim is a historical statement of fact about a validation study performed, not a claim about current state-of-the-art. I was unable to access full text behind the Springer paywall, but title/abstract metadata from independent sources corroborate all specifics.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is corroborated by multiple independent sources reporting on the primary paper: Kent, Grimmond, Gatey & Hirano (2019), \"Urban morphology parameters from global digital elevation models: Implications for aerodynamic roughness and for wind-speed estimation,\" Remote Sensing of Environment 221:316-339 (a high-quality peer-reviewed journal; primary source). The publisher abstract and the University of Reading CentAUR repository both confirm: (1) empirical corrections to TanDEM-X-derived geometric/morphometric parameters were proposed; (2) comparison across the five named cities (Auckland, Greater London, New York, Sao Paulo, Tokyo) provided the basis for those corrections and \"reduce the error in parameters across the cities and for a separate location\"; (3) \"the proposed corrections to TanDEM-X parameters lead to improved wind-speed estimates.\" The supporting quote is accurate and not an overreach. One caveat (not fatal): the five-city scope applies to deriving/validating the parameter corrections, whereas the wind-speed improvement is demonstrated specifically against meteorological observations in central London, so the wind-speed validation is London-centric rather than independently across all five cities. The claim slightly blurs this but does not misrepresent the finding. No contradicting source was found; field is slow-moving so 2019 date is not outdated; not a marketing/press claim.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is verbatim supported by the abstract of arxiv 2311.07985, \"Configurable convolutional neural networks for real-time pedestrian-level wind prediction in urban environments\" (Nov 2023). The abstract states: \"The process of generating a wind flow prediction at pedestrian level is reformulated from a 3D CFD simulation into a 2D image-to-image translation task, using the projected building heights as input.\" The paper uses a U-Net CNN to predict pedestrian-level wind velocities in real time, replacing 3D CFD. The claim's characterization of this 3D-to-2D reformulation (projected building heights as input) as the key dimensionality reduction enabling fast inference accurately reflects the paper's stated motivation (CFD's cost/time limitations vs. real-time CNN inference). No contradicting source found; the claim restates the paper's own method without overreach or superlatives.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is fully supported by primary and multiple secondary sources. The primary source is a peer-reviewed journal article in Environmental Fluid Mechanics (Springer): Gowardhan, Pardyjak, Senocak, Brown, \"Evaluation of the QUIC-URB fast response urban wind model for a cubical building array and wide building street canyon\" (2010, DOI 10.1007/s10652-008-9084-5). The title itself names it the \"fast response urban wind model.\" Corroborating sources confirm the mechanism: QUIC-URB uses an empirical-diagnostic wind solver based on the Röckle diagnostic wind-modeling strategy, which does NOT solve transport equations for momentum/energy (i.e., non-CFD) but relies on empirical parameterizations plus mass conservation to rapidly produce spatially resolved urban wind fields. A separate paper is explicitly titled \"A non-CFD modeling system for computing 3D wind and concentration fields in urban environments\" (the QUIC system). The \"rapid alternative to CFD\" framing is accurate: the evaluation found QUIC-URB \"agreed fairly well with measurements and in many cases performed equally to CFD codes\" while being far cheaper. No credible source disputes or qualifies these core characterizations; the model's diagnostic/mass-consistent, fast-response, non-CFD nature is well-established in the literature. Source quality (peer-reviewed Springer journal) matches the claim strength.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is well-supported by a peer-reviewed primary source: Liu, Zhang, Shao & Wu, \"Accurate and efficient urban wind prediction at city-scale with memory-scalable graph neural network,\" Sustainable Cities and Society, vol. 99, art. 104935 (2023), DOI pii S2210670723005462. The paper's abstract (confirmed via ScienceDirect, the matching SSRN preprint abstract_id=4494459, and the ADS record 2023SusCS..9904935L) states the SGMS-GNN achieves \"a 70% reduction in GPU memory usage compared to other GNN models\" and \"maintains consistent GPU memory usage as the simulation domain increases.\" The motivation section explicitly notes standard GNNs' \"inability to handle large-scale urban wind prediction due to high GPU memory requirements\" — i.e., they run out of memory at city scale — which the claim accurately paraphrases. The \"up to 70%\" qualifier matches the source verbatim. No contradicting or qualifying source was found. The model is also reported to run 1-2 orders of magnitude faster than the CFD it is trained on. Source quality (peer-reviewed journal + preprint + ADS) matches the claim's strength; the claim is current (2023, fast-moving field but not stale) and is not marketing/forum content.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is well-supported and accurate. The source is \"Spatial Modelling of Urban Wind Characteristics: Review of Contributions to Sustainable Urban Development,\" MDPI Buildings, vol. 14(3):737, March 2024 — a peer-reviewed journal. Multiple independent web searches confirmed the abstract verbatim: \"While prior reviews focus on reduced-scale models and computational fluid dynamics simulations, there is scant literature evaluating large-scale spatial modelling of urban wind environments. This paper aims to consolidate the understanding of spatial modelling approaches to wind characteristics in cities by conducting a systematic literature review with the PRISMA protocol.\" Every element of the claim maps to verified text: (1) systematic literature review — confirmed; (2) PRISMA protocol — confirmed; (3) focus on large-scale spatial modelling of urban wind environments — confirmed; (4) distinct from prior reviews focused on reduced-scale models and CFD — confirmed verbatim. No contradicting source was found; the supporting quote is exact, not paraphrased or cherry-picked. The 2024 date is current. The paper categorizes reviewed work into (a) wind morphometric approach and (b) urban climate mapping approach, consistent with its stated scope.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "Claim is directly and accurately supported by the primary source (Kent et al., 2019, \"Urban morphology parameters from global digital elevation models: implications for aerodynamic roughness for wind-speed estimation,\" Remote Sensing of Environment; open-access at CentAUR/University of Reading, https://centaur.reading.ac.uk/79656/). The paper explicitly states verbatim: \"Parameter errors are least for the TanDEM-X data.\" It confirms all three claim elements: (1) urban morphology + aerodynamic roughness parameters are derived from three global DEMs — ASTER, SRTM, TanDEM-X; (2) these parameters underpin morphometric/parametric wind-speed estimation (\"the proposed corrections to TanDEM-X parameters lead to improved wind-speed estimates\"); (3) TanDEM-X yields the most accurate parameters with smallest errors. Source quality is strong (Remote Sensing of Environment, a leading peer-reviewed journal). No contradicting evidence found; independent DEM vertical-accuracy comparisons (e.g., Uuemaa et al. 2020, MDPI Remote Sensing 12(21):3482) consistently rank TanDEM-X among the most accurate global DEMs, corroborating the claim. The paper's caveat that all DEMs (including TanDEM-X) have systematic biases requiring empirical corrections reinforces rather than refutes the relative ranking. Claim is current and relevant to the morphometric-as-CFD-alternative methodology.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "confidence": "high",
+   "evidence": "The claim is well-supported and the quote is accurate, not an overreach. The primary source's own title confirms it: Kikumoto et al. (2026), \"Comprehensive Experimental Database for Validating CFD Simulations in Urban Wind Environment: Benchmark Cases Curated by the Architectural Institute of Japan,\" Japan Architectural Review (Wiley, peer-reviewed, DOI 10.1002/2475-8876.70083). Multiple independent sources corroborate the \"13 benchmark cases ranging from simplified building geometries to complex urban configurations\" with measurements of wind velocity, turbulence, pollutant concentration, and temperature: (1) the AIJ LES guidelines paper in Journal of Wind Engineering and Industrial Aerodynamics (S0167610525003174, Elsevier); (2) SimScale's documented AIJ validation cases (Cases C, D, E, F — e.g., Niigata Case E urban development, Shinjuku Case F complex Tokyo urban geometry); (3) earlier AIJ benchmark papers (Tominaga et al.) hosted on ResearchGate. The set historically had ~7 cases (A-G); the 2020/2022 revision expanded it to 13 by adding pollutant/heat dispersion cases, which matches the current primary source exactly. Source quality is strong (peer-reviewed journal + multiple independent confirmations), the claim is current (2026 publication), and it is not marketing/forum speculation. The 'high-school project can use as ground-truth' framing is reasonable since the datasets are described as publicly available and standardized for inter-model comparison, though access runs through AIJ repositories.",
+   "counterSource": "No credible contradicting source found. Minor qualifier only: the classic AIJ benchmark set was originally ~7 cases (A-G) per the 2008 AIJ Guidebook and Tominaga et al. 2008 (JWEIA S0167610508000445); the \"13 cases\" figure reflects the expanded post-2020/2022 database, not the older count."
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is directly supported by the paper's own abstract, verified via two independent retrievals (Springer metadata via search + ResearchGate summary). The paper is \"Requirements for Web-Based 4D Visualisation of Integrated 3D City Models and Sensor Data in Urban Digital Twins\" by Gitahi & Kolbe (TU Munich), in Lecture Notes in Geoinformation and Cartography, \"Recent Advances in 3D Geoinformation Science,\" Springer 2024 (DOI 10.1007/978-3-031-43699-4_43). The abstract verbatim states: \"The paper also presents a workflow and a web viewer prototype for the 4D visualisation of integrated 3D models and dynamic data.\" This matches the claim's core assertions: (a) a concrete workflow, (b) a web viewer prototype, (c) 4D = 3D + time visualization, (d) integrated 3D city models. Source quality is strong: peer-reviewed Springer chapter from a leading 3D city model / 3DCityDB research group; claim strength (a \"prototype,\" not a production system) is modest and matches the source. Current (2024), not marketing. Two minor caveats that do NOT rise to refutation: (1) the source says \"dynamic data\" (specifically IoT/sensor time-series), while the claim paraphrases this as \"dynamic processes\" — a slight generalization but not a material overreach; (2) the paper is framed primarily as a REQUIREMENTS study (\"Requirements for...\"), so the prototype is a proof-of-concept demonstrating requirements rather than a mature tool — but the claim's word \"prototype\" already conveys this preliminary status. Both caveats are within fair paraphrase; the substantive claim (they developed and present a workflow and web viewer prototype) is accurate.",
+   "confidence": "high",
+   "counterSource": "No credible contradicting source found. The only friction is internal paraphrase (\"dynamic processes\" vs the paper's \"dynamic data / sensor data\"; \"Requirements for\" framing implies the prototype is a proof-of-concept), but the paper's own abstract affirms a workflow + web viewer prototype, so the claim is not refuted."
+  },
+  {
+   "refuted": false,
+   "evidence": "Primary source arXiv:2311.07985 (\"Configurable convolutional neural networks for real-time pedestrian-level wind prediction in urban environments,\" also published as Clemente 2024 in Computer-Aided Civil & Infrastructure Engineering, Wiley) confirms every load-bearing element verbatim: (a) \"U-Net architecture\" CNN; (b) training data from CFD governed by \"the Reynolds-averaged Navier-Stokes (RANS) equations\" with the realizable k-epsilon model (94 geometries x 8 wind directions); (c) outputs pedestrian-level wind velocity components in a 2D plane from building height maps; (d) \"All the models are below 1 ms in run-time, making them suitable for real-time usage\"; (e) \"The total simulation time for a single case was around 4 h, running on a single CPU.\" Inference hardware is consumer-grade (RTX 3090). CAVEAT: the parenthetical \"~14,400x speedup\" is the claimant's own derivation, NOT stated in the paper, and is arithmetically wrong by 1000x: 4 h = 14,400,000 ms, so vs ~1 ms the ratio is ~14,400,000x, not 14,400x; it also mixes single-CPU CFD wall-time against GPU inference time (not apples-to-apples). This embellishment is inaccurate, but the substantive factual claim (U-Net on RANS CFD; sub-1 ms inference; ~4 h per CFD case) is fully and directly supported.",
+   "confidence": "high",
+   "counterSource": "No contradicting source found. Sole defect is internal: the claim's parenthetical \"~14,400x\" speedup figure is not in the paper and is off by ~1000x (should be ~14.4 million-x by the claim's own logic), and compares single-CPU CFD to GPU inference."
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is directly supported by the primary source and independently corroborated. arXiv:2110.02443 (Mokhtar, Beveridge, Cao, Drori, Oct 2021), titled \"Pedestrian Wind Factor Estimation in Complex Urban Environments,\" explicitly employs a conditional GAN (cGAN) architecture as a data-driven alternative to CFD for real-time pedestrian wind comfort estimation in complex urban environments, \"reducing computation time from days to seconds.\" This matches the claim and supporting quote nearly verbatim. The method is corroborated by multiple independent peer-reviewed/published sources: Kastner & Dogan, \"A GAN-based surrogate model for instantaneous urban wind flow prediction\" (Building and Environment, 2023, S0360132323004110), reporting ~5 hours-to-<1 second speedup at comparable CFD accuracy; the positional-encoding-augmented GAN for pedestrian wind comfort (arXiv:2112.08447, 2021); and a hierarchical U-Net + cGAN refiner approach (arXiv:2510.27101, 2025). No source disputes or heavily qualifies the existence of cGAN urban-wind surrogates. The claim is a methodological existence statement (not an extraordinary quantitative performance claim), so the primary arXiv source plus peer-reviewed corroboration is sufficient source quality. Not outdated (validated by 2023 and 2025 follow-ups). Not marketing/forum content.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is a faithful paraphrase of the paper's own abstract sentence: \"The paper presents a workflow and a web viewer prototype for the 4D visualisation of integrated 3D models and dynamic processes.\" This quote appears consistently across multiple independent search summaries of the source. CrossRef metadata (DOI 10.1007/978-3-031-43699-4_43) confirms the work: Gitahi & Kolbe, \"Requirements for Web-Based 4D Visualisation of Integrated 3D City Models and Sensor Data in Urban Digital Twins,\" a peer-reviewed Springer book chapter (Lecture Notes in Geoinformation and Cartography, pp. 707-725, published 2024, from 3DGeoInfo 2023). The authors are from TU Munich's Chair of Geoinformatics, a credible group. The claim correctly uses the word \"prototype\" (matching the source) and \"workflow,\" so it is not an overreach — it does not inflate the prototype into a deployed/validated production system. No contradicting evidence was found. Source is current (2024) and of academic quality matching the modest strength of the claim. Minor caveat: the paper's title and framing emphasize \"Requirements\" (identifying requirements/challenges), and the deliverable is explicitly a prototype rather than a polished tool — but the claim's own wording (\"concrete workflow and a web viewer prototype\") accurately reflects this, so it is not misleading. I could not access the full abstract behind Springer's paywall, but the load-bearing sentence is corroborated by multiple independent sources.",
+   "confidence": "medium",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is well-supported by the primary source and corroborated by multiple credible sources. The source article (Singh et al., Environmental Fluid Mechanics, Springer, 2008) is titled \"Evaluation of the QUIC-URB fast response urban wind model for a cubical building array and wide building street canyon\" — directly confirming \"fast response.\" Independent sources confirm each element of the claim: (1) FAST RESPONSE — described as \"a fast response model designed to generate high resolution, 3-dimensional wind fields around buildings\"; (2) DIAGNOSTIC / NON-CFD — \"based on the Röckle diagnostic wind modeling strategy\" and a \"mass consistent diagnostic wind model based on the work of Roeckle (1990, 1998)\"; crucially, \"Röckle-type models do not solve transport equations for momentum or energy; rather, they rely heavily on empirical parameterizations and mass conservation\" — explicitly non-CFD; (3) RAPID ALTERNATIVE TO CFD — \"rapidly produces spatially resolved wind fields in urban areas.\" Source quality (peer-reviewed Springer journal) matches the claim's strength. Not outdated: the model remains in active use and was cited in a 2024 RSC paper. No contradicting evidence found.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The supporting quote appears verbatim in the primary source — Wang et al. (2025), \"Rapid CFD Prediction Based on Machine Learning Surrogate Model in Built Environment: A Review,\" Fluids 10(8):193, MDPI (DOI 10.3390/fluids10080193): \"for built environment applications, the high computational cost of CFD hinders large-scale scenario simulation and efficient design optimization.\" This is a peer-reviewed 2025 review, current to the fast-moving field, so source quality matches the claim's strength. The claim is independently corroborated by multiple authoritative sources: Wang et al. (Sustainable Cities & Society 2023, \"A review of surrogate-assisted design optimization for improving urban wind environment,\" doi pii S0360132323011848) frames surrogate models as the response to CFD cost making \"extensive design exploration for pedestrian wind comfort impractical\"; quantitative speed-ups of 3–4 orders of magnitude (errors ~1.74–12.49%) are reported for ML surrogates, confirming computational cost is the bottleneck being targeted. A single RANS run for complex urban geometry can take hours-to-days / thousands of CPU-hours, with LES worse. The only mild qualification found is that the literature also cites meshing/setup time and required CFD expertise as additional barriers (Kastner & Dogan GAN surrogate work; SCS GNN city-scale paper) — but these are complementary to, not contradictory of, the computational-cost framing, and \"computational cost\" is consistently the headline barrier motivating the entire fast/real-time surrogate research direction. No credible source disputes that CFD cost is the central barrier the fast-approximation work aims to fill. The word \"central\" is a fair characterization, not an overreach.",
+   "confidence": "high",
+   "counterSource": "Mild qualifier (not a refutation): some sources (Kastner & Dogan GAN surrogate, SSRN 4334304; SCS memory-scalable GNN, pii S2210670723005462) also list time-consuming meshing, iterative nonlinear solving, and CFD-expertise requirements as restricting early-stage design use — i.e., cost is the primary but not sole barrier. This adds nuance rather than contradicting the claim."
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is well-supported, current, and source quality matches its (appropriately hedged) strength. The supporting quote from the MDPI Fluids 2025 review \"Rapid CFD Prediction Based on Machine Learning Surrogate Model in Built Environment: A Review\" (https://www.mdpi.com/2311-5521/10/8/193) literally states the claim: ML+CFD \"offers a promising way to increase simulation speed while maintaining reasonable accuracy.\" This is a peer-reviewed review article (2025, recent for a fast-moving field), not a press release or cherry-picked benchmark.\n\nMultiple INDEPENDENT peer-reviewed sources corroborate quantitatively: (1) A two-stage GNN framework (ScienceDirect, Sustainable Cities and Society) is ~280x faster than LES while maintaining accuracy; (2) GAN-based surrogate (Building and Environment, S0360132323004110) achieves SSIM 75-97% on 564 urban geometries; (3) surrogate models compute wind velocity in 0.07s (LightGBM) and temperature in 0.58s (SVR) vs hours for CFD; reported errors span 5.8-36%.\n\nThe claim's hedged wording (\"substantially increase speed,\" \"reasonable accuracy,\" \"credible alternative\") is exactly what the literature supports — it does NOT overreach to \"replaces CFD\" or \"matches LES accuracy.\" Documented limitations (poor accuracy in complex wake regions, generalization gaps, dataset bias, \"CFD-GAN cannot replace CFD in later design stages\") QUALIFY rather than contradict the claim, since \"credible alternative\" with \"reasonable accuracy\" already accommodates these. No credible source disputes that ML surrogates provide large speedups at the cost of some accuracy. The MDPI source could not be fetched directly (HTTP 403), but its title/abstract and the supporting quote were confirmed via search, and the claim is independently triangulated by ScienceDirect and Springer sources.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is fully supported by the primary source's own text. The paper is Janssen, Blocken & van Hooff (2013), \"Pedestrian wind comfort around buildings: Comparison of wind comfort criteria based on whole-flow field data for a complex case study,\" Building and Environment (S0360132312002776). I extracted the actual preprint PDF (urbanphysics.net/2013_BAE_WD_BB_TvH__Preprint.pdf). Its abstract states verbatim: \"The 3D steady Reynolds-averaged Navier-Stokes (RANS) equations and the realizable k-ε model are used to provide part of the aerodynamic information. The CFD simulations are performed on a high-resolution grid based on grid-sensitivity analysis. Validation is conducted with on-site measurements.\" It further states \"The case study area is the campus of Eindhoven University of Technology,\" and the title and body confirm whole-flow-field data used for pedestrian wind comfort assessment. Every element of the claim (3D steady RANS, realizable k-epsilon, on-site measurement validation, whole-flow-field, pedestrian comfort, university campus buildings) maps directly to the source text. Source is a peer-reviewed journal (Building and Environment, Elsevier, impact-factor venue). One minor nuance: the abstract says these equations provide \"part of\" the aerodynamic information, but this does not contradict the claim's substance. Claim verified, not refuted.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": true,
+   "evidence": "The paper (MDPI Buildings 2024, 14(3):737, \"Spatial Modelling of Urban Wind Characteristics: Review of Contributions to Sustainable Urban Development\", a PRISMA systematic review) does exist and DOES categorize reviewed articles under two approaches in relation to sustainable urban development. However, the claim misnames the second category. The actual abstract (confirmed via multiple independent search renderings) states the two distinctive approaches are: (a) the wind MORPHOMETRIC approach, and (b) the URBAN CLIMATE MAPPING approach (which \"centers on the amalgamation of wind with urban microclimate analysis\"). The claim instead calls the second category \"other spatial modelling techniques,\" which is not the paper's actual taxonomy term. The claim's quoted \"supporting quote\" (\"...wind morphometric methodology and other spatial modelling techniques\") does not match the paper's real abstract wording (\"urban climate mapping approach\"). Additionally, the parenthetical \"an alternative framing to CFD\" is an interpolation not present in or framed by the source; the paper frames its contribution around sustainable development goals, not as an explicit CFD alternative. The morphometric half and SDG framing are accurate, but the second category is materially misrepresented and a false quote is attributed to the source. (WebFetch of the MDPI page returned HTTP 403, so verification relied on search-engine renderings of the abstract, which were consistent across multiple queries.)",
+   "confidence": "high",
+   "counterSource": "https://www.mdpi.com/2075-5309/14/3/737 (abstract as rendered in search results: two approaches = \"wind morphometric approach\" and \"urban climate mapping approach\")"
+  },
+  {
+   "refuted": true,
+   "evidence": "The factual core is supported: the AIJ database (Kikumoto et al., 2026, Japan Architectural Review, DOI 10.1002/2475-8876.70083) does contain wind velocity, turbulence, tracer concentration, and temperature measurements across 13 benchmark cases, and supports validating both pedestrian wind AND pollutant dispersion. The published abstract quote confirms \"measurements of wind velocity, turbulence, pollutant (tracer) concentration, and temperature under various flow and thermal conditions.\" HOWEVER, the claim's appended interpretation — that it validates both wind fields and dispersion \"simultaneously\" — is an overreach not supported by the quote. Independent search of the paper's content shows the dispersion/heat data are \"added cases\" organized as SEPARATE benchmark cases (\"the cases ... were extended by adding new cases that include pollutant and heat dispersions\"). The four measurement types are distributed across 13 distinct cases (different geometries, flow/thermal conditions), not co-measured in a single coupled experiment. \"Simultaneously\" wrongly implies one coupled wind+dispersion validation in the same case. The word is unsupported by the quote and likely false as written; the claim should say the database supports wind and dispersion validation as separate benchmark families, not \"simultaneously.\"",
+   "confidence": "medium",
+   "counterSource": "https://onlinelibrary.wiley.com/doi/10.1002/2475-8876.70083 (abstract) and corroborating search snippets indicating dispersion/heat cases were added as separate benchmark cases rather than co-measured simultaneously. Full text is paywalled (HTTP 402), so the internal case structure could not be inspected directly."
+  },
+  {
+   "refuted": false,
+   "evidence": "Every element of the claim is confirmed verbatim from the primary source (arXiv:2311.07985, \"Configurable convolutional neural networks for real-time pedestrian-level wind prediction in urban environments,\" Clemente et al., published as Computer-Aided Civil and Infrastructure Engineering 2024, doi:10.1111/mice.13221). Quotes from the ar5iv full-text rendering: (1) Software/version: \"The CFD simulations are performed using the open-source CFD simulation OpenFOAM, v2206.\" (2) Turbulence model: \"In this work, the realizable version of the standard k–ε model is used.\" This is RANS, confirming \"RANS realizable k-epsilon.\" (3) Solver: \"Here, the SIMPLE algorithm was used for this purpose.\" (4) Mesh size: \"In total, the number of grid cells were around 10 million cells.\" matches \"~10 million cell meshes.\" (5) Near-building resolution: \"Two levels of 1:2 refinement were used near the buildings, giving a cell size near the buildings of 1.5 m.\" matches \"1.5m resolution near buildings.\" The authors generated the dataset themselves (163 urban scenes x 8 wind directions = 1,304 simulations, run on AWS via ArchiWind), so this is a primary-source methodology description, not a misread or secondary claim. The claim is an accurate, faithful paraphrase. No contradicting evidence found; source is a peer-reviewed journal paper, current (2024), not a marketing claim.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is directly and accurately supported by the primary source (arXiv:2110.02443, \"Pedestrian Wind Factor Estimation in Complex Urban Environments,\" 2021). The abstract states verbatim: \"high quality wind field approximations while reducing computation time from days to seconds.\" The full text (ar5iv) confirms the quantitative basis: CFD baseline is \"between 6 [hours] to 2 days of computation running in parallel on a 2.9 GHz i7,\" while the cGAN delivers results \"within seconds.\" Accuracy is reported as MAE ~0.20 (90th percentile 0.50), characterized by the authors as ±0.2 wind factor ≈ ±1 m/s, \"within an acceptance threshold of 1 m/s\" for pedestrian comfort — so \"high-quality approximations\" is the authors' own framing, not an overreach. The paper explicitly states its purpose is \"real-time pedestrian wind comfort estimation,\" supporting the \"interactive/real-time use\" portion. The claim is appropriately hedged (\"approximations,\" not exact CFD), current for the field, and matches the source's own language. Minor caveats (it was an arXiv preprint; the \"days\" baseline is RANS on a consumer i7 rather than optimized HPC) qualify but do not contradict the claim — the speedup of days-to-seconds is correctly attributed to what the authors measured.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim accurately reflects its primary source: Liu, Zhang, Shao & Wu, \"Accurate and efficient urban wind prediction at city-scale with memory-scalable graph neural network,\" Sustainable Cities and Society, vol. 99, 104935, 2023 (Elsevier, peer-reviewed; also SSRN preprint 4494459 and NASA ADS 2023SusCS..9904935L). Multiple independent search summaries of the abstract confirm: \"achieving a 70% reduction in GPU memory usage compared to other GNN models\" and the explicit motivation that standard \"GNNs' inability to handle large-scale urban wind prediction due to high GPU memory requirements poses a challenge.\" This directly supports both the 70% figure (framed as \"up to\") and the \"where standard GNNs run out of memory\" paraphrase. The model also reportedly runs 1-2 orders of magnitude faster than the CFD it was trained on. No contradicting source found. Caveat: the 70% is a self-reported author benchmark (\"up to\"), not independently replicated, but the claim correctly represents what the paper states and the source quality (peer-reviewed journal) matches the claim's strength. Note minor authorship-name variance across indexes (Xuqiang Shao vs. Xuqiang Wu), but the paper identity is unambiguous.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The cited source (Gitahi, J. & Kolbe, T.H., 2024, DOI 10.1007/978-3-031-43699-4_43, \"Requirements for Web-Based 4D Visualisation of Integrated 3D City Models and Sensor Data in Urban Digital Twins,\" Recent Advances in 3D Geoinformation Science / 3DGeoInfo 2023, Springer LNGC, pp. 707-725) has an abstract that states verbatim: \"The paper explores the 3D models and IoT data integration requirements, 4D web visualisation design considerations, and the technical implementation requirements for rendering dynamic properties for UDTs applications, and presents a workflow and a web viewer prototype for the 4D visualisation of integrated 3D models and dynamic data.\" This directly matches the supporting quote and supports the claim: a workflow AND a web viewer prototype for 4D (3D+time) visualisation of integrated 3D city models and dynamic data/processes are presented. Source quality is sufficient (peer-reviewed Springer book chapter from the 3DGeoInfo conference, Kolbe's TUM Geoinformatics group, a recognized authority on semantic 3D city models/CityGML and the 3DCityDB). The work is current (2024). Caveats: (1) the paper's primary framing is \"requirements\" — the prototype is a proof-of-concept demonstration accompanying a requirements analysis, not a fully validated production system, so \"concrete workflow and prototype\" is accurate but the prototype's maturity should not be overstated; (2) minor wording drift — the abstract says \"dynamic data\" (IoT/sensor and simulation data) whereas the claim and the secondary supporting quote say \"dynamic processes,\" and the dynamic content is sensor/IoT-driven rather than environmental simulation (wind/air-quality) processes, which is the user's actual research interest. These are qualifications, not refutations.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": true,
+   "evidence": "The claim misstates the paper's second category. The MDPI paper (Buildings 14(3):737, \"Spatial Modelling of Urban Wind Characteristics: Review of Contributions to Sustainable Urban Development\", published 8 Mar 2024) categorizes reviewed articles into two approaches: (a) the \"wind morphometric approach\" and (b) the \"urban climate mapping approach\" — NOT \"other spatial modelling techniques\" as the claim states. Multiple independent searches consistently returned the abstract wording: \"the reviewed articles are categorized under two distinctive approaches: (a) studies adopting the wind morphometric approach, encompassing theoretical foundations, input factors, and computation methods and (b) studies adopting urban climate mapping approaches.\" The supporting quote attributed to the source (\"wind morphometric methodology and other spatial modelling techniques\") does not match the paper's actual text; the second category is fabricated/paraphrased incorrectly. The \"alternative framing to CFD\" gloss is only weakly supported (the paper notes prior reviews cover CFD while it focuses on large-scale spatial modelling, but does not frame itself as a CFD alternative per se). One category correct + one category wrong = the claim as stated is unsupported by the quote and inaccurate.",
+   "confidence": "high",
+   "counterSource": "https://www.mdpi.com/2075-5309/14/3/737 (abstract as surfaced via search: two approaches = \"wind morphometric approach\" and \"urban climate mapping approach\")"
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim faithfully paraphrases arXiv 2311.07985, \"Configurable convolutional neural networks for real-time pedestrian-level wind prediction in urban environments\" (Clemente, Giljarhus, Oggiano, Ruocco; submitted Nov 14, 2023). The paper (1) is explicitly U-Net based (chosen over GAN/pix2pix for stability), (2) is positioned as a fast surrogate for traditional CFD (\"reformulates a 3D CFD simulation into a 2D image-to-image translation task\"), and (3) targets pedestrian-level urban wind. The supporting quote is verbatim: \"Testing on standard consumer hardware shows that our model can efficiently predict wind velocities in urban settings in real time.\" Quantitative backing: reported inference times of 0.08-0.54 ms across the Pareto front, with the paper stating \"All the models are below 1 ms in run-time, making them suitable for real-time usage.\" Dataset: 163 urban scenes / 1,304 CFD simulations (8 wind directions), 80/10/10 split. Source is a primary preprint by domain CFD/wind researchers (Giljarhus is an established wind-CFD author), current (2023, not outdated for this fast-moving field), and no contradicting source was found; related 2024-2025 works (e.g., S036013232401268X, 2510.27101) build on rather than dispute this line. Caveat (does not refute the claim): accuracy is reported via Huber loss (0.0090 best, 0.0165 fastest) with largely qualitative visual validation rather than MAE/RMSE/correlation, and it uses a 2D simplification of 3D CFD — these qualify the FIDELITY but not the specific real-time-surrogate-on-consumer-hardware claim, which the paper directly asserts.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is well-supported by a credible, current primary source and corroborated independently. Kikumoto et al. (2026), \"Comprehensive Experimental Database for Validating CFD Simulations in Urban Wind Environment: Benchmark Cases Curated by the Architectural Institute of Japan,\" Japan Architectural Review (Wiley, DOI 10.1002/2475-8876.70083), explicitly states the database includes 13 benchmark cases \"ranging from simplified building geometries to complex urban configurations,\" compiled from wind-tunnel and field measurements (i.e., experimental ground-truth measuring wind velocity, turbulence, tracer concentration, temperature), curated by an AIJ working group for CFD validation, inter-model comparison, and uncertainty assessment. This is independently corroborated: SimScale and SimFlow publish AIJ pedestrian-wind validation cases (Cases A-G) derived from the AIJ 2008 \"Guidebook for Practical Applications of CFD to Pedestrian Wind Environment around Buildings,\" confirming the data are experimental (wind tunnel + field) and standardized. The AIJ benchmarks are a long-trusted, publicly available resource (downloadable, widely reproduced by CFD vendors), so the \"high-school project can use it as ground-truth validation reference\" is a reasonable, accurate application statement, not an overreach. Source quality (peer-reviewed journal + vendor validation docs) matches the claim strength; the source is from 2026 (current, not outdated). No contradicting evidence found. The only mild caveat is wording: AIJ \"curated/compiled\" the database (some data are newly conducted, some pre-existing) rather than running every experiment itself, and the older publicly downloadable set is the 7 Cases A-G while the 13-case figure is the 2026 expansion — but the quote and claim accurately reflect the cited paper.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is a faithful, near-verbatim restatement of the source abstract. The Springer chapter (DOI 10.1007/978-3-031-43699-4_43) is titled \"Requirements for Web-Based 4D Visualisation of Integrated 3D City Models and Sensor Data in Urban Digital Twins\" by Gitahi & Kolbe (2024), part of \"Recent Advances in 3D Geoinformation Science\" (3DGeoInfo 2023 proceedings). The retrieved abstract states verbatim: \"The study investigates the requirements for the web visualisation of semantic 3D city models enriched with time-dependent properties from IoT and simulation data.\" This directly supports every element of the claim: (a) web-based visualization, (b) semantic 3D city models, (c) time-dependent properties, (d) derived from IoT and simulation data. The only minor difference is the claim adds \"requirements\" framing which the abstract also explicitly contains (\"investigates the requirements\"). Source quality is appropriate: peer-reviewed Springer conference proceedings, recent (2024), authored by Kolbe's group (TU Munich, CityGML/semantic 3D city model authorities). No contradicting evidence found; the topic is established and the claim makes no extraordinary or quantitative assertions requiring extra scrutiny. The 403 on ResearchGate's mirror does not undermine the WebSearch-returned abstract text which matched the official Springer listing.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim accurately restates established urban boundary-layer meteorology and matches the source's supporting quote (\"mean building height, plan area ratio, and frontal area index\"). Independent peer-reviewed corroboration: Grimmond & Oke (1999), Macdonald et al. (1998), and Kanda et al. (2013) morphometric methods all derive aerodynamic roughness length (z0) and zero-plane displacement height (zd) from building morphology — mean building height (zH), plan area index/ratio (λp = building footprint fraction), and frontal area index (λf). Confirmed via Boundary-Layer Meteorology \"Aerodynamic Parameters of a UK City Derived from Morphological Data\" (Springer, doi:10.1007/s10546-012-9761-2) and Kent et al. (ScienceDirect S0167610516307346), which describe morphometric methods combining roughness-element heights with plan/frontal area and drag formulations. The claim is not an overreach, not contradicted, not outdated (concept is canonical), and not a marketing claim. Source quality (MDPI Buildings primary + multiple BLM/Springer sources) matches the claim's modest, definitional strength.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is a textbook-accurate description of the morphometric method, corroborated by multiple authoritative boundary-layer meteorology sources independent of the MDPI primary. WebSearch confirms: \"Morphometric characteristics include the mean height of roughness elements (zH), plan area of roughness elements (λP), and frontal area index (λF)\" and that these methods (Macdonald et al. 1998, Kanda et al. 2013, Raupach 1994/95, Grimmond & Oke 1999) \"determine urban canopy height, displacement height, and roughness length.\" The three named parameters in the claim (mean building height, plan area ratio, frontal area index) map exactly to zH, λP, and λF. Kent et al. 2017/2020 (Boundary-Layer Meteorology, \"Evaluation of Urban Local-Scale Aerodynamic Parameters\") and the foundational Grimmond & Oke (1999) work both define morphometric estimation of z0 and d from building/tree morphology. This is well-established, not fast-moving science, so it is not outdated. Caveat: the MDPI primary source (mdpi.com/2075-5309/14/3/737) returned HTTP 403 and could not be directly read, but the claim does not depend on that single source — it is consistent with the standard definition across the field. Not an extraordinary claim; source quality (peer-reviewed BLM literature) exceeds what the claim strength requires.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is fully supported by the primary source. The Springer DOI 10.1007/s10652-008-9084-5 corresponds to the paper titled \"Evaluation of the QUIC-URB fast response urban wind model for a cubical building array and wide building street canyon\" in Environmental Fluid Mechanics (Springer Nature, 2009). Web search confirms specifics: \"QUIC-URB ... was evaluated against wind tunnel data for a 7 × 11 cubical building array and wide building street canyon\"; the cubes were equal-sized (H=W=L=150 mm) spaced S=H apart (skimming flow regime); QUIC-URB is a fast-response, Röckle-based diagnostic model \"relying heavily on empirical parameterizations and mass conservation rather than solving transport equations.\" This matches the claim's three elements: (1) wind-tunnel validation, (2) 7×11 cubical building array + wide street canyon, (3) it being a fast urban wind model using an empirical/wind-tunnel-based validation approach. No contradicting evidence found. Source quality is high (peer-reviewed Springer journal, primary source). Date (2009) is appropriate as a foundational validation reference, not an outdated claim about a fast-moving field.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "Primary source (arXiv 2311.07985, \"Configurable convolutional neural networks for real-time pedestrian-level wind prediction in urban environments,\" Wijesooriya et al., peer-reviewed companion in Computer-Aided Civil and Infrastructure Engineering / Clemente 2024 Wiley mice.13221) directly confirms every substantive element. Verbatim from the paper: (a) architecture — \"a convolutional neural network (CNN) approach based on the U-Net architecture,\" title says \"Configurable convolutional neural networks\"; (b) training data — RANS: \"the realizable version of the standard k-ε model is used\" (k-ε is a RANS turbulence model), 94 geometries x 8 wind directions; (c) target — pedestrian-level wind velocity fields (3 velocity components in a 2D plane at pedestrian level); (d) inference — \"All the models are below 1 ms in run-time, making them suitable for real-time usage\" on standard consumer hardware; (e) CFD cost — \"The total simulation time for a single case was around 4 h, running on a single CPU.\" CAVEAT: the specific \"~14,400x speedup\" number is NOT stated by the authors (their only explicit speedup figure is \"seven times faster\" between model configurations) and is arithmetically inconsistent — 4 h vs <1 ms is ~14 million x, not 14,400x (14,400x would be 4h/1s). So the derived multiplier is sloppy, but it UNDERSTATES rather than overstates the real-time-vs-hours gap, and the core claim (sub-1ms CNN inference vs ~4h RANS CFD per case) is fully and correctly supported by quotes from the primary peer-reviewed source. The minor numeric derivation error does not rise to refutation of the substantive claim.",
+   "confidence": "high",
+   "counterSource": "No credible source contradicts the inference-time or CFD-time figures. The only discrepancy found was a *different* paper (arXiv 2110.02443, Mokhtar et al.) citing \"6 hours to 2 days in parallel on a 2.9 GHz i7\" for RANS, which concerns a different study and does not contradict 2311.07985's stated ~4h/single-CPU. The \"14,400x\" figure has no source and is the claim author's own (mis)derivation, but it does not contradict the paper."
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is fully supported by the primary peer-reviewed source: Kent, Grimmond, Gatey & Hirano (2019), \"Urban morphology parameters from global digital elevation models: Implications for aerodynamic roughness and for wind-speed estimation,\" Remote Sensing of Environment 221:316-339 (ScienceDirect S0034425718304413; open-access copy at CentAUR/Reading). The abstract states: parameter errors are least for TanDEM-X; comparison across the five named cities (Auckland, Greater London, New York, Sao Paulo, Tokyo) \"provides basis for empirical corrections to TanDEM-X-derived geometric parameters\"; \"these empirical corrections reduce the error in parameters across the cities and for separate locations\"; and wind-speed estimates were validated against Doppler lidar observations up to 200 m above the canopy, with morphometric methods being \"consistently most accurate.\" Every element of the claim — empirical corrections, TanDEM-X morphometric parameters, the five specific cities, and measurable wind-speed improvement with lidar validation — maps directly to the source. No contradicting evidence found. Source quality (top remote-sensing journal, established UK urban-climate research group) matches claim strength. Date (2019) is recent and the underlying physics is not fast-moving. One minor nuance: the wind-speed validation used Doppler lidar (London), and accuracy is most strongly tied to incorporating roughness-element height variability and vegetation, not solely the TanDEM-X corrections — but the abstract does explicitly assert the corrections improve estimates, so the claim is not an overreach.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "Claim is well-supported by the primary source (Sensors 2025, 25(3):705, doi:10.3390/s25030705, \"Digital Twin Smart City Visualization with MoE-Based Personal Thermal Comfort Analysis,\" Lam et al., Dong-A University, Busan, South Korea). PMC full text (PMC11820799) confirms each element: (1) \"Cesium for Unreal, a powerful tool for integrating 3D geospatial data\"; (2) \"leveraging DataSmith to convert 3D data into Unreal Engine format\" — Revit files converted to static mesh and placed on a Cesium globe; (3) rendering is in Unreal Engine 5, running ~40 FPS on an NVIDIA RTX A4000 GPU, which is unambiguously a desktop/game-engine pipeline, NOT a browser/WebGL (three.js/CesiumJS-web) stack; (4) location is \"a smart area in South Korea\"; (5) the paper states it \"contributes a roadmap for smart city application development.\" The supporting quote about Cesium for Unreal, DataSmith, and the \"roadmap\" is accurate. The reliance on a high-end discrete GPU and Unreal Engine confirms this is desktop rendering rather than a browser stack, exactly as the claim asserts. Source is the primary peer-reviewed paper; the claim correctly characterizes its stack. Note: the claim says \"Cesium for Unreal AND DataSmith to integrate 3D geospatial data\" — strictly, Cesium integrates the geospatial/terrain data while DataSmith converts the building/Revit assets, but this is a minor phrasing nuance and does not constitute an overreach. Claim is current (2025 paper) and source quality matches the claim's strength.",
+   "confidence": "high",
+   "counterSource": ""
+  },
+  {
+   "refuted": false,
+   "evidence": "The primary source (MDPI Fluids 2025, 10(8):193) is a peer-reviewed review explicitly titled \"Rapid CFD Prediction Based on Machine Learning Surrogate Model in Built Environment: A Review,\" and the supporting quote accurately reflects its thesis (ML+CFD \"increase simulation speed while maintaining reasonable accuracy\"). Independent sources corroborate the speed/accuracy tradeoff: deep-learning surrogates achieve MAPE 1.74–12.49% on unseen 1–4 building configs (ScienceDirect S036013232401268X) and GAN surrogates reach SSIM 75–97% on 564 urban geometries, both with large speedups versus full CFD. The claim is deliberately hedged (\"substantially increase speed,\" \"keeping accuracy reasonable,\" \"credible alternative\") rather than claiming equivalence/replacement, so documented limitations — poor extrapolation to unseen geometries, large data requirements, accuracy loss in wake regions, and inability of time-averaged outputs to evaluate exceedance-probability comfort criteria (e.g., Lawson/NEN8100) — qualify but do not contradict it. Source is recent (2025), peer-reviewed, on-topic, and matches the modest strength of the claim.",
+   "confidence": "high",
+   "counterSource": "Generalization limits confirmed but non-refuting: https://www.sciencedirect.com/science/article/abs/pii/S036013232401268X (MAPE 1.74–12.49%); https://link.springer.com/article/10.1186/s44147-025-00634-8 (surrogates fail when geometry deviates from training data, interpolation>extrapolation). These qualify rather than refute the hedged claim."
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is verbatim supported by the primary source. arXiv:2110.02443 \"Pedestrian Wind Factor Estimation in Complex Urban Environments\" (Mokhtar et al., ACML 2021) abstract states: \"We use a conditional generative adversarial network (cGAN) architecture to reduce the computational computation... We demonstrate high quality wind field approximations while reducing computation time from days to seconds.\" This matches the supporting quote exactly. The paper's stated goal is \"real-time pedestrian wind comfort estimation,\" directly supporting the \"interactive/real-time use\" portion of the claim. The \"days to seconds\" framing is not an outlier or overreach: it is corroborated across the broader urban-wind ML-surrogate literature, e.g. surrogate models reducing \"over 5 hours to less than a second\" per prediction and speedups of 3-4 orders of magnitude (Sci. Build. Environ. reviews; Calzolari & Liu surveys; GAN surrogate, ScienceDirect S0360132323004110 reporting SSIM 75-97%). Caveat (minor, not refuting): the abstract characterizes accuracy only qualitatively (\"high quality\"); quantitative metrics are in the paper body, not the abstract, so \"high-quality approximations\" rests on the authors' own qualitative assessment rather than a cited error metric in the quote. The claim itself only asserts \"high-quality approximations,\" which is what the source says. Source quality is sufficient (peer-reviewed ACML 2021, primary source). Not outdated for a 2021-2026 KSEF context, though newer surrogates (FNO, transformer solvers, CNNs 2023-2025) now exist and would be stronger citations. No credible source contradicts the speedup claim.",
+   "confidence": "high",
+   "counterSource": "No contradicting source found; corroborating: ScienceDirect S0360132323004110 (GAN surrogate, SSIM 75-97%), Sci. Total Environ./Build. Environ. CFD-ML reviews reporting 3-4 orders-of-magnitude inference speedups"
+  },
+  {
+   "refuted": false,
+   "evidence": "The claim is well-supported by both the source quote and independent authoritative literature. The morphometric method is a standard, decades-old approach in urban boundary-layer meteorology (Macdonald et al. 1998; Grimmond & Oke 1999; Kanda et al. 2013) for estimating aerodynamic roughness length (z0) and zero-plane displacement height (zd) from surface geometry. Independent sources confirm the exact three parameters named in the claim: mean roughness-element/building height (zH), plan area index/ratio (lambda_P), and frontal area index (lambda_F). Corroborating sources include the University of Reading micrometeorology group ('AERODYNAMIC ROUGHNESS OF URBAN AREAS DERIVED FROM WIND OBSERVATIONS', Grimmond & Oke), Boundary-Layer Meteorology (Springer, 'Evaluation of Urban Local-Scale Aerodynamic Parameters', 2017/PMC6979542), and a ScienceDirect review 'Frontal area index: A review of calculation methods and application in the urban environment' (2022). The source quote (MDPI Buildings 14(3):737) states verbatim: 'The morphometric method provides estimates of roughness length and displacement height by quantifying the physical characteristics of an urban area. The morphological characteristics mainly include mean building height, plan area ratio, and frontal area index.' This is established textbook science, not a fast-moving claim, so it is not outdated. The MDPI source could not be directly fetched (HTTP 403), but the claim's content is independently and robustly confirmed. No contradicting evidence found; the word 'principally'/'mainly' is appropriately hedged (some methods add roughness-height variability, e.g. Kanda 2013, or vegetation porosity corrections, which does not contradict the claim).",
+   "confidence": "high",
+   "counterSource": ""
+  }
+ ]
+}

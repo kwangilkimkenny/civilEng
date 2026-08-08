@@ -1,0 +1,641 @@
+{
+  "generated_at": "2026-08-07T23:33:15",
+  "config": {
+    "morph_span_m": 800.0,
+    "morph_dx_m": 6.0,
+    "winds": [
+      0.0,
+      90.0,
+      180.0,
+      270.0
+    ],
+    "window_m": 100.0,
+    "raster": "bbox",
+    "slice_h_m": 2.0
+  },
+  "cities": {
+    "seoul_gangnam": {
+      "site": "seoul_gangnam",
+      "label": "서울 강남",
+      "src": "web/data/seoul_gangnam/buildings.json",
+      "building_count": 4625,
+      "height_m": {
+        "mean": 19.684112432432432,
+        "std": 21.172109621202697,
+        "area_weighted_mean": 31.74326465012952,
+        "max": 204.0,
+        "p5": 9.9,
+        "p10": 9.9,
+        "p25": 9.9,
+        "p50": 9.9,
+        "p75": 11.55,
+        "p90": 49.5,
+        "p95": 69.0,
+        "p99": 100.76000000000022
+      },
+      "footprint_area_m2": {
+        "mean": 308.98284004324296,
+        "median": 180.96859999990556,
+        "total": 1429045.6351999987
+      },
+      "tall_share": {
+        "over_20m": 0.21816216216216217,
+        "over_50m": 0.09275675675675675,
+        "over_100m": 0.010162162162162163
+      },
+      "block": {
+        "label": "서울 강남 실제블록(475동)",
+        "dx_m": 6.0,
+        "src": "web/data/seoul_gangnam/buildings.json",
+        "n_buildings": 475,
+        "span_m": 800.0,
+        "raster": "bbox"
+      },
+      "lambda_p": {
+        "mean": 0.5954849269021606,
+        "p10": 0.27335640138408257,
+        "p25": 0.42214532871972343,
+        "p50": 0.6089965397923879,
+        "p75": 0.7923875432525955,
+        "p90": 0.8961937716262979
+      },
+      "lambda_f": {
+        "mean": 0.527503788830181,
+        "p10": 0.074221453287197,
+        "p25": 0.1988249711649365,
+        "p50": 0.4478517877739333,
+        "p75": 0.7320501730103806,
+        "p90": 1.0723111303344866
+      },
+      "plan_area_density": 0.6022386794052801,
+      "mean_roof_height_m": 37.4498178916737,
+      "lambda_p_truth": {
+        "site": "seoul_gangnam",
+        "span_m": 800.0,
+        "n_buildings": 475,
+        "footprint_area_m2": 189023.83265000003,
+        "block_area_m2": 640000.0,
+        "lambda_p_true": 0.295349738515625,
+        "method": "shoelace 다각형 적분(래스터 독립)"
+      },
+      "lambda_p_raster_inflation": 2.039069621094043,
+      "diagnostic": {
+        "per_wind": [
+          {
+            "wind_dir_deg": 0.0,
+            "open_cell_fraction": 0.39776132059471986,
+            "mean": 1.0946408953654816,
+            "std": 0.318361927572521,
+            "accel_area_frac": 0.5143547470153497,
+            "decel_area_frac": 0.24417282546901647,
+            "calm_area_frac": 0.10886867538374076,
+            "windy_area_frac": 0.2767197271176805,
+            "p05": 0.5301116358610668,
+            "p50": 1.1139167355371902,
+            "p95": 1.5972522727272727
+          },
+          {
+            "wind_dir_deg": 90.0,
+            "open_cell_fraction": 0.39776132059471986,
+            "mean": 1.0691058092185173,
+            "std": 0.3210831643403435,
+            "accel_area_frac": 0.5,
+            "decel_area_frac": 0.2735929505400796,
+            "calm_area_frac": 0.13885730528709495,
+            "windy_area_frac": 0.2566799317794201,
+            "p05": 0.4924421874999999,
+            "p50": 1.1001319559228657,
+            "p95": 1.5596664256198347
+          },
+          {
+            "wind_dir_deg": 180.0,
+            "open_cell_fraction": 0.39776132059471986,
+            "mean": 1.0948278366348012,
+            "std": 0.3249095833151909,
+            "accel_area_frac": 0.5203240477544059,
+            "decel_area_frac": 0.2363558840250142,
+            "calm_area_frac": 0.11654349061967027,
+            "windy_area_frac": 0.2816941444002274,
+            "p05": 0.4972174242424244,
+            "p50": 1.1152433884297521,
+            "p95": 1.5929915805785124
+          },
+          {
+            "wind_dir_deg": 270.0,
+            "open_cell_fraction": 0.39776132059471986,
+            "mean": 1.0932832604181202,
+            "std": 0.32450865797291384,
+            "accel_area_frac": 0.5385162023877202,
+            "decel_area_frac": 0.24374644684479818,
+            "calm_area_frac": 0.12379192723138147,
+            "windy_area_frac": 0.2885162023877203,
+            "p05": 0.4789303132678132,
+            "p50": 1.1376867768595043,
+            "p95": 1.5712424586776859
+          }
+        ],
+        "mean": 1.08796445040923,
+        "accel_area_frac": 0.5182987492893689,
+        "decel_area_frac": 0.24946702671972712,
+        "calm_area_frac": 0.12201534963047186,
+        "windy_area_frac": 0.2759025014212621
+      },
+      "morphology_index": {
+        "lambda_p_mean": 0.5954849269021606,
+        "lambda_f_mean": 0.527503788830181,
+        "lambda_p_true": 0.295349738515625,
+        "regime_basis": "lambda_p_true(shoelace, 래스터 독립)",
+        "aspect_hw": 0.4707574109478511,
+        "regime": "wake-interference(중간)",
+        "regime_from_raster": "skimming(밀집·와류지배)"
+      }
+    },
+    "nyc_bronx": {
+      "site": "nyc_bronx",
+      "label": "뉴욕 브롱크스",
+      "src": "web/data/nyc_bronx/buildings.json",
+      "building_count": 9239,
+      "height_m": {
+        "mean": 8.665809070245698,
+        "std": 4.607606737224681,
+        "area_weighted_mean": 12.719400583367095,
+        "max": 63.94,
+        "p5": 3.23,
+        "p10": 3.69,
+        "p25": 6.965,
+        "p50": 8.53,
+        "p75": 9.74,
+        "p90": 11.25,
+        "p95": 14.798000000000028,
+        "p99": 28.65
+      },
+      "footprint_area_m2": {
+        "mean": 162.78932158242216,
+        "median": 96.79364999999962,
+        "total": 1504010.5420999983
+      },
+      "tall_share": {
+        "over_20m": 0.031821625717068945,
+        "over_50m": 0.00021647364433380236,
+        "over_100m": 0.0
+      },
+      "block": {
+        "label": "뉴욕 브롱크스 실제블록(1391동)",
+        "dx_m": 6.0,
+        "src": "web/data/nyc_bronx/buildings.json",
+        "n_buildings": 1391,
+        "span_m": 800.0,
+        "raster": "bbox"
+      },
+      "lambda_p": {
+        "mean": 0.5807996328725396,
+        "p10": 0.22145328719723184,
+        "p25": 0.4982698961937718,
+        "p50": 0.6505190311418683,
+        "p75": 0.7197231833910032,
+        "p90": 0.7716262975778545
+      },
+      "lambda_f": {
+        "mean": 0.17143946469739924,
+        "p10": 0.041410034602076165,
+        "p25": 0.11115664648212217,
+        "p50": 0.1521020761245675,
+        "p75": 0.22698673587081905,
+        "p90": 0.2914547289504037
+      },
+      "plan_area_density": 0.5856181807903217,
+      "mean_roof_height_m": 10.47748624384593,
+      "lambda_p_truth": {
+        "site": "nyc_bronx",
+        "span_m": 800.0,
+        "n_buildings": 1391,
+        "footprint_area_m2": 181484.2986000003,
+        "block_area_m2": 640000.0,
+        "lambda_p_true": 0.28356921656250045,
+        "method": "shoelace 다각형 적분(래스터 독립)"
+      },
+      "lambda_p_raster_inflation": 2.065168384246136,
+      "diagnostic": {
+        "per_wind": [
+          {
+            "wind_dir_deg": 0.0,
+            "open_cell_fraction": 0.4143818192096783,
+            "mean": 1.328342103971001,
+            "std": 0.2699100396470822,
+            "accel_area_frac": 0.7177353342428376,
+            "decel_area_frac": 0.012687585266030013,
+            "calm_area_frac": 0.0,
+            "windy_area_frac": 0.5178717598908594,
+            "p05": 0.9534727272727272,
+            "p50": 1.3192,
+            "p95": 1.6977760227272725
+          },
+          {
+            "wind_dir_deg": 90.0,
+            "open_cell_fraction": 0.4143818192096783,
+            "mean": 1.297526579155063,
+            "std": 0.2303363877868063,
+            "accel_area_frac": 0.7447476125511596,
+            "decel_area_frac": 0.006412005457025921,
+            "calm_area_frac": 0.0,
+            "windy_area_frac": 0.4919508867667121,
+            "p05": 0.9847656818181818,
+            "p50": 1.2942340909090908,
+            "p95": 1.6633530113636363
+          },
+          {
+            "wind_dir_deg": 180.0,
+            "open_cell_fraction": 0.4143818192096783,
+            "mean": 1.3290356111765678,
+            "std": 0.26853875793575954,
+            "accel_area_frac": 0.7200545702592087,
+            "decel_area_frac": 0.009822646657571623,
+            "calm_area_frac": 0.0,
+            "windy_area_frac": 0.5242837653478855,
+            "p05": 0.9576931818181824,
+            "p50": 1.3192,
+            "p95": 1.6974656439393936
+          },
+          {
+            "wind_dir_deg": 270.0,
+            "open_cell_fraction": 0.4143818192096783,
+            "mean": 1.301843268808324,
+            "std": 0.2320264101897439,
+            "accel_area_frac": 0.7508867667121418,
+            "decel_area_frac": 0.009822646657571623,
+            "calm_area_frac": 0.0,
+            "windy_area_frac": 0.4995907230559345,
+            "p05": 0.9963999999999996,
+            "p50": 1.2997811294765844,
+            "p95": 1.67907847107438
+          }
+        ],
+        "mean": 1.314186890777739,
+        "accel_area_frac": 0.7333560709413369,
+        "decel_area_frac": 0.009686221009549795,
+        "calm_area_frac": 0.0,
+        "windy_area_frac": 0.5084242837653479
+      },
+      "morphology_index": {
+        "lambda_p_mean": 0.5807996328725396,
+        "lambda_f_mean": 0.17143946469739924,
+        "lambda_p_true": 0.28356921656250045,
+        "regime_basis": "lambda_p_true(shoelace, 래스터 독립)",
+        "aspect_hw": 0.12642309288362258,
+        "regime": "wake-interference(중간)",
+        "regime_from_raster": "skimming(밀집·와류지배)"
+      }
+    }
+  },
+  "h1_evidence": {
+    "rows": [
+      {
+        "case_id": "canyon",
+        "label": "협곡(정렬)",
+        "morphology_type": "협곡(채널링)",
+        "lambda_p_mean": 0.5571428571428572,
+        "lambda_f_mean": 0.07563582251082251,
+        "mean_roof_height_m": 50.0,
+        "n": 12400,
+        "pearson": 0.7614284478190736,
+        "rmse": 0.3845578517618245,
+        "bias": -0.1844178023789307,
+        "hit": 0.7832258064516129,
+        "fac2": 0.9400806451612903,
+        "dir_agree": 0.8686990239336809,
+        "wake_recall": 0.9150106458481192,
+        "term_budget": {
+          "channel": 0.06928374193548385,
+          "shelter": -0.1141156158357772,
+          "stagnation": -0.038462496667555336,
+          "roof": 0.0,
+          "shelter_raw_mean": 0.13425366568914965,
+          "shelter_active_frac": 0.4111290322580645,
+          "conf_raw_mean": 0.1649612903225806
+        },
+        "source": "this_run"
+      },
+      {
+        "case_id": "single",
+        "label": "단일건물(60m)",
+        "morphology_type": "단일(고립조도)",
+        "lambda_p_mean": 0.02083333333333333,
+        "lambda_f_mean": 0.020572916666666684,
+        "mean_roof_height_m": 60.0,
+        "n": 18800,
+        "pearson": 0.3318684518254446,
+        "rmse": 0.42145132394711476,
+        "bias": -0.1235284977459429,
+        "hit": 0.5712765957446808,
+        "fac2": 0.9052659574468085,
+        "dir_agree": 0.9094202898550725,
+        "wake_recall": 0.4381338742393509,
+        "term_budget": {
+          "channel": 0.011459744680851064,
+          "shelter": -0.02166924564796905,
+          "stagnation": -0.005612774749428519,
+          "roof": 0.0,
+          "shelter_raw_mean": 0.025493230174081238,
+          "shelter_active_frac": 0.07457446808510639,
+          "conf_raw_mean": 0.027285106382978725
+        },
+        "source": "this_run"
+      },
+      {
+        "case_id": "gangnam",
+        "label": "강남 실제블록(208동)",
+        "morphology_type": "실도시-밀집(서울 강남)",
+        "lambda_p_mean": 0.6196093974648917,
+        "lambda_f_mean": 0.5301993821395259,
+        "mean_roof_height_m": 46.2236806722689,
+        "n": 2809,
+        "pearson": 0.2721201441293354,
+        "rmse": 1.0091359513734066,
+        "bias": -0.7919544550856173,
+        "hit": 0.10537557849768601,
+        "fac2": 0.5564257742969028,
+        "dir_agree": 0.6098214285714286,
+        "wake_recall": 0.6656891495601173,
+        "term_budget": {
+          "channel": 0.3495404770380918,
+          "shelter": -0.22891062901631218,
+          "stagnation": -0.11586359248940487,
+          "roof": 0.0,
+          "shelter_raw_mean": 0.269306622372132,
+          "shelter_active_frac": 0.7949448202207191,
+          "conf_raw_mean": 0.832239231043076
+        },
+        "source": "this_run"
+      },
+      {
+        "case_id": "aligned",
+        "label": "정렬배열 3x3(40m)",
+        "morphology_type": "정렬배열(밀집)",
+        "lambda_p_mean": 0.0405,
+        "lambda_f_mean": 0.044062500000000004,
+        "mean_roof_height_m": 40.0,
+        "n": 30704,
+        "pearson": 0.2421858243492333,
+        "rmse": 0.4844549383814693,
+        "bias": -0.07148371664213375,
+        "hit": 0.46221990620114645,
+        "fac2": 0.8366010943199583,
+        "dir_agree": 0.7624030308497204,
+        "wake_recall": 0.33943039528603,
+        "term_budget": {
+          "channel": 0.0327902032308494,
+          "shelter": -0.01956500707636554,
+          "stagnation": -0.0061169837079401695,
+          "roof": 0.0,
+          "shelter_raw_mean": 0.02301765538395946,
+          "shelter_active_frac": 0.11001823866597187,
+          "conf_raw_mean": 0.07807191245440333
+        },
+        "source": "this_run"
+      },
+      {
+        "case_id": "bronx",
+        "label": "브롱크스 실제블록(653동)",
+        "morphology_type": "실도시(뉴욕 브롱크스)",
+        "lambda_p_mean": 0.6115639233241035,
+        "lambda_f_mean": 0.14400174869478385,
+        "mean_roof_height_m": 9.968486131695956,
+        "n": 2846,
+        "pearson": 0.22811544848827692,
+        "rmse": 0.7825736612644227,
+        "bias": -0.5669553482449542,
+        "hit": 0.1661981728742094,
+        "fac2": 0.7909346451159522,
+        "dir_agree": 0.9545014520813165,
+        "wake_recall": 0.009009009009009009,
+        "term_budget": {
+          "channel": 0.32880421644413205,
+          "shelter": -0.023850714186843834,
+          "stagnation": -0.003779757728695634,
+          "roof": 0.0,
+          "shelter_raw_mean": 0.028059663749228046,
+          "shelter_active_frac": 0.617709065354884,
+          "conf_raw_mean": 0.7828671820098384
+        },
+        "source": "this_run"
+      },
+      {
+        "case_id": "staggered",
+        "label": "엇갈림배열 3x3(40m)",
+        "morphology_type": "엇갈림배열(밀집)",
+        "lambda_p_mean": 0.040499999999999994,
+        "lambda_f_mean": 0.0440625,
+        "mean_roof_height_m": 40.0,
+        "n": 30704,
+        "pearson": 0.20012920665998107,
+        "rmse": 0.49134301762631677,
+        "bias": -0.05627402567353313,
+        "hit": 0.47918837936425224,
+        "fac2": 0.8385226680562793,
+        "dir_agree": 0.7395708154506437,
+        "wake_recall": 0.29724220623501196,
+        "term_budget": {
+          "channel": 0.03815620114643044,
+          "shelter": -0.01921942235341956,
+          "stagnation": -0.006116983707940171,
+          "roof": 0.0,
+          "shelter_raw_mean": 0.022611085121670073,
+          "shelter_active_frac": 0.10643564356435643,
+          "conf_raw_mean": 0.0908480979676915
+        },
+        "source": "this_run"
+      }
+    ],
+    "verdict": {
+      "canyon_like_mean_pearson": 0.5466484498222591,
+      "dense_mean_pearson": 0.23563765590670666,
+      "canyon_like_mean_dir_agree": 0.8890596568943767,
+      "dense_mean_dir_agree": 0.7665741817382774,
+      "supported": true,
+      "note": "H1: 협곡·고립형은 셀단위 상관 높고, 밀집형은 낮되 방향일치는 유지되는가",
+      "real_city_check": {
+        "synthetic_dense": {
+          "cases": [
+            "aligned",
+            "staggered"
+          ],
+          "mean_pearson": 0.2211575155046072,
+          "mean_dir_agree": 0.750986923150182,
+          "mean_wake_recall": 0.318336300760521,
+          "mean_hit": 0.47070414278269934,
+          "mean_bias": -0.06387887115783344
+        },
+        "real_city": {
+          "cases": [
+            "gangnam",
+            "bronx"
+          ],
+          "mean_pearson": 0.25011779630880615,
+          "mean_dir_agree": 0.7821614403263726,
+          "mean_wake_recall": 0.33734907928456315,
+          "mean_hit": 0.13578687568594772,
+          "mean_bias": -0.6794549016652858
+        },
+        "per_case": {
+          "canyon": {
+            "pearson": 0.7614284478190736,
+            "dir_agree": 0.8686990239336809,
+            "wake_recall": 0.9150106458481192,
+            "hit": 0.7832258064516129,
+            "bias": -0.1844178023789307,
+            "mean_roof_height_m": 50.0,
+            "lambda_p_mean": 0.5571428571428572,
+            "source": "this_run"
+          },
+          "single": {
+            "pearson": 0.3318684518254446,
+            "dir_agree": 0.9094202898550725,
+            "wake_recall": 0.4381338742393509,
+            "hit": 0.5712765957446808,
+            "bias": -0.1235284977459429,
+            "mean_roof_height_m": 60.0,
+            "lambda_p_mean": 0.02083333333333333,
+            "source": "this_run"
+          },
+          "gangnam": {
+            "pearson": 0.2721201441293354,
+            "dir_agree": 0.6098214285714286,
+            "wake_recall": 0.6656891495601173,
+            "hit": 0.10537557849768601,
+            "bias": -0.7919544550856173,
+            "mean_roof_height_m": 46.2236806722689,
+            "lambda_p_mean": 0.6196093974648917,
+            "source": "this_run"
+          },
+          "aligned": {
+            "pearson": 0.2421858243492333,
+            "dir_agree": 0.7624030308497204,
+            "wake_recall": 0.33943039528603,
+            "hit": 0.46221990620114645,
+            "bias": -0.07148371664213375,
+            "mean_roof_height_m": 40.0,
+            "lambda_p_mean": 0.0405,
+            "source": "this_run"
+          },
+          "bronx": {
+            "pearson": 0.22811544848827692,
+            "dir_agree": 0.9545014520813165,
+            "wake_recall": 0.009009009009009009,
+            "hit": 0.1661981728742094,
+            "bias": -0.5669553482449542,
+            "mean_roof_height_m": 9.968486131695956,
+            "lambda_p_mean": 0.6115639233241035,
+            "source": "this_run"
+          },
+          "staggered": {
+            "pearson": 0.20012920665998107,
+            "dir_agree": 0.7395708154506437,
+            "wake_recall": 0.29724220623501196,
+            "hit": 0.47918837936425224,
+            "bias": -0.05627402567353313,
+            "mean_roof_height_m": 40.0,
+            "lambda_p_mean": 0.040499999999999994,
+            "source": "this_run"
+          }
+        },
+        "question": "저층고밀 실도시(브롱크스)의 셀단위 정확도가 인공 밀집배열(r≈0.2) 수준인가, 아니면 실도시 이질성 덕에 다른가",
+        "bronx_vs_synthetic_dense": {
+          "bronx_pearson": 0.22811544848827692,
+          "synthetic_dense_pearson": 0.2211575155046072,
+          "delta": 0.006957932983669729,
+          "bronx_wake_recall": 0.009009009009009009,
+          "bronx_bias": -0.5669553482449542,
+          "answer": "실도시 이질성이 도움이 되지 않음 — 인공 밀집배열과 동급 이하"
+        }
+      }
+    },
+    "cities": {
+      "seoul_gangnam": {
+        "lambda_p_mean": 0.5954849269021606,
+        "lambda_f_mean": 0.527503788830181,
+        "plan_area_density": 0.6022386794052801,
+        "mean_roof_height_m": 37.4498178916737,
+        "regime": "wake-interference(중간)",
+        "diag_calm_area_frac": 0.12201534963047186,
+        "diag_accel_area_frac": 0.5182987492893689
+      },
+      "nyc_bronx": {
+        "lambda_p_mean": 0.5807996328725396,
+        "lambda_f_mean": 0.17143946469739924,
+        "plan_area_density": 0.5856181807903217,
+        "mean_roof_height_m": 10.47748624384593,
+        "regime": "wake-interference(중간)",
+        "diag_calm_area_frac": 0.0,
+        "diag_accel_area_frac": 0.7333560709413369
+      }
+    }
+  },
+  "skipped": [],
+  "contrast": {
+    "height_m.mean": {
+      "seoul_gangnam": 19.684112432432432,
+      "nyc_bronx": 8.665809070245698,
+      "ratio": 0.4402
+    },
+    "height_m.p50": {
+      "seoul_gangnam": 9.9,
+      "nyc_bronx": 8.53,
+      "ratio": 0.8616
+    },
+    "height_m.p90": {
+      "seoul_gangnam": 49.5,
+      "nyc_bronx": 11.25,
+      "ratio": 0.2273
+    },
+    "height_m.max": {
+      "seoul_gangnam": 204.0,
+      "nyc_bronx": 63.94,
+      "ratio": 0.3134
+    },
+    "footprint_area_m2.median": {
+      "seoul_gangnam": 180.96859999990556,
+      "nyc_bronx": 96.79364999999962,
+      "ratio": 0.5349
+    },
+    "plan_area_density": {
+      "seoul_gangnam": 0.6022386794052801,
+      "nyc_bronx": 0.5856181807903217,
+      "ratio": 0.9724
+    },
+    "lambda_p.mean": {
+      "seoul_gangnam": 0.5954849269021606,
+      "nyc_bronx": 0.5807996328725396,
+      "ratio": 0.9753
+    },
+    "lambda_f.mean": {
+      "seoul_gangnam": 0.527503788830181,
+      "nyc_bronx": 0.17143946469739924,
+      "ratio": 0.325
+    },
+    "mean_roof_height_m": {
+      "seoul_gangnam": 37.4498178916737,
+      "nyc_bronx": 10.47748624384593,
+      "ratio": 0.2798
+    },
+    "diagnostic.accel_area_frac": {
+      "seoul_gangnam": 0.5182987492893689,
+      "nyc_bronx": 0.7333560709413369,
+      "ratio": 1.4149
+    },
+    "diagnostic.decel_area_frac": {
+      "seoul_gangnam": 0.24946702671972712,
+      "nyc_bronx": 0.009686221009549795,
+      "ratio": 0.0388
+    },
+    "diagnostic.calm_area_frac": {
+      "seoul_gangnam": 0.12201534963047186,
+      "nyc_bronx": 0.0,
+      "ratio": 0.0
+    },
+    "diagnostic.windy_area_frac": {
+      "seoul_gangnam": 0.2759025014212621,
+      "nyc_bronx": 0.5084242837653479,
+      "ratio": 1.8428
+    }
+  }
+}

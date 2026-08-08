@@ -1,0 +1,30 @@
+{
+"DESCRIPTION" : {"MSRMT_YMD":"측정날짜","PM":"미세먼지 농도(단위:㎍/㎥)","CRST_SBSTN":"지수결정물질","MSRSTN_NM":"측정소명","CAI_GRD":"통합대기환경지수 등급","OZON":"오존 농도(단위:ppm)","CAI":"통합대기환경지수","MSRSTN_PBADMS_CD":"측정소 행정코드","CBMX":"일산화탄소 농도(단위:ppm)","SPDX":"아황산가스 농도(단위:ppm)","FPM":"초미세먼지 농도(단위:㎍/㎥)","NTDX":"이산화질소 농도(단위:ppm)"},
+"DATA" : [
+{"msrstn_pbadms_cd":"111123","msrstn_nm":"종로구","ozon":"0.053","msrmt_ymd":"202606241900","pm":"15","spdx":"0.002","cbmx":"0.3","ntdx":"0.01","fpm":"9","cai":"69","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111121","msrstn_nm":"중구","ozon":"0.048","msrmt_ymd":"202606241900","pm":"16","spdx":"0.002","cbmx":"0.3","ntdx":"0.013","fpm":"9","cai":"65","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111131","msrstn_nm":"용산구","ozon":"0.054","msrmt_ymd":"202606241900","pm":"17","spdx":"0.002","cbmx":"0.2","ntdx":"0.007","fpm":"5","cai":"70","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111142","msrstn_nm":"성동구","ozon":"0.052","msrmt_ymd":"202606241900","pm":"14","spdx":"0.002","cbmx":"0.2","ntdx":"0.007","fpm":"13","cai":"68","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111141","msrstn_nm":"광진구","ozon":"0.057","msrmt_ymd":"202606241900","pm":"18","spdx":"0.002","cbmx":"0.2","ntdx":"0.006","fpm":"7","cai":"72","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111152","msrstn_nm":"동대문구","ozon":"0.053","msrmt_ymd":"202606241900","pm":"13","spdx":"0.002","cbmx":"0.2","ntdx":"0.009","fpm":"10","cai":"69","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111151","msrstn_nm":"중랑구","ozon":"0.05","msrmt_ymd":"202606241900","pm":"18","spdx":"0.003","cbmx":"0.2","ntdx":"0.008","fpm":"10","cai":"66","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111161","msrstn_nm":"성북구","ozon":"0.044","msrmt_ymd":"202606241900","pm":"13","spdx":"0.003","cbmx":"0.2","ntdx":"0.008","fpm":"4","cai":"62","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111291","msrstn_nm":"강북구","ozon":"0.046","msrmt_ymd":"202606241900","pm":"18","spdx":"0.002","cbmx":"0.2","ntdx":"0.004","fpm":"12","cai":"64","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111171","msrstn_nm":"도봉구","ozon":"0.051","msrmt_ymd":"202606241900","pm":"12","spdx":"0.003","cbmx":"0.2","ntdx":"0.005","fpm":"4","cai":"68","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111311","msrstn_nm":"노원구","ozon":"0.053","msrmt_ymd":"202606241900","pm":"12","spdx":"0.001","cbmx":"0.2","ntdx":"0.005","fpm":"5","cai":"69","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111181","msrstn_nm":"은평구","ozon":"0.062","msrmt_ymd":"202606241900","pm":"14","spdx":"0.002","cbmx":"0.2","ntdx":"0.004","fpm":"4","cai":"76","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111191","msrstn_nm":"서대문구","ozon":"0.059","msrmt_ymd":"202606241900","pm":"16","spdx":"0.002","cbmx":"0.2","ntdx":"0.01","fpm":"2","cai":"74","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111201","msrstn_nm":"마포구","ozon":"0.057","msrmt_ymd":"202606241900","pm":"10","spdx":"0.002","cbmx":"0.2","ntdx":"0.008","fpm":"7","cai":"72","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111301","msrstn_nm":"양천구","ozon":"0.059","msrmt_ymd":"202606241900","pm":"14","spdx":"0.002","cbmx":"0.2","ntdx":"0.01","fpm":"7","cai":"74","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111212","msrstn_nm":"강서구","ozon":"0.059","msrmt_ymd":"202606241900","pm":"13","spdx":"0.002","cbmx":"0.3","ntdx":"0.011","fpm":"12","cai":"74","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111221","msrstn_nm":"구로구","ozon":"0.061","msrmt_ymd":"202606241900","pm":"9","spdx":"0.002","cbmx":"0.2","ntdx":"0.007","fpm":"7","cai":"75","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111281","msrstn_nm":"금천구","ozon":"0.066","msrmt_ymd":"202606241900","pm":"11","spdx":"0.002","cbmx":"0.2","ntdx":"0.005","fpm":"6","cai":"80","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111231","msrstn_nm":"영등포구","ozon":"0.054","msrmt_ymd":"202606241900","pm":"18","spdx":"0.002","cbmx":"0.3","ntdx":"0.012","fpm":"8","cai":"70","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111241","msrstn_nm":"동작구","ozon":"0.057","msrmt_ymd":"202606241900","pm":"12","spdx":"0.001","cbmx":"0.2","ntdx":"0.009","fpm":"5","cai":"72","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111251","msrstn_nm":"관악구","ozon":"0.062","msrmt_ymd":"202606241900","pm":"19","spdx":"0.002","cbmx":"0.3","ntdx":"0.011","fpm":"10","cai":"77","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111262","msrstn_nm":"서초구","ozon":"0.055","msrmt_ymd":"202606241900","pm":"9","spdx":"0.002","cbmx":"0.2","ntdx":"0.008","fpm":"5","cai":"70","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111261","msrstn_nm":"강남구","ozon":"0.052","msrmt_ymd":"202606241900","pm":"13","spdx":"0.002","cbmx":"0.2","ntdx":"0.008","fpm":"7","cai":"68","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111273","msrstn_nm":"송파구","ozon":"0.053","msrmt_ymd":"202606241900","pm":"14","spdx":"0.002","cbmx":"0.2","ntdx":"0.009","fpm":"1","cai":"69","cai_grd":"보통","crst_sbstn":"O3"},
+{"msrstn_pbadms_cd":"111274","msrstn_nm":"강동구","ozon":"0.046","msrmt_ymd":"202606241900","pm":"13","spdx":"0.002","cbmx":"0.2","ntdx":"0.007","fpm":"7","cai":"64","cai_grd":"보통","crst_sbstn":"O3"}
+]
+}

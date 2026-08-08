@@ -1,0 +1,14 @@
+.venv
+__pycache__
+*.pyc
+.DS_Store
+.git
+.claude
+research
+paper
+presentation
+figures
+*.png
+preview-*.png
+스크린샷*.png
+!web/**
